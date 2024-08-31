@@ -79,6 +79,7 @@ struct axi_dma_chip {
 	void __iomem		*apb_regs;
 	struct clk_bulk_data	clks[2];
 	struct dw_axi_dma	*dw;
+	spinlock_t		lock;
 };
 
 /* LLI == Linked List Item */
