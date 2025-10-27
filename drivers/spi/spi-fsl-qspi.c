@@ -36,6 +36,7 @@
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/pm_qos.h>
+#include <linux/reset.h>
 #include <linux/sizes.h>
 
 #include <linux/spi/spi.h>
@@ -270,6 +271,7 @@ struct fsl_qspi {
 	struct completion c;
 	const struct fsl_qspi_devtype_data *devtype_data;
 	struct mutex lock;
+	struct reset_control *resets;
 	struct pm_qos_request pm_qos_req;
 	int selected;
 };
@@ -847,6 +849,8 @@ static void fsl_qspi_cleanup(void *data)
 	qspi_writel(q, QUADSPI_MCR_MDIS_MASK, q->iobase + QUADSPI_MCR);
 	qspi_writel(q, 0x0, q->iobase + QUADSPI_RSER);
 
+	reset_control_assert(q->resets);
+
 	fsl_qspi_clk_disable_unprep(q);
 
 	mutex_destroy(&q->lock);
@@ -900,6 +904,10 @@ static int fsl_qspi_probe(struct platform_device *pdev)
 		goto err_put_ctrl;
 	}
 
+	q->resets = devm_reset_control_array_get_optional_exclusive(dev);
+	if (IS_ERR(q->resets))
+		return PTR_ERR(q->resets);
+
 	/* find the clocks */
 	q->clk_en = devm_clk_get(dev, "qspi_en");
 	if (IS_ERR(q->clk_en)) {
@@ -918,6 +926,10 @@ static int fsl_qspi_probe(struct platform_device *pdev)
 		dev_err(dev, "can not enable the clock\n");
 		goto err_put_ctrl;
 	}
+
+	ret = reset_control_deassert(q->resets);
+	if (ret)
+		goto err_disable_clk;
 
 	/* find the irq */
 	ret = platform_get_irq(pdev, 0);
