@@ -966,6 +966,14 @@ config SPI_SN_F_OSPI
 	  for connecting an SPI Flash memory over up to 8-bit wide bus.
 	  It supports indirect access mode only.
 
+config SPI_SPACEMIT_K1
+	tristate "K1 SPI Controller"
+	depends on SOC_SPACEMIT_K1 || COMPILE_TEST
+	depends on OF
+	imply MMP_PDMA if ARCH_SPACEMIT
+	default m if ARCH_SPACEMIT
+	help
+	  Enable support for the SpacemiT K1 SPI controller.
 
 config SPI_SG2044_NOR
 	tristate "SG2044 SPI NOR Controller"
