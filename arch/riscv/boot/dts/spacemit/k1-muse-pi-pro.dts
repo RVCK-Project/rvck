@@ -547,7 +547,6 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_ssp3_0>;
 	status = "okay";
-	k1,spi-clock-rate = <25600000>;
 };
 
 &pwm4 {
