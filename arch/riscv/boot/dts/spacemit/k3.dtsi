@@ -5,6 +5,7 @@
 
 #include <dt-bindings/clock/spacemit,k3-syscon.h>
 #include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/phy/phy.h>
 
 / {
 	compatible = "spacemit,k3";
@@ -1140,6 +1141,14 @@
 			resets = <&syscon_apmu RESET_APMU_SDH_AXI>,
 				 <&syscon_apmu RESET_APMU_SDH2>;
 			reset-names = "sdh_axi", "sdh2";
+			status = "disabled";
+		};
+
+		combophy: phy@81d00000 {
+			compatible = "spacemit,k3-combo-phy";
+			reg = <0x0 0x81d00000 0x0 0x600000>;
+			#phy-cells = <2>;
+			spacemit,apb-spare = <&pll>;
 			status = "disabled";
 		};
 
