@@ -290,6 +290,7 @@ struct fsl_qspi {
 	struct reset_control *resets;
 	struct pm_qos_request pm_qos_req;
 	int selected;
+	u32 selected_freq;
 };
 
 static inline int needs_swap_endian(struct fsl_qspi *q)
@@ -550,7 +551,8 @@ static void fsl_qspi_select_mem(struct fsl_qspi *q, struct spi_device *spi)
 	unsigned long rate = spi->max_speed_hz;
 	int ret;
 
-	if (q->selected == spi_get_chipselect(spi, 0))
+	if (q->selected == spi_get_chipselect(spi, 0) &&
+	    q->selected_freq == spi->max_speed_hz)
 		return;
 
 	if (needs_4x_clock(q))
@@ -570,6 +572,7 @@ static void fsl_qspi_select_mem(struct fsl_qspi *q, struct spi_device *spi)
 	}
 
 	q->selected = spi_get_chipselect(spi, 0);
+	q->selected_freq = spi->max_speed_hz;
 
 	fsl_qspi_invalidate(q);
 }
