@@ -1110,6 +1110,23 @@
 
 	dis_ucode_ldr	[X86] Disable the microcode loader.
 
+	dupktext=	[RISCV]
+			Format: { on | off }
+			The per-NUMA-node replicas of kernel text and
+			module text (CONFIG_DUPKTEXT) stay inert until
+			this parameter selects a mode.
+			off	skip the per-node reservation entirely:
+				no memory is consumed and the feature
+				stays inert (default; cannot be enabled
+				at runtime).
+			on	per-node page tables are built
+				lazily for every process, one per
+				NUMA node with a local replica that
+				the process actually runs on (the
+				node holding the kernel image needs
+				none: the regular page table already
+				serves it locally).
+
 	dma_debug=off	If the kernel is compiled with DMA_API_DEBUG support,
 			this option disables the debugging code at boot.
 
