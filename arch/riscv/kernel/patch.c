@@ -15,6 +15,9 @@
 #include <asm/ftrace.h>
 #include <asm/patch.h>
 #include <asm/sections.h>
+#ifdef CONFIG_DUPKTEXT
+#include <asm/dup_pgd.h>
+#endif
 
 struct patch_insn {
 	void *addr;
@@ -94,6 +97,10 @@ static int __patch_insn_set(void *addr, u8 c, size_t len)
 	if (across_pages)
 		patch_unmap(FIX_TEXT_POKE1);
 
+#ifdef CONFIG_DUPKTEXT
+	/* Mirror the patch into every per-node ktext replica. */
+	dup_patch_kernel_text(addr, &c, len);
+#endif
 	preempt_enable();
 
 	return 0;
@@ -140,6 +147,10 @@ static int __patch_insn_write(void *addr, const void *insn, size_t len)
 	if (across_pages)
 		patch_unmap(FIX_TEXT_POKE1);
 
+#ifdef CONFIG_DUPKTEXT
+	/* Mirror the patch into every per-node ktext replica. */
+	dup_patch_kernel_text(addr, insn, len);
+#endif
 	preempt_enable();
 
 	return ret;

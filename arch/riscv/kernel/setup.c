@@ -40,6 +40,9 @@
 #include <asm/thread_info.h>
 #include <asm/kasan.h>
 #include <asm/efi.h>
+#ifdef CONFIG_DUPKTEXT
+#include <asm/dup_pgd.h>
+#endif
 
 #include "head.h"
 
@@ -366,6 +369,12 @@ void __init setup_arch(char **cmdline_p)
 
 	misc_mem_init();
 
+#ifdef CONFIG_DUPKTEXT
+	/* Reserve per-node ktext replicas now that NUMA nodes are online
+	 * and memblock is still available. */
+	dupktext_reserve();
+#endif
+
 	init_resources();
 
 #ifdef CONFIG_KASAN
@@ -425,6 +434,13 @@ void free_initmem(void)
 	}
 
 	free_initmem_default(POISON_FREE_INITMEM);
+
+#ifdef CONFIG_DUPKTEXT
+	/* The init range just went NX on swapper; the dupktext subtrees
+	 * share those entries verbatim and must be re-synced, or freed init
+	 * pages would stay executable through a per-node dup table. */
+	dup_pgd_sync_perms();
+#endif
 }
 
 static int dump_kernel_offset(struct notifier_block *self,

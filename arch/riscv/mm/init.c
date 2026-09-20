@@ -30,6 +30,9 @@
 #include <asm/io.h>
 #include <asm/kasan.h>
 #include <asm/numa.h>
+#ifdef CONFIG_DUPKTEXT
+#include <asm/dup_pgd.h>
+#endif
 #include <asm/pgtable.h>
 #include <asm/ptdump.h>
 #include <asm/sections.h>
@@ -892,6 +895,14 @@ void mark_rodata_ro(void)
 	if (IS_ENABLED(CONFIG_64BIT))
 		set_kernel_memory(lm_alias(__start_rodata), lm_alias(_data),
 				  set_memory_ro);
+
+#ifdef CONFIG_DUPKTEXT
+	/* rodata just went RO on swapper; the dupktext subtrees share the
+	 * kernel-image PGD slot verbatim and must be re-synced so a per-node
+	 * dup table does not keep the wider write permission. Runs before
+	 * debug_checkwx so the re-synced tables reflect the final state. */
+	dup_pgd_sync_perms();
+#endif
 
 	debug_checkwx();
 }

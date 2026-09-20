@@ -329,6 +329,22 @@ static int __set_memory(unsigned long addr, int numpages, pgprot_t set_mask,
 unlock:
 	mmap_write_unlock(&init_mm);
 
+#ifdef CONFIG_DUPKTEXT
+	/* set_memory_* rewrites vmalloc/module pte permission bits (X/R/W)
+	 * in init_mm only. The dupktext ktext-slot subtree only sees mapping
+	 * changes that ride the vmalloc vmap/vunmap sync hooks, so its copies
+	 * keep the OLD permission bits: module text allocated PAGE_KERNEL (NX)
+	 * and then flipped executable by module_enable_x stays NX in the
+	 * subtree, and a CPU walking it via a per-mm node table takes an
+	 * instruction fault (observed as an insmod Oops under module churn).
+	 * Replay the whole slot so the subtree picks up the new bits. The
+	 * linear-map alias walk above needs no replay - the subtree does not
+	 * contain the linear mapping. Runs after mmap_write_unlock: the dup
+	 * replay takes only its per-node pgd_lock and reads init_mm. */
+	if (is_vmalloc_or_module_addr((void *)start))
+		arch_sync_kernel_mappings(start, end);
+#endif
+
 	/*
 	 * We can't use flush_tlb_kernel_range() here as we may have split a
 	 * hugepage that is larger than that, so let's flush everything.

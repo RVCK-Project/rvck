@@ -485,6 +485,29 @@ config NODES_SHIFT
 	  Specify the maximum number of NUMA Nodes available on the target
 	  system.  Increases memory reserved to accommodate various tables.
 
+config DUPKTEXT
+	bool "Enable NUMA ktext replicas (dupktext)"
+	depends on NUMA && 64BIT && MMU
+	default n
+	help
+	  This creates a per-NUMA-node copy of the kernel text (and module
+	  text) in each node's local memory, and switches each CPU's active
+	  page table (via SATP) so that instruction fetches of kernel text
+	  hit the local node's physical replica instead of crossing nodes.
+
+	  This reduces remote-node memory access latency for kernel code on
+	  multi-node RISC-V systems.
+
+	  The feature is compiled in but stays inert until the boot
+	  parameter selects a mode: dupktext=on builds per-node page
+	  tables lazily for every process - one table per NUMA node
+	  with a local replica that the process actually runs on (the
+	  node holding the kernel image needs none: the regular page
+	  table already serves it locally); dupktext=off (the default)
+	  skips the per-node reservation entirely.
+
+	  If unsure, say n.
+
 choice
 	prompt "RISC-V spinlock type"
 	default RISCV_COMBO_SPINLOCKS

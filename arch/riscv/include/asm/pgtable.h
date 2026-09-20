@@ -182,6 +182,19 @@ extern struct pt_alloc_ops pt_ops __meminitdata;
 /* Number of PGD entries that a user-mode program can use */
 #define USER_PTRS_PER_PGD   (TASK_SIZE / PGDIR_SIZE)
 
+/* dupktext: the per-node dup subtrees replace the ktext PGD slot, whose
+ * lower levels are private copies. Under SV48 that slot also covers the
+ * modules area, so vmalloc-side page-table changes there must be replayed
+ * into the subtrees (see arch_sync_kernel_mappings in arch/riscv/mm/
+ * dup_pgd.c). Ask vmalloc to report every level it touches inside the
+ * slot - module alloc/free typically installs/clears pud/pmd/pte levels,
+ * and the ktext slot is PGD-granular so all of them land in one copy.
+ * Written as a literal: the PGTBL_*_MODIFIED names live in
+ * linux/pgtable.h, which is not (and cannot be) included this early. */
+#ifdef CONFIG_DUPKTEXT
+#define ARCH_PAGE_TABLE_SYNC_MASK 0x1f
+#endif
+
 /* Page protection bits */
 #define _PAGE_BASE	(_PAGE_PRESENT | _PAGE_ACCESSED | _PAGE_USER)
 

@@ -988,6 +988,12 @@ struct mm_struct {
 #endif /* CONFIG_LRU_GEN */
 	} __randomize_layout;
 
+#ifdef CONFIG_DUPKTEXT
+	/* Per-mm per-node pgd carrier (RISC-V dupktext). NULL until the first
+	 * cross-node affinity judgement; see asm/dup_pgd.h. */
+	struct dupktext_mm *dupktext;
+#endif
+
 	/*
 	 * The mm_cpumask needs to be at the end of mm_struct, because it
 	 * is dynamically sized based on nr_cpu_ids.
