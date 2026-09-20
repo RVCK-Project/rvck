@@ -77,6 +77,10 @@
 #include <asm/switch_to.h>
 #include <asm/tlb.h>
 
+#ifdef CONFIG_DUPKTEXT
+#include <asm/dup_pgd.h>
+#endif
+
 #define CREATE_TRACE_POINTS
 #include <linux/sched/rseq_api.h>
 #include <trace/events/sched.h>
@@ -3206,6 +3210,7 @@ static int __set_cpus_allowed_ptr(struct task_struct *p,
 {
 	struct rq_flags rf;
 	struct rq *rq;
+	int ret;
 
 	rq = task_rq_lock(p, &rf);
 	/*
@@ -3217,7 +3222,9 @@ static int __set_cpus_allowed_ptr(struct task_struct *p,
 	    cpumask_and(rq->scratch_mask, ctx->new_mask, p->user_cpus_ptr))
 		ctx->new_mask = rq->scratch_mask;
 
-	return __set_cpus_allowed_ptr_locked(p, ctx, rq, &rf);
+	ret = __set_cpus_allowed_ptr_locked(p, ctx, rq, &rf);
+
+	return ret;
 }
 
 int set_cpus_allowed_ptr(struct task_struct *p, const struct cpumask *new_mask)
@@ -5291,6 +5298,14 @@ static struct rq *finish_task_switch(struct task_struct *prev)
 		membarrier_mm_sync_core_before_usermode(mm);
 		mmdrop_lazy_tlb_sched(mm);
 	}
+
+#ifdef CONFIG_DUPKTEXT
+	/* Consume a deferred dupktext build-kick that dupktext_select()
+	 * recorded on this CPU during switch_mm(): must run after
+	 * finish_lock_switch() dropped rq->lock (queue_work from the
+	 * switch_mm path itself deadlocks against it). */
+	dupktext_kick_drain();
+#endif
 
 	if (unlikely(prev_state == TASK_DEAD)) {
 		if (prev->sched_class->task_dead)
