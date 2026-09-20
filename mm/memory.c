@@ -84,6 +84,14 @@
 #include <asm/io.h>
 #include <asm/mmu_context.h>
 #include <asm/pgalloc.h>
+
+#ifdef CONFIG_DUPKTEXT
+/* Per-node pgd top-level sync (RISC-V dupktext, asm/dup_pgd.h). Declared
+ * here rather than included: the full header is riscv-mm specific. */
+extern void dupktext_sync_pgd_new(struct mm_struct *mm, unsigned long addr);
+extern void dupktext_sync_pgd_clear(struct mm_struct *mm,
+				    unsigned long start, unsigned long end);
+#endif
 #include <linux/uaccess.h>
 #include <asm/tlb.h>
 #include <asm/tlbflush.h>
@@ -293,6 +301,13 @@ static inline void free_p4d_range(struct mmu_gather *tlb, pgd_t *pgd,
 
 	p4d = p4d_offset(pgd, start);
 	pgd_clear(pgd);
+#ifdef CONFIG_DUPKTEXT
+	/* This PGD entry is genuinely going away (floor/ceiling guards
+	 * passed); clear it in every per-node table too, or they keep a
+	 * dangling PFN to the freed p4d page. Runs after the master clear,
+	 * mirroring it slot for slot. */
+	dupktext_sync_pgd_clear(tlb->mm, start, start + PGDIR_SIZE);
+#endif
 	p4d_free_tlb(tlb, p4d, start);
 }
 
@@ -5585,6 +5600,13 @@ int __p4d_alloc(struct mm_struct *mm, pgd_t *pgd, unsigned long address)
 		pgd_populate(mm, pgd, new);
 	}
 	spin_unlock(&mm->page_table_lock);
+#ifdef CONFIG_DUPKTEXT
+	/* Forward top-level sync (permm design §6): the install point varies
+	 * with the runtime folding (sv39 installs via __pmd_alloc, sv48 via
+	 * __pud_alloc, sv57 here), hence all three __*_alloc tails carry the
+	 * same idempotent copy. */
+	dupktext_sync_pgd_new(mm, address);
+#endif
 	return 0;
 }
 #endif /* __PAGETABLE_P4D_FOLDED */
@@ -5608,6 +5630,11 @@ int __pud_alloc(struct mm_struct *mm, p4d_t *p4d, unsigned long address)
 	} else	/* Another has populated it */
 		pud_free(mm, new);
 	spin_unlock(&mm->page_table_lock);
+#ifdef CONFIG_DUPKTEXT
+	/* See the comment in __p4d_alloc(): runtime folding decides which of
+	 * the three __*_alloc tails actually installs the top-level entry. */
+	dupktext_sync_pgd_new(mm, address);
+#endif
 	return 0;
 }
 #endif /* __PAGETABLE_PUD_FOLDED */
@@ -5633,6 +5660,11 @@ int __pmd_alloc(struct mm_struct *mm, pud_t *pud, unsigned long address)
 		pmd_free(mm, new);
 	}
 	spin_unlock(ptl);
+#ifdef CONFIG_DUPKTEXT
+	/* See the comment in __p4d_alloc(): on sv39 (K1/K3 default) this is
+	 * the tail that actually installs the top-level PGD entry. */
+	dupktext_sync_pgd_new(mm, address);
+#endif
 	return 0;
 }
 #endif /* __PAGETABLE_PMD_FOLDED */
