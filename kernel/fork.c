@@ -103,6 +103,10 @@
 #include <linux/tick.h>
 
 #include <asm/pgalloc.h>
+
+#ifdef CONFIG_DUPKTEXT
+#include <asm/dup_pgd.h>
+#endif
 #include <linux/uaccess.h>
 #include <asm/mmu_context.h>
 #include <asm/cacheflush.h>
@@ -914,6 +918,11 @@ void __mmdrop(struct mm_struct *mm)
 	cleanup_lazy_tlbs(mm);
 
 	WARN_ON_ONCE(mm == current->active_mm);
+#ifdef CONFIG_DUPKTEXT
+	/* mm_users==0 and every lazy-tlb reference returned: no CPU can be
+	 * on a node table of this mm, no build can be queued anymore. */
+	dupktext_mm_exit(mm);
+#endif
 	mm_free_pgd(mm);
 	destroy_context(mm);
 	mmu_notifier_subscriptions_destroy(mm);
@@ -1316,6 +1325,15 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p,
 
 	mm->user_ns = get_user_ns(user_ns);
 	lru_gen_init_mm(mm);
+#ifdef CONFIG_DUPKTEXT
+	/* dupktext carrier birth: dup_mmap() copied the whole mm_struct from
+	 * the parent (whose pointer would alias the parent's carrier), and
+	 * all three allocation paths (mm_alloc / dup_mmap / exec) run
+	 * through here - install a fresh carrier (or NULL when the feature
+	 * is off / alloc failed). Sleepable context; runs before the mm is
+	 * ever published. */
+	dupktext_mm_init(mm);
+#endif
 	return mm;
 
 fail_pcpu:
