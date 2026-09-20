@@ -15,6 +15,9 @@
 #include <asm/tlbflush.h>
 #include <asm/cacheflush.h>
 #include <asm/mmu_context.h>
+#ifdef CONFIG_DUPKTEXT
+#include <asm/dup_pgd.h>
+#endif
 
 #ifdef CONFIG_MMU
 
@@ -30,6 +33,69 @@ static unsigned long *context_asid_map;
 
 static DEFINE_PER_CPU(atomic_long_t, active_context);
 static DEFINE_PER_CPU(unsigned long, reserved_context);
+
+#ifdef CONFIG_DUPKTEXT
+/* SATP root last programmed on this CPU, plus whether that root was a
+ * per-node dup table (as opposed to a plain mm->pgd). Together they cover
+ * every transition that actually changes the kernel half (permm design
+ * §5): a lazy build becoming READY, a process migrating between nodes,
+ * and moving between a dup table and mm->pgd. ktext PGD entries are
+ * GLOBAL, so those transitions need a full local TLB flush (global
+ * entries included).
+ *
+ * The is_dup flag is what keeps mm->pgd -> mm->pgd cheap: all plain
+ * mm->pgd roots carry IDENTICAL kernel halves (pgd_alloc() memcpy's them
+ * from init_mm.pgd) and ASID-tagged user halves, so that transition needs
+ * no flush at all. Without the flag every cross-process switch would pay
+ * a full TLB flush. */
+static DEFINE_PER_CPU(pgd_t *, dup_last_pgd);
+static DEFINE_PER_CPU(bool, dup_last_is_dup);
+#endif
+
+/* dupktext table selection wrapper (permm design §3.2/§5): pick the
+ * per-node pgd when the mm carries a READY table for this CPU's
+ * node, mm->pgd otherwise. CONFIG_DUPKTEXT=n keeps the plain root. */
+static inline pgd_t *dupktext_switch_pgd(struct mm_struct *mm,
+					 unsigned int cpu)
+{
+#ifdef CONFIG_DUPKTEXT
+	return dupktext_select(mm, cpu);
+#else
+	return mm->pgd;
+#endif
+}
+
+/* Record the SATP root just programmed on this CPU. Returns true only when
+ * the caller must issue a full local TLB flush: the root changed AND at
+ * least one of the old/new roots is a dup table (see the per-CPU comment
+ * above). Never flushes itself - callers fold the demand into their own
+ * flush decision. Always false (and a no-op) for !DUPKTEXT and for the
+ * compiled-in-but-off feature. */
+static inline bool dupktext_switch_commit(struct mm_struct *mm, pgd_t *pgd)
+{
+#ifdef CONFIG_DUPKTEXT
+	bool is_dup, was_dup;
+	pgd_t *was;
+
+	if (!static_branch_unlikely(&dupktext_reserved))
+		return false;
+
+	/* dupktext_select() returns either mm->pgd or a node table; the two
+	 * can never alias, so this is an exact "is a dup table" test. */
+	is_dup = (pgd != mm->pgd);
+	was = this_cpu_read(dup_last_pgd);
+	was_dup = this_cpu_read(dup_last_is_dup);
+	if (was == pgd && was_dup == is_dup)
+		return false;		/* same table re-entered: nothing changed */
+
+	this_cpu_write(dup_last_pgd, pgd);
+	this_cpu_write(dup_last_is_dup, is_dup);
+
+	return is_dup || was_dup;
+#else
+	return false;
+#endif
+}
 
 static bool check_update_reserved_context(unsigned long cntx,
 					  unsigned long newcntx)
@@ -145,6 +211,7 @@ static void set_mm_asid(struct mm_struct *mm, unsigned int cpu)
 	unsigned long flags;
 	bool need_flush_tlb = false;
 	unsigned long cntx, old_active_cntx;
+	pgd_t *pgd;
 
 	cntx = atomic_long_read(&mm->context.id);
 
@@ -188,19 +255,28 @@ static void set_mm_asid(struct mm_struct *mm, unsigned int cpu)
 	raw_spin_unlock_irqrestore(&context_lock, flags);
 
 switch_mm_fast:
-	csr_write(CSR_SATP, virt_to_pfn(mm->pgd) |
+	pgd = dupktext_switch_pgd(mm, cpu);
+	csr_write(CSR_SATP, virt_to_pfn(pgd) |
 		  (cntx2asid(cntx) << SATP_ASID_SHIFT) |
 		  satp_mode);
 
-	if (need_flush_tlb)
+	/* A single full flush serves both demands: the pending ASID
+	 * invalidation and any dup-table transition (ktext entries are
+	 * GLOBAL, not ASID-tagged, so a dup table change needs a full
+	 * flush even with a fresh ASID). */
+	if (dupktext_switch_commit(mm, pgd) || need_flush_tlb)
 		local_flush_tlb_all();
 }
 
-static void set_mm_noasid(struct mm_struct *mm)
+static void set_mm_noasid(struct mm_struct *mm, unsigned int cpu)
 {
-	/* Switch the page table and blindly nuke entire local TLB */
-	csr_write(CSR_SATP, virt_to_pfn(mm->pgd) | satp_mode);
-	local_flush_tlb_all_asid(0);
+	pgd_t *pgd = dupktext_switch_pgd(mm, cpu);
+
+	csr_write(CSR_SATP, virt_to_pfn(pgd) | satp_mode);
+	if (dupktext_switch_commit(mm, pgd))
+		local_flush_tlb_all();
+	else
+		local_flush_tlb_all_asid(0);
 }
 
 static inline void set_mm(struct mm_struct *prev,
@@ -219,7 +295,7 @@ static inline void set_mm(struct mm_struct *prev,
 		set_mm_asid(next, cpu);
 	} else {
 		cpumask_clear_cpu(cpu, mm_cpumask(prev));
-		set_mm_noasid(next);
+		set_mm_noasid(next, cpu);
 	}
 }
 
