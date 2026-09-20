@@ -50,6 +50,10 @@
 
 #include <linux/uaccess.h>
 
+#ifdef CONFIG_DUPKTEXT
+#include <asm/dup_pgd.h>
+#endif
+
 #include <linux/errno.h>
 #include <linux/time.h>
 #include <linux/proc_fs.h>
@@ -1524,6 +1528,77 @@ static const struct file_operations proc_pid_sched_operations = {
 };
 
 #endif
+
+#ifdef CONFIG_DUPKTEXT
+/*
+ * Per-mm dupktext state: read-only observation of the per-node table
+ * slots (permm design §1). The mode itself is boot-param-only
+ * (dupktext=on|off, default off) and cannot be changed at runtime.
+ *
+ *	read:  ntables [node state]*
+ *
+ * ntables counts the non-NONE slots (built tables); the carrier itself
+ * is not observable (it exists for every mm while the feature is up).
+ */
+
+static int dupktext_show(struct seq_file *m, void *v)
+{
+	struct inode *inode = m->private;
+	struct task_struct *p;
+	struct mm_struct *mm;
+	struct dupktext_mm *d;
+	int nid;
+
+	p = get_proc_task(inode);
+	if (!p)
+		return -ESRCH;
+
+	task_lock(p);
+	mm = p->mm;
+	d = mm ? mm->dupktext : NULL;
+	if (d) {
+		int n = 0;
+		int slot[MAX_DUP_PGD_NODES];
+		char st[MAX_DUP_PGD_NODES];
+
+		/* Snapshot the slots under task_lock (the carrier cannot be
+		 * freed - mm pinned by the task - while we print); one pass
+		 * collects the non-NONE slots and the table count. */
+		for (nid = 0; nid < MAX_DUP_PGD_NODES; nid++) {
+			int state = atomic_read(&d->node_state[nid]);
+
+			if (state != DUPKTEXT_NONE) {
+				slot[n] = nid;
+				st[n] = state == DUPKTEXT_READY ? 'R' : 'B';
+				n++;
+			}
+		}
+		seq_printf(m, "%d", n);
+		for (nid = 0; nid < n; nid++)
+			seq_printf(m, " %d:%c", slot[nid], st[nid]);
+
+	} else {
+		seq_printf(m, "0\n");
+	}
+	task_unlock(p);
+
+	put_task_struct(p);
+
+	return 0;
+}
+
+static int dupktext_open(struct inode *inode, struct file *filp)
+{
+	return single_open(filp, dupktext_show, inode);
+}
+
+static const struct file_operations proc_pid_dupktext_operations = {
+	.open		= dupktext_open,
+	.read		= seq_read,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+#endif /* CONFIG_DUPKTEXT */
 
 #ifdef CONFIG_SCHED_AUTOGROUP
 /*
@@ -3294,6 +3369,9 @@ static const struct pid_entry tgid_base_stuff[] = {
 	ONE("limits",	  S_IRUGO, proc_pid_limits),
 #ifdef CONFIG_SCHED_DEBUG
 	REG("sched",      S_IRUGO|S_IWUSR, proc_pid_sched_operations),
+#endif
+#ifdef CONFIG_DUPKTEXT
+	REG("dupktext",   S_IRUGO, proc_pid_dupktext_operations),
 #endif
 #ifdef CONFIG_SCHED_AUTOGROUP
 	REG("autogroup",  S_IRUGO|S_IWUSR, proc_pid_sched_autogroup_operations),

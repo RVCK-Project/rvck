@@ -19,6 +19,9 @@
 
 #include <asm/ptrace.h>
 #include <asm/tlbflush.h>
+#ifdef CONFIG_DUPKTEXT
+#include <asm/dup_pgd.h>
+#endif
 
 #include "../kernel/head.h"
 
@@ -29,6 +32,9 @@ static void die_kernel_fault(const char *msg, unsigned long addr,
 
 	pr_alert("Unable to handle kernel %s at virtual address " REG_FMT "\n", msg,
 		addr);
+#ifdef CONFIG_DUPKTEXT
+	show_dup_pte(addr);
+#endif
 
 	bust_spinlocks(0);
 	die(regs, "Oops");
