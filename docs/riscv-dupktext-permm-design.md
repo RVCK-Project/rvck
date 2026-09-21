@@ -137,21 +137,33 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
     if (state != NONE)
         goto clear;
 
-    pgd = (pgd_t *)__get_free_page(GFP_KERNEL);  /* 可睡眠分配；失败则 NONE 重试 */
+    pgd = (pgd_t *)get_zeroed_page(GFP_KERNEL);  /* 零页承重：使填充写单调，见下 */
 
-    /* 先以 BUILDING 发布指针再快照——select 见 BUILDING 仍回退 mm->pgd 不使用本表，
-     * 但 §6 正向 hook 的目标集合（node_pgd 非 NULL）已包含本表，快照前后的任何
-     * 顶层项安装都会同步写入，丢更新窗口闭合。 */
+    /* 先以 BUILDING 发布指针再填充——select 见 BUILDING 仍回退 mm->pgd 不使用本表，
+     * 但 §6 正向 hook 的目标集合（node_pgd 非 NULL）已包含本表，填充窗口内的任何
+     * 顶层项安装都会同步写入本表。 */
     atomic_set(&d->node_state[nid], DUPKTEXT_BUILDING);
     smp_store_release(&d->node_pgd[nid], pgd);
 
-    mmap_write_lock_killable(mm);               /* 快照窗口：用户半静止 */
-    memcpy(pgd, mm->pgd, PTRS_PER_PGD * sizeof(pgd_t));
-    pgd[KTEXT_PGD_INDEX] = dup_pgt[nid].kernel_pgd[KTEXT_PGD_INDEX];
-    /* 内核半逐项对账 init_mm（mm->pgd 内核半是 lazy 的，非权威源，详见 §1 时序保证） */
-    for (i = USER_PTRS_PER_PGD; i < PTRS_PER_PGD; i++)
-        if (i != KTEXT_PGD_INDEX)
-            pgd[i] = READ_ONCE(init_mm.pgd[i]);
+    mmap_write_lock_killable(mm);               /* 填充窗口 */
+    /* 单遍分区填充（无 memcpy）：三个区域三个源。
+     * 用户半铁律：采样为 none 的 master 值绝不写回（pgd_present 守卫）——
+     * 它可能比 forward 钩子已提交的项更旧（RVWMO 下两 load 观测可乱序）；
+     * 只有新采样且 present 的项才写，其值与 forward 写同值同向、两两可交换，
+     * 窗口内无任何写者可覆盖他人（详见下条封闭性）。n≠m 比较仅为省冗余写。 */
+    for (i = 0; i < PTRS_PER_PGD; i++) {
+        if (i == KTEXT_PGD_INDEX)
+            pgd[i] = dup_pgt[nid].kernel_pgd[i];       /* 本 node 子树链接 */
+        else if (i < USER_PTRS_PER_PGD) {
+            m = READ_ONCE(mm->pgd[i]);  n = READ_ONCE(pgd[i]);
+            if (!pgd_present(m))
+                continue;               /* 未安装：让给 forward 钩子 */
+            if (n.pgd != m.pgd)
+                set_pgd(pgd + i, m);
+        } else
+            pgd[i] = READ_ONCE(init_mm.pgd[i]);  /* 内核半：init_mm 为权威源
+                                （mm->pgd 内核半 lazy，含 stale-PRESENT 项） */
+    }
     mmap_write_unlock(mm);
 
     atomic_set_release(&d->node_state[nid], DUPKTEXT_READY);  /* 此后 select 起用本表 */
@@ -161,7 +173,7 @@ clear:
 ```
 
 - BUILDING 发布前 select 持续回退 `mm->pgd`；READY 发布后**下一次** switch_mm 起用 node 表（`dup_last_pgd` 检测换表，§5）。丢失的只是建表期间一拍的本地化收益。
-- **快照窗口的并发封闭性**（三类生产者，两道防线）：顶层项生产者按锁分为两类——持 `mmap_read_lock`/`mmap_write_lock` 的（mmap/munmap/GUP/持读锁缺页），被 `mmap_write_lock` 快照直接互斥；以及 **PER_VMA_LOCK 下只持 VMA 锁的首触缺页**（`lock_vma_under_rcu` → `__handle_mm_fault` 顶层 `pXX_alloc`），**不受 mmap 写锁约束**，可能与快照 memcpy 并发。两道防线闭合：① BUILDING 先发布指针——窗口期安装经钩子直写本表；② **快照解锁前的"缺失补拷"重扫**（用户半逐槽读 master→缺失才写，仍持写锁）——若前向写恰落进 memcpy 同字 read→store 间隙被覆盖，重扫必补回；重扫与并发的 forward 写同值，任意交错终态皆为 present+正确。写锁期间 master 顶层项单调（顶层拆除同样持写锁），单次读即可判定。内核半无需重扫：缺失项由 `vmalloc_fault()` 按 SATP 现场修复（fault.c 直取当前表，非 `active_mm->pgd`）。
+- **填充窗口的并发封闭性**（关键不变量：采样为 none 的值绝不写回）：顶层项生产者按锁分为两类——持 `mmap_read_lock`/`mmap_write_lock` 的（mmap/munmap/GUP/持读锁缺页），被 `mmap_write_lock` 填充窗口直接互斥；以及 **PER_VMA_LOCK 下只持 VMA 锁的首触缺页**（`lock_vma_under_rcu` → `__handle_mm_fault` 顶层 `pXX_alloc`），**不受 mmap 写锁约束**，可与填充循环并发。对后者，闭合靠用户半的铁律 **`pgd_present(m)` 守卫**：master 采样为 none 就跳过（把该槽让给 forward 钩子），present 才写、且写值 = 当前 master 项——写锁期间 master 顶层项单调（顶层拆除同锁），该值与 forward 钩子写的**同值同向**，两两可交换（commutative），任意交错终态皆 present+正确。为什么守卫是必要的：采样与提交解耦——`m` 读到 none 可能只是 install 尚未传播到本 CPU（RVWMO 下两次 load 观测顺序不受源序约束），若此时 `n` 已读到 forward 的 V 并把 none 写回，即永久丢项（master 正常、硬件仍走 node 表，该范围反复 fault 活锁）；无条件 memcpy 的原罪正是把这种过期采样提交出去。`n≠m` 比较与 `get_zeroed_page` 零页都不是闭合的承重件：前者省冗余写，后者让未安装槽免写即正确。内核半不参与此纪律：唯一写者是填充循环（源 init_mm 为权威，mm->pgd 内核半 lazy 且含 stale-PRESENT 项），装表后的缺失由 `vmalloc_fault()` 按 SATP 现场修复（fault.c 直取当前表，非 `active_mm->pgd`）。
 - 下层物理页**天然共享**：node 表用户半 PGD 项值 = `mm->pgd` 同槽位值，指向同一张 PUD/PMD/PTE 物理页——缺页处理程序在 `mm->pgd` 链上填的任何 PTE，node 表自动可见。只有**顶层 PGD 项**需要同步（§6）。
 
 ### 3.3 状态机不变量（关键）

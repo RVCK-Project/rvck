@@ -746,26 +746,19 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 	if (!dup_pgt[nid].kernel_pgd)
 		goto clear;
 
-	pgd = (pgd_t *)__get_free_page(GFP_KERNEL);
+	pgd = (pgd_t *)get_zeroed_page(GFP_KERNEL);
 	if (!pgd)
 		goto clear;			/* retry next tick */
 
-	/* Both halves snapshot mm->pgd under the write lock below, so the
-	 * copy is as fresh as mm->pgd itself: the kernel half of the boot
-	 * template (dup_pgt[nid].kernel_pgd) is a one-shot snapshot from
-	 * early boot and lacks top-level entries installed later (vmalloc,
-	 * vmap stacks, modules...). A task on such a stale table faults on
-	 * the first kernel access to those regions. mm->pgd's kernel half
-	 * is kept current by vmalloc_fault() (set_pgd from init_mm on
-	 * fault) and by fork's copy of swapper entries, so it is the
-	 * correct source; only the ktext PGD entry differs, and we
-	 * overwrite it with the dup-subtree link right after the copy. */
+	/* Zeroed so that uninstalled user-half slots read as none without a
+	 * store; race closure comes from the present-guard in the user-half
+	 * arm below, not from the zero page. */
 
-	/* Publish the pointer in BUILDING state *before* snapshotting.
+	/* Publish the pointer in BUILDING state *before* filling it.
 	 * select() keeps falling back to mm->pgd while state < READY, but the
 	 * forward-sync hook target set (node_pgd non-NULL) already includes
-	 * this table, so top-level entries installed during the snapshot
-	 * window are written straight into it. */
+	 * this table, so top-level entries installed during the fill window
+	 * are written straight into it. */
 	atomic_set(&d->node_state[nid], DUPKTEXT_BUILDING);
 	smp_store_release(&d->node_pgd[nid], pgd);
 
@@ -777,53 +770,63 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 		atomic_set(&d->node_state[nid], DUPKTEXT_NONE);
 		goto clear;
 	}
-	memcpy(pgd, mm->pgd, PTRS_PER_PGD * sizeof(pgd_t));
 
-	/* Redirect the ktext entry to this node's dup subtree (the entry
-	 * value matches the boot template's, which also proves the walk). */
-	pgd[KTEXT_PGD_INDEX] = dup_pgt[nid].kernel_pgd[KTEXT_PGD_INDEX];
+	/* Fill the whole table in ONE pass - no bulk memcpy. The regions
+	 * have different sources, so copy them by region:
+	 *
+	 *   [0, USER_PTRS_PER_PGD)             <- mm->pgd     (this mm's user space)
+	 *   [USER_PTRS_PER_PGD, PTRS_PER_PGD)  <- init_mm.pgd (reference kernel map)
+	 *   KTEXT_PGD_INDEX                    <- this node's dup-subtree link
+	 *
+	 * The kernel half must be sourced from init_mm, never from the
+	 * mm->pgd snapshot: on RISC-V the kernel-half PGD entries of a user
+	 * page table are LAZY - copied from init_mm only when that table
+	 * happens to be the faulting CPU's SATP and takes a vmalloc-area
+	 * fault (vmalloc_fault()). A node table is only ever walked by
+	 * hardware once published - nothing faults it back to health - so a
+	 * stale entry still pointing at a freed/reused lower-level table
+	 * page would be followed silently (observed as reads landing on
+	 * recycled physical pages - module refcnt returning garbage - and
+	 * nested-fault lockups under module churn). Misses that land after
+	 * publication self-heal the same way: vmalloc_fault() patches the
+	 * faulting SATP table directly.
+	 *
+	 * User-half slots carry the one rule that makes this loop race-free
+	 * against the forward hooks: NEVER store a none sampled from
+	 * master. A first-touch fault holding only a VMA lock
+	 * (CONFIG_PER_VMA_LOCK - it never takes the mmap rwsem) can install
+	 * mm->pgd[idx] and forward it into this BUILDING table concurrently
+	 * with this loop; a sampled-none may be older than such a forward
+	 * (the install need not have become visible here yet - under RVWMO
+	 * the two loads may observe in either order), and an unconditional
+	 * store - the bulk memcpy this loop replaces - could commit it after
+	 * the forward, losing the entry for good: the fault handler only
+	 * fixes mm->pgd while hardware keeps walking this table, so later
+	 * accesses to the range would refault forever. Hence the
+	 * pgd_present() guard: only a freshly-sampled present entry is
+	 * stored, and since master top-level entries are monotonic while
+	 * the write lock is held (top-level teardown runs under the same
+	 * lock), that value is exactly what the forward hooks store - every
+	 * writer in the window stores the same value in the same direction,
+	 * so the writes commute and every interleaving converges on
+	 * present+correct. The n != m compare is only a redundant-store
+	 * skip; the zeroed page is likewise not load-bearing for the race
+	 * (it just makes uninstalled slots read as none without a store).
+	 */
+	for (i = 0; i < PTRS_PER_PGD; i++) {
+		if (i == KTEXT_PGD_INDEX) {
+			pgd[i] = dup_pgt[nid].kernel_pgd[i];
+		} else if (i < USER_PTRS_PER_PGD) {
+			pgd_t m = READ_ONCE(mm->pgd[i]);
+			pgd_t n = READ_ONCE(pgd[i]);
 
-	/* The kernel half must be reconciled against init_mm, not taken
-	 * from the mm->pgd snapshot. On RISC-V the kernel-half PGD entries
-	 * of a user page table are LAZY: they are only copied from init_mm
-	 * when that table happens to be the faulting CPU's SATP and takes a
-	 * vmalloc-area fault (vmalloc_fault()). A node table is only ever
-	 * walked by hardware once published - nothing faults it back to
-	 * health - so a stale entry still pointing at a freed/reused
-	 * lower-level table page is followed silently. Observed as reads
-	 * landing on recycled physical pages (module refcnt returning
-	 * garbage) and nested-fault lockups under module churn. Refreshing
-	 * the kernel half from init_mm (the reference kernel mapping)
-	 * closes the staleness window; the ktext entry set above keeps the
-	 * node-local replica link. */
-	for (i = USER_PTRS_PER_PGD; i < PTRS_PER_PGD; i++) {
-		if (i == KTEXT_PGD_INDEX)
-			continue;
-		pgd[i] = READ_ONCE(init_mm.pgd[i]);
-	}
-
-	/* Close the last race against per-VMA-lock faults. A first-touch
-	 * fault holding only a VMA lock (CONFIG_PER_VMA_LOCK - it never
-	 * takes the mmap rwsem) can install mm->pgd[idx] and forward it
-	 * into this BUILDING table concurrently with the memcpy above; if
-	 * its forwarded store lands inside the memcpy's read-to-store gap
-	 * for that word, the memcpy clobbers it and the top-level entry is
-	 * lost for good - the fault handler only fixes mm->pgd while
-	 * hardware keeps walking this table, so later accesses to the range
-	 * refault forever (master looks fine, node table never catches up).
-	 * Re-scan the user half under the write lock and copy the missing
-	 * slots: master top-level entries are monotonic while the write
-	 * lock is held (top-level teardown runs under the same lock), so a
-	 * concurrent forward stores the identical value and every
-	 * interleaving converges on present+correct. Kernel-half slots need
-	 * no re-scan: a miss there self-heals via vmalloc_fault(), which
-	 * patches the faulting SATP table directly. */
-	for (i = 0; i < USER_PTRS_PER_PGD; i++) {
-		pgd_t m = READ_ONCE(mm->pgd[i]);
-		pgd_t n = READ_ONCE(pgd[i]);
-
-		if (n.pgd != m.pgd)
-			set_pgd(pgd + i, m);
+			if (!pgd_present(m))
+				continue;
+			if (n.pgd != m.pgd)
+				set_pgd(pgd + i, m);
+		} else {
+			pgd[i] = READ_ONCE(init_mm.pgd[i]);
+		}
 	}
 	mmap_write_unlock(mm);
 
