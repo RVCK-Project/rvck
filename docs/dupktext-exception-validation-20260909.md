@@ -8,13 +8,26 @@
 - 架构沿革：v2 判定模型（auto/on 双模式）→ 2026-09-10 修复轮 →
   v3.1 放置驱动模型（auto 删除，唯一模式 on；见设计文档）
 
-## 已发现并修复的 bug（3 个，均已闭环）
+## 已发现并修复的 bug（3 + 2 个，均已闭环）
 
 | # | 现象 | 根因 | 修复 commit |
 |---|---|---|---|
 | T1 | auto 下绑核迁移后目标 node 表永不建（靜默失本地化，100% 复现） | recalc 只 kick 执行 CPU 所在 node，而亲和性触发的 recalc 先于迁移生效执行；select 原子上下文禁 queue_work（rq->lock 自死锁），无任何补 kick 路径 | 4c911c0fd216：select NONE 分支置 per-CPU 单槽待办（mmgrab 钉 mm/载体），finish_task_switch 放 rq->lock 后 drain 消费 queue_build + mmdrop_sched；v3.1 中 select 成为唯一建表触发点，该 kick 槽即 §3.2 机制本身 |
 | T2 | 模块 churn 下 insmod 经子树取指 cause 0xc inst fault Oops（4/4 复现） | `module_enable_ro/x` 走 set_memory_* → pageattr 只改 master 表 pte 权限位、不重放 dup 子树 → 子树 pte 冻结在 module_alloc 时的 NX；次因：vmap 地址复用时 pgtbl_mod_mask=0 连 vmap 重放也被跳过 | 50f6ecdbf603：pageattr `__set_memory` 出口对 vmalloc/module 地址补 `arch_sync_kernel_mappings` 重放；波及面同构的 BPF JIT/ftrace trampoline 一并覆盖 |
 | T3 | Oops 时 show_dup_pte 打印"子树全 0"，误导排查走向"映射丢失" | 子树根挂 ktext PGD 项下充当**下一级**表（SV48=pud 级），walk 却用 pgd_index 索引；dup_pgd_present（后随死兜底链移除）同款错位 | 8c2ff8bdaa96：两处 walk 改 synthetic root entry，折叠级 offset 链按子树真实级别索引（sv39/48/57 通吃） |
+| T5 | 调试内核（PREEMPT_COUNT+DEBUG_ATOMIC_SLEEP）chaos 首轮 boot+3s panic：scheduling-while-atomic WARN 后 U 态 fault 被误判 Fatal exception in interrupt | `__mmdrop` 从 finish_task_switch 的 mmdrop_sched/kick_drain 路径减掉最后 mm_count 时 preempt 仍关，`dupktext_mm_exit` 的 cancel_work_sync（__flush_work 无条件 might_sleep）在该窗口睡眠；prod（PREEMPT_COUNT=n）下 in_atomic() 恒 false 同样睡但不可观测（18h 压测无声通过即为佐证） | fork.c `dupktext_mmdrop_defer()`：__mmdrop 前钩，PREEMPT_COUNT 构建下 atomic 一律经 mm->async_put_work 把整个 __mmdrop 交给 kworker（复用 mmdrop_async 既有车辆）；PREEMPT_COUNT=n 编译期 no-op 保持 prod 行为不变 |
+| T6 | 同调试构建 chaos 每轮 2 次 sleeping-function BUG：insmod → module_alloc → vmap 重放（arch_sync_kernel_mappings）持 vmap_area_lock 关中断下 GFP_PGTABLE_KERNEL 分配 | T2 修复的重放点被 vmalloc 原子区（vmap_area_lock + irqs off）调用，dup_pgd_copy 缺页表页时走可睡眠分配；prod 下同样静默 | dup_page_alloc_node 按 preemptible() 选 gfp：atomic 路径 GFP_ATOMIC|__GFP_ZERO，失败落 arch_sync_kernel_mappings 既有的 failed-replay 契约（warn + 子树 stale 到下次 idempotent 全槽重放补齐；module 加载流程后续可睡眠 set_memory_* 重放必然再补一轮）；!PREEMPT_COUNT 保持 GFP_PGTABLE_KERNEL 不变 |
+
+T5/T6 定因背景：2026-09-20 调试构建轮（用户批准的置信度提升动作）。
+调试 config = prod config + DEBUG_ATOMIC_SLEEP/DEBUG_SG/SCHED_STACK_END_
+CHECK/DEBUG_TIMEKEEPING/DEBUG_OBJECTS(+FREE)/DEBUG_CREDENTIALS/DEBUG_
+NOTIFIERS/FORTIFY_SOURCE/PREEMPT_COUNT（diff 全集即此 10 项；RISCV_USER_
+CFI/GCC_PLUGINS prod 也有，非 confound）。r2 调试内核 chaos r0 即触发
+T5 panic（现场留档 bb_20260920_dbg_r0_panic.log.keep）；T5 修复后 r3 内核
+panic 消失但暴露 T6（每轮 7→2 次签名收敛，堆栈换轨）；T6 修复后 r5 内核
+6 轮 chaos 全绿（CHAOS_KERNEL_ERRS=0、loads=20/轮、pgdready~5400/轮、
+零 sleeping-BUG/零 Oops/panic）。两个 bug 均为"prod 构建下不可观测、调试
+构建首轮现形"的睡眠违规——验证了调试构建这步动作的价值。
 
 T2 定因证据链：AUDIT 插桩证明子树 pud 全程 present（排除映射丢失）→
 无条件 vmap 重放仍 fault（排除 mask 门控单因）→ master pte 现场 X 位在

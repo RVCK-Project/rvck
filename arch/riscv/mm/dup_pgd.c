@@ -126,11 +126,29 @@ bool dup_pgd_mapping_check(unsigned long start, unsigned long end)
  * Page-table page allocation (node-local)
  * ======================================================================= */
 
+/* Allocate a zeroed page-table page on @nid.
+ *
+ * The vmalloc replay (arch_sync_kernel_mappings <- __vmap_pages_range)
+ * reaches here with vmap_area_lock held and irqs off, where a blocking
+ * allocation is illegal - caught as sleeping-function-called-from-
+ * invalid-context on a PREEMPT_COUNT build (insmod under module churn).
+ * There the allocation drops to GFP_ATOMIC: on failure the subtree stays
+ * stale until the next sync re-walks the whole slot (the replay is
+ * idempotent, and module loading follows up with preemptible
+ * set_memory_* replays) - exactly the failed-replay contract that
+ * arch_sync_kernel_mappings documents and warns about.
+ *
+ * Without CONFIG_PREEMPT_COUNT preemptible() is a constant false, which
+ * would silently demote every caller (incl. the sleepable build paths)
+ * to GFP_ATOMIC - gate so !PREEMPT_COUNT keeps the blocking gfp. */
 static void *dup_page_alloc_node(int nid)
 {
+	bool can_block = IS_ENABLED(CONFIG_PREEMPT_COUNT) ? preemptible()
+							  : true;
+	gfp_t gfp = can_block ? GFP_PGTABLE_KERNEL : (GFP_ATOMIC | __GFP_ZERO);
 	struct page *page;
 
-	page = alloc_pages_node(nid, GFP_PGTABLE_KERNEL, 0);
+	page = alloc_pages_node(nid, gfp, 0);
 	if (!page)
 		return NULL;
 
@@ -812,7 +830,16 @@ static void dupktext_build_work(struct work_struct *w)
 }
 
 /* Release every self-built table page and the carrier. Called from
- * __mmdrop before mm_free_pgd(). */
+ * __mmdrop before mm_free_pgd().
+ *
+ * SLEEPING CONTRACT: requires a preemptible caller, OR an atomic caller
+ * with no build in flight (cancel_work_sync() on an idle work is a pure
+ * bit-steal, it never sleeps). __mmdrop honors this via
+ * dupktext_mmdrop_defer(), which requeues the whole teardown to a kworker
+ * when the last mm_count is dropped from finish_task_switch while a build
+ * is still in flight - observed as scheduling-while-atomic at boot+3s
+ * under a fork/exit churn (WARN straight out of finish_task_switch ->
+ * __mmdrop -> dupktext_mm_exit -> cancel_work_sync). */
 void dupktext_mm_exit(struct mm_struct *mm)
 {
 	struct dupktext_mm *d = mm->dupktext;

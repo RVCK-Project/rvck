@@ -909,6 +909,41 @@ static void cleanup_lazy_tlbs(struct mm_struct *mm)
  * is dropped: either by a lazy thread or by
  * mmput. Free the page directory and the mm.
  */
+static void mmdrop_async_fn(struct work_struct *work);
+
+/* __mmdrop() front hook (CONFIG_DUPKTEXT). dupktext_mm_exit() runs
+ * cancel_work_sync(), which calls might_sleep() unconditionally on its
+ * way through __flush_work - not just when a build is actually in
+ * flight - so an atomic reaper must not even reach it. The
+ * finish_task_switch() reap path (mmdrop_sched / dupktext_kick_drain)
+ * drops the last mm_count with preemption still disabled; in that window
+ * hand the whole __mmdrop to a kworker through the mm's own
+ * async_put_work, the exact scenario mmdrop_async() exists for. The
+ * worker re-enters __mmdrop preemptible and proceeds inline. Only the
+ * caller that dropped the last count ever gets here, so no extra
+ * reference accounting is needed - the work inherits the reference,
+ * same as mmdrop_async().
+ *
+ * PREEMPT_COUNT=n kernels compile preemptible() to a constant false, so
+ * the can't-sleep condition is unobservable there; keep the hook a no-op
+ * to leave that configuration untouched. */
+#ifdef CONFIG_DUPKTEXT
+static bool dupktext_mmdrop_defer(struct mm_struct *mm)
+{
+	struct dupktext_mm *d = mm->dupktext;
+
+	if (!IS_ENABLED(CONFIG_PREEMPT_COUNT))
+		return false;
+
+	if (d && !preemptible()) {
+		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
+		schedule_work(&mm->async_put_work);
+		return true;
+	}
+	return false;
+}
+#endif
+
 void __mmdrop(struct mm_struct *mm)
 {
 	BUG_ON(mm == &init_mm);
@@ -919,8 +954,8 @@ void __mmdrop(struct mm_struct *mm)
 
 	WARN_ON_ONCE(mm == current->active_mm);
 #ifdef CONFIG_DUPKTEXT
-	/* mm_users==0 and every lazy-tlb reference returned: no CPU can be
-	 * on a node table of this mm, no build can be queued anymore. */
+	if (dupktext_mmdrop_defer(mm))
+		return;
 	dupktext_mm_exit(mm);
 #endif
 	mm_free_pgd(mm);

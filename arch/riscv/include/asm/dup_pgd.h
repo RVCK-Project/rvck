@@ -177,7 +177,8 @@ pgd_t *dupktext_select(struct mm_struct *mm, unsigned int cpu);
 void dupktext_kick_drain(void);
 
 /* Release every table page and the carrier; called from __mmdrop before
- * mm_free_pgd(). Runs cancel_work_sync() internally. */
+ * mm_free_pgd(). Runs cancel_work_sync() internally - __mmdrop() keeps
+ * that off atomic reapers via dupktext_mmdrop_defer() (fork.c). */
 void dupktext_mm_exit(struct mm_struct *mm);
 
 /* User-half top-level-entry sync (permm design §6). */
