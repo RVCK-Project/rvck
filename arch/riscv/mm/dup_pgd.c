@@ -801,6 +801,30 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 			continue;
 		pgd[i] = READ_ONCE(init_mm.pgd[i]);
 	}
+
+	/* Close the last race against per-VMA-lock faults. A first-touch
+	 * fault holding only a VMA lock (CONFIG_PER_VMA_LOCK - it never
+	 * takes the mmap rwsem) can install mm->pgd[idx] and forward it
+	 * into this BUILDING table concurrently with the memcpy above; if
+	 * its forwarded store lands inside the memcpy's read-to-store gap
+	 * for that word, the memcpy clobbers it and the top-level entry is
+	 * lost for good - the fault handler only fixes mm->pgd while
+	 * hardware keeps walking this table, so later accesses to the range
+	 * refault forever (master looks fine, node table never catches up).
+	 * Re-scan the user half under the write lock and copy the missing
+	 * slots: master top-level entries are monotonic while the write
+	 * lock is held (top-level teardown runs under the same lock), so a
+	 * concurrent forward stores the identical value and every
+	 * interleaving converges on present+correct. Kernel-half slots need
+	 * no re-scan: a miss there self-heals via vmalloc_fault(), which
+	 * patches the faulting SATP table directly. */
+	for (i = 0; i < USER_PTRS_PER_PGD; i++) {
+		pgd_t m = READ_ONCE(mm->pgd[i]);
+		pgd_t n = READ_ONCE(pgd[i]);
+
+		if (n.pgd != m.pgd)
+			set_pgd(pgd + i, m);
+	}
 	mmap_write_unlock(mm);
 
 	/* Publish READY last: select() starts using the table only when

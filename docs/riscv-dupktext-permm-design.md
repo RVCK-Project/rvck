@@ -161,7 +161,7 @@ clear:
 ```
 
 - BUILDING 发布前 select 持续回退 `mm->pgd`；READY 发布后**下一次** switch_mm 起用 node 表（`dup_last_pgd` 检测换表，§5）。丢失的只是建表期间一拍的本地化收益。
-- **快照窗口的并发封闭性**：缺页/mmap 路径安装顶层项时持有 `mmap_read_lock`（`handle_mm_fault` 全程）——`mmap_write_lock` 快照与之互斥，快照 memcpy 期间不可能有 hook 在飞行；快照前完成的安装被 memcpy 捕获，快照后的安装经 BUILDING 已发布的指针直写本表。两个方向汇合，无丢失。
+- **快照窗口的并发封闭性**（三类生产者，两道防线）：顶层项生产者按锁分为两类——持 `mmap_read_lock`/`mmap_write_lock` 的（mmap/munmap/GUP/持读锁缺页），被 `mmap_write_lock` 快照直接互斥；以及 **PER_VMA_LOCK 下只持 VMA 锁的首触缺页**（`lock_vma_under_rcu` → `__handle_mm_fault` 顶层 `pXX_alloc`），**不受 mmap 写锁约束**，可能与快照 memcpy 并发。两道防线闭合：① BUILDING 先发布指针——窗口期安装经钩子直写本表；② **快照解锁前的"缺失补拷"重扫**（用户半逐槽读 master→缺失才写，仍持写锁）——若前向写恰落进 memcpy 同字 read→store 间隙被覆盖，重扫必补回；重扫与并发的 forward 写同值，任意交错终态皆为 present+正确。写锁期间 master 顶层项单调（顶层拆除同样持写锁），单次读即可判定。内核半无需重扫：缺失项由 `vmalloc_fault()` 按 SATP 现场修复（fault.c 直取当前表，非 `active_mm->pgd`）。
 - 下层物理页**天然共享**：node 表用户半 PGD 项值 = `mm->pgd` 同槽位值，指向同一张 PUD/PMD/PTE 物理页——缺页处理程序在 `mm->pgd` 链上填的任何 PTE，node 表自动可见。只有**顶层 PGD 项**需要同步（§6）。
 
 ### 3.3 状态机不变量（关键）

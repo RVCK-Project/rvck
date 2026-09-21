@@ -8,7 +8,7 @@
 - 架构沿革：v2 判定模型（auto/on 双模式）→ 2026-09-10 修复轮 →
   v3.1 放置驱动模型（auto 删除，唯一模式 on；见设计文档）
 
-## 已发现并修复的 bug（3 + 2 个，均已闭环）
+## 已发现并修复的 bug（3 + 3 个，均已闭环）
 
 | # | 现象 | 根因 | 修复 commit |
 |---|---|---|---|
@@ -16,7 +16,8 @@
 | T2 | 模块 churn 下 insmod 经子树取指 cause 0xc inst fault Oops（4/4 复现） | `module_enable_ro/x` 走 set_memory_* → pageattr 只改 master 表 pte 权限位、不重放 dup 子树 → 子树 pte 冻结在 module_alloc 时的 NX；次因：vmap 地址复用时 pgtbl_mod_mask=0 连 vmap 重放也被跳过 | 50f6ecdbf603：pageattr `__set_memory` 出口对 vmalloc/module 地址补 `arch_sync_kernel_mappings` 重放；波及面同构的 BPF JIT/ftrace trampoline 一并覆盖 |
 | T3 | Oops 时 show_dup_pte 打印"子树全 0"，误导排查走向"映射丢失" | 子树根挂 ktext PGD 项下充当**下一级**表（SV48=pud 级），walk 却用 pgd_index 索引；dup_pgd_present（后随死兜底链移除）同款错位 | 8c2ff8bdaa96：两处 walk 改 synthetic root entry，折叠级 offset 链按子树真实级别索引（sv39/48/57 通吃） |
 | T5 | 调试内核（PREEMPT_COUNT+DEBUG_ATOMIC_SLEEP）chaos 首轮 boot+3s panic：scheduling-while-atomic WARN 后 U 态 fault 被误判 Fatal exception in interrupt | `__mmdrop` 从 finish_task_switch 的 mmdrop_sched/kick_drain 路径减掉最后 mm_count 时 preempt 仍关，`dupktext_mm_exit` 的 cancel_work_sync（__flush_work 无条件 might_sleep）在该窗口睡眠；prod（PREEMPT_COUNT=n）下 in_atomic() 恒 false 同样睡但不可观测（18h 压测无声通过即为佐证） | fork.c `dupktext_mmdrop_defer()`：__mmdrop 前钩，PREEMPT_COUNT 构建下 atomic 一律经 mm->async_put_work 把整个 __mmdrop 交给 kworker（复用 mmdrop_async 既有车辆）；PREEMPT_COUNT=n 编译期 no-op 保持 prod 行为不变 |
-| T6 | 同调试构建 chaos 每轮 2 次 sleeping-function BUG：insmod → module_alloc → vmap 重放（arch_sync_kernel_mappings）持 vmap_area_lock 关中断下 GFP_PGTABLE_KERNEL 分配 | T2 修复的重放点被 vmalloc 原子区（vmap_area_lock + irqs off）调用，dup_pgd_copy 缺页表页时走可睡眠分配；prod 下同样静默 | dup_page_alloc_node 按 preemptible() 选 gfp：atomic 路径 GFP_ATOMIC|__GFP_ZERO，失败落 arch_sync_kernel_mappings 既有的 failed-replay 契约（warn + 子树 stale 到下次 idempotent 全槽重放补齐；module 加载流程后续可睡眠 set_memory_* 重放必然再补一轮）；!PREEMPT_COUNT 保持 GFP_PGTABLE_KERNEL 不变 |
+| T6 | 同调试构建 chaos 每轮 2 次 sleeping-function BUG：insmod → module_alloc → vmap 重放（arch_sync_kernel_mappings）持 vmap_area_lock 关中断下 GFP_PGTABLE_KERNEL 分配 | T2 修复的重放点被 vmalloc 原子区（vmap_area_lock + irqs off）调用，dup_pgd_copy 缺页表页时走可睡眠分配；prod 下同样静默 | dup_page_alloc_node 按 preemptible() 选 gfp：atomic 路径 GFP_ATOMIC\|__GFP_ZERO，失败落 arch_sync_kernel_mappings 既有的 failed-replay 契约（warn + 子树 stale 到下次 idempotent 全槽重放补齐；module 加载流程后续可睡眠 set_memory_* 重放必然再补一轮）；!PREEMPT_COUNT 保持 GFP_PGTABLE_KERNEL 不变 |
+| T7 | 评审发现（静态论证，未观测现场）：PER_VMA_LOCK=y 下 node 表用户半顶层项可永久丢失——只持 VMA 锁的首触缺页装 `mm->pgd[idx]` 并 forward 进 BUILDING 表，forward 写（set_pgd 单字）恰落进建表 worker memcpy 同字 read→store 间隙时被覆盖；此后该范围经 node 表反复 fault（master 正常、硬件仍走 node 表）活锁。窗口 ns 级（18h 压测未命中），设计文档旧前提"缺页全程持 mmap_read_lock"在 PER_VMA_LOCK=y 下不成立 | 钩子生产者分两类锁域：mmap 读写锁生产者被 `mmap_write_lock` 快照互斥；VMA 锁生产者在写锁域之外，其 forward 写与 memcpy 构成同字双写竞态，输者即永久缺项 | `dupktext_build_one` 解锁前（仍持写锁）对用户半做"缺失补拷"重扫：master 顶层项在写锁域内单调（顶层拆除同锁），单次读即可判定缺失；重扫写与并发 forward 写同值，任意交错终态 present+正确，窗口严格闭合；内核半无此问题（缺失由 vmalloc_fault 按 SATP 直修当前表） |
 
 T5/T6 定因背景：2026-09-20 调试构建轮（用户批准的置信度提升动作）。
 调试 config = prod config + DEBUG_ATOMIC_SLEEP/DEBUG_SG/SCHED_STACK_END_
