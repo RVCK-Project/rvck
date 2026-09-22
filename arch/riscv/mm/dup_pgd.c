@@ -746,27 +746,63 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 	if (!dup_pgt[nid].kernel_pgd)
 		goto clear;
 
-	pgd = (pgd_t *)get_zeroed_page(GFP_KERNEL);
-	if (!pgd)
-		goto clear;			/* retry next tick */
+	pgd = READ_ONCE(d->node_pgd[nid]);
+	if (!pgd) {
+		pgd = (pgd_t *)get_zeroed_page(GFP_KERNEL);
+		if (!pgd)
+			goto clear;		/* retry next tick */
 
-	/* Zeroed so that uninstalled user-half slots read as none without a
-	 * store; race closure comes from the present-guard in the user-half
-	 * arm below, not from the zero page. */
+		/* Zeroed so that uninstalled user-half slots read as none
+		 * without a store; race closure comes from the present-guard
+		 * in the user-half arm below, not from the zero page. */
 
-	/* Publish the pointer in BUILDING state *before* filling it.
-	 * select() keeps falling back to mm->pgd while state < READY, but the
-	 * forward-sync hook target set (node_pgd non-NULL) already includes
-	 * this table, so top-level entries installed during the fill window
-	 * are written straight into it. */
+		/* Publish the pointer *before* filling it; the BUILDING state
+		 * store lags (it happens right below, common to both paths).
+		 * The gap is harmless: hooks key on the pointer alone and
+		 * select() on the state alone - select() keeps falling back
+		 * to mm->pgd while state < READY, but the forward-sync hook
+		 * target set (node_pgd non-NULL) already includes this table,
+		 * so top-level entries installed from publication onward are
+		 * written straight into it. */
+		smp_store_release(&d->node_pgd[nid], pgd);
+	}
+	/* (Re)enter BUILDING. For a reused spare the pointer never left
+	 * the hooks' target set across the killed attempt's NONE interval,
+	 * so installs were forwarded and teardowns cleared throughout - it
+	 * holds no stale entries, and the fill loop below only backfills
+	 * slots installed before that first publication (see the killed
+	 * branch below). */
 	atomic_set(&d->node_state[nid], DUPKTEXT_BUILDING);
-	smp_store_release(&d->node_pgd[nid], pgd);
 
+	/* Why the WRITE flavor: the fill's only correctness dependency on
+	 * this lock is the window property "no top-level teardown while the
+	 * loop runs" (master entries monotonic => per-slot value unique =>
+	 * the present-guard commutation closes the VMA-lock-fault race).
+	 * free_pgtables runs under the write side of this very rwsem, so an
+	 * mmap_read_lock would exclude exactly that and is the minimal
+	 * sufficient exclusion - read-lock allocators would simply join the
+	 * same commutation set the per-VMA-lock faults are already in. The
+	 * write lock is kept as the conservative choice: it additionally
+	 * quiets read-lock allocators during the one-shot fill, shrinking
+	 * the concurrent-writer set to the minimum that had to be argued
+	 * correct anyway. */
 	rc = mmap_write_lock_killable(mm);
 	if (rc) {
-		/* Killed: drop the half-built table, stay NONE, retry later. */
-		free_page((unsigned long)pgd);
-		d->node_pgd[nid] = NULL;
+		/* Killed: abandon the attempt, stay NONE, retry later.
+		 *
+		 * Do NOT free the page, and do NOT unpublish it: the forward
+		 * hooks are lockless, so a hook that sampled node_pgd[nid]
+		 * just before an unpublish could still run its set_pgd()
+		 * after the free - an 8-byte write into a page the buddy may
+		 * already have handed out again. No barrier closes that
+		 * window (read->set_pgd racing unpublish->free needs a grace
+		 * period, which lockless readers do not give us). Instead
+		 * the page stays published as a spare: with the slot back in
+		 * NONE, select() keeps returning mm->pgd, the hooks keep the
+		 * spare maintained across the NONE interval, and the next
+		 * attempt reuses it above. The only freer is
+		 * dupktext_mm_exit(), which runs after cancel_work_sync()
+		 * with mm_users == 0 - no fault, hence no hook, can race it. */
 		atomic_set(&d->node_state[nid], DUPKTEXT_NONE);
 		goto clear;
 	}
@@ -803,7 +839,7 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 	 * the forward, losing the entry for good: the fault handler only
 	 * fixes mm->pgd while hardware keeps walking this table, so later
 	 * accesses to the range would refault forever. Hence the
-	 * pgd_present() guard: only a freshly-sampled present entry is
+	 * present-guard: only a freshly-sampled present entry is
 	 * stored, and since master top-level entries are monotonic while
 	 * the write lock is held (top-level teardown runs under the same
 	 * lock), that value is exactly what the forward hooks store - every
@@ -820,7 +856,16 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 			pgd_t m = READ_ONCE(mm->pgd[i]);
 			pgd_t n = READ_ONCE(pgd[i]);
 
-			if (!pgd_present(m))
+			/* Raw Valid-bit test, NOT pgd_present(): with p4d
+			 * folded into pgd (sv39 and sv48) pgd_present() is the
+			 * generic constant-true placeholder - the folding model
+			 * judges that very word through the p4d_ and pud_
+			 * direct view instead - so it would never skip here and
+			 * this loop would commit sampled-nones, reopening the
+			 * race closed above. A user-half master slot is either
+			 * 0 or a next-table pointer, so testing the hardware
+			 * Valid bit directly is exact in every folding mode. */
+			if (!(m.pgd & _PAGE_PRESENT))
 				continue;
 			if (n.pgd != m.pgd)
 				set_pgd(pgd + i, m);
@@ -933,9 +978,12 @@ void dupktext_mm_exit(struct mm_struct *mm)
 	}
 
 	for (nid = 0; nid < dup_node_span; nid++) {
-		int state = atomic_read(&d->node_state[nid]);
-
-		if ((state != DUPKTEXT_NONE) && d->node_pgd[nid]) {
+		/* Free regardless of slot state: a killed build leaves its
+		 * page published as a spare with state NONE (see
+		 * dupktext_build_one). After cancel_work_sync() with
+		 * mm_users == 0 no fault can run, hence no hook can race
+		 * these frees. */
+		if (d->node_pgd[nid]) {
 			free_page((unsigned long)d->node_pgd[nid]);
 			d->node_pgd[nid] = NULL;
 		}

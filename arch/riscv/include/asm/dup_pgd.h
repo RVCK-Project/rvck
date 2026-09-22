@@ -43,10 +43,15 @@ enum dupktext_mode {
 /**
  * struct dupktext_mm - per-mm carrier for per-node pgd tables (permm design §2).
  * @node_pgd[i]:        per-node pgd root, index strictly == node id. NULL until
- *                      published. Sized MAX_DUP_PGD_NODES: the supported_check()
- *                      boot gate rejects any topology with node ids beyond it,
- *                      so the carrier never needs more slots (and stays ~200B
- *                      regardless of a large NODES_SHIFT config).
+ *                      published; once published (first build attempt) it stays
+ *                      published for the mm's lifetime - a killed attempt keeps
+ *                      its page up as a spare (the lockless hooks keep
+ *                      servicing it while the slot is NONE) and only
+ *                      dupktext_mm_exit() frees it. Sized MAX_DUP_PGD_NODES:
+ *                      the supported_check() boot gate rejects any topology
+ *                      with node ids beyond it, so the carrier never needs
+ *                      more slots (and stays ~200B regardless of a large
+ *                      NODES_SHIFT config).
  * @node_state[i]:      slot lifecycle, see enum dupktext_slot_state.
  * @build_pending:      queue_work() dedup bitmap only - NOT a state machine;
  *                      cleared on both success and failure.
