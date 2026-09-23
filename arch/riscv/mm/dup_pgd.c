@@ -867,8 +867,25 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 			 * Valid bit directly is exact in every folding mode. */
 			if (!(m.pgd & _PAGE_PRESENT))
 				continue;
-			if (n.pgd != m.pgd)
+			if (n.pgd != m.pgd) {
+				unsigned long flags;
+
+				/* Same lock as the hooks: a per-VMA-lock
+				 * fault's forward store of this very slot
+				 * must not land between our (locked)
+				 * sample and commit... and since BOTH
+				 * sides now sample inside the lock and
+				 * the mmap write lock keeps master
+				 * entries monotonic, the values written
+				 * are identical anyway - the lock makes
+				 * the commutation argument unconditional. */
+				spin_lock_irqsave(&dup_pgt[nid].pgd_lock,
+						  flags);
+				m = READ_ONCE(mm->pgd[i]);
 				set_pgd(pgd + i, m);
+				spin_unlock_irqrestore(&dup_pgt[nid].pgd_lock,
+						       flags);
+			}
 		} else {
 			pgd[i] = READ_ONCE(init_mm.pgd[i]);
 		}
@@ -1009,11 +1026,21 @@ void dupktext_sync_pgd_new(struct mm_struct *mm, unsigned long addr)
 
 	for (i = 0; i < dup_node_span; i++) {
 		pgd_t *pgd = READ_ONCE(d->node_pgd[i]);
+		unsigned long flags;
 
 		if (!pgd)
 			continue;
+		/* Sample-and-commit must be atomic vs dupktext_sync_pgd_clear
+		 * and the build fill (same lock): without it a stalled
+		 * sample of a present entry can commit after a concurrent
+		 * munmap's clear+free_pgtables, leaving a stale-present in
+		 * a READY table pointing at freed pages (observed: reads of
+		 * munmapped memory succeeding with freed-page garbage via
+		 * the node table - F2 repro, bb_20260922_f2_hit.log.keep). */
+		spin_lock_irqsave(&dup_pgt[i].pgd_lock, flags);
 		set_pgd(&pgd[pgd_index(addr)],
 			READ_ONCE(mm->pgd[pgd_index(addr)]));
+		spin_unlock_irqrestore(&dup_pgt[i].pgd_lock, flags);
 	}
 }
 
@@ -1039,10 +1066,17 @@ void dupktext_sync_pgd_clear(struct mm_struct *mm,
 
 		for (i = 0; i < dup_node_span; i++) {
 			pgd_t *pgd = READ_ONCE(d->node_pgd[i]);
+			unsigned long flags;
 
 			if (!pgd)
 				continue;
+			/* Same lock as the forward hook and the build fill:
+			 * a clear racing an in-flight hook store could
+			 * otherwise be reordered after it (hook commits the
+			 * stale sample post-clear). */
+			spin_lock_irqsave(&dup_pgt[i].pgd_lock, flags);
 			set_pgd(&pgd[idx], __pgd(0));
+			spin_unlock_irqrestore(&dup_pgt[i].pgd_lock, flags);
 		}
 	}
 }
