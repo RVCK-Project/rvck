@@ -1,4 +1,4 @@
-# dupktext 验证总结（异常场景 12h 轮 + 修复轮 + 放置驱动重验 + 分支覆盖轮）
+# dupktext 验证总结（异常场景 12h 轮 + 修复轮 + 放置驱动重验 + 分支覆盖轮 + F 系定向复现轮）
 
 - 分支：pr-duptext（内核 6.6.143+，本页最新轮基线 962fddd69f28）
 - 环境：QEMU virt 2 node × 1 CPU（附加 4 node 边界轮）、SV48、
@@ -29,6 +29,73 @@ panic 消失但暴露 T6（每轮 7→2 次签名收敛，堆栈换轨）；T6 �
 6 轮 chaos 全绿（CHAOS_KERNEL_ERRS=0、loads=20/轮、pgdready~5400/轮、
 零 sleeping-BUG/零 Oops/panic）。两个 bug 均为"prod 构建下不可观测、调试
 构建首轮现形"的睡眠违规——验证了调试构建这步动作的价值。
+
+## F 系定向复现轮（2026-09-22/23，基线 c86d394 → 3-commit 修复栈）
+
+背景：T7 修复（c86d394）7.5h 压测零异常后，代码评审发现压测干净
+不构成安全证明——`pgd_present()` 在 p4d 折叠进 pgd（sv39/sv48，
+含全部压测配置 sv57=off→SV48）时是通用恒真占位符
+（pgtable-64.h:361-367），c86d394 的 T7 present-guard 实为死代码。
+本轮方法：**boot 参数插桩拉宽窗口**（`dupktext_stall_us=<fill>,<hook>`，
+udelay 默认 0）+ 探针 dupmode v3.5 新增 M20/M21 + 修复后同几何归零。
+
+### 结论表
+
+| # | 现象 | 根因 | 处置 |
+|---|---|---|---|
+| F1 | fill 循环条件 store 无有效守卫：采样-提交间隙内 VMA-lock fault 的 forward 安装可被 stale-none 提交覆盖，表 READY 后该槽永久缺项（后续 fault 只修 mm->pgd，下层全 present 无 alloc 尾无 forward → 理论活锁） | guard 用 pgd_present()（折叠下恒真）+ 提交无条件 `if (n != m) store m` | c263dc76：裸 Valid 位测试 `m.pgd & _PAGE_PRESENT`（用户半 master 槽非 0 即下一级表指针，各折叠模式精确）；20ms/25ms 雨奏几何未抓到活锁实锤（窗口对齐难度高），修复为构造性闭合 |
+| F2 | **已实锤复现**：READY node 表持久映射已释放页——munmap 后读该区间**不 fault 且读回数据**（写 0x3333 读回 0x3333，经 node 表走 stale pud） | forward hook（__p*p_alloc 尾，VMA 锁域/mmap 写锁域外）"读 master→写 dup 表"非原子；并发 munmap（mmap 写锁）pgd_clear+free_pgtables 嵌入间隙，stale-present 残存于 sync_pgd_clear 扫描之后 | 815ee4e7：hook store、build fill 每槽提交、sync_pgd_clear 三方全部持 per-node pgd_lock（锁内采样 master），cleared 槽不可能被在途采样复活。**阳性对照**：坏内核+stall 3/3 轮命中（bb_20260923_f2_broken_stall_r11..13）；**修复归零**：同几何 0/8+ 轮（v1/v2/v5/v6/v8-v10/v12-v15/v19/v20/v22/v23/v26-v28） |
+| F3 | killed-build 分支 `free_page`+unpublish 与 lockless hook 采样-写窗口构成 UAF | mmap_write_lock_killable 被信号打断时释放半建表；hook 可能已采样旧指针 | c263dc76：killed 分支不 free 不 unpublish，页留作 spare（NONE 期间 hooks 继续维护，唯一 freer 是 mm_exit 且在 cancel_work_sync+mm_users==0 后）——**构造性消除 free**。补充定因：killed 分支实际不可达——mmap_write_lock_killable 的等待者是 kworker（dupktext_build_work），kworker 不受用户信号，killable 唤醒无触发源；F3 属理论暴露。KASAN 验证：修复版内核 + KASAN + M21 40×kill 风暴 + M20 全套 + stall=2000,2000 **全绿零 KASAN 报告**（bb_20260923_kasan_clean_r4）；坏内核+KASAN+M21v2（父进程随机延迟击杀版）同几何阴性（与"killed 分支不可达"分析一致） |
+| F4 | kick 单槽 busy 丢弃疑似活性缺口 | — | **判非 bug**：drain 在每个 finish_task_switch 必消费（同 CPU 单消费者），槽 busy 窗口仅一次切换；被丢请求在下次 switch_mm（prev≠next 时 select 必重入 NONE 分支）重记，且 recheck+compensate 兜底 current；T 饿死需"槽永busy且T永为incoming"矛盾条件。未修 |
+
+### 探针资产（dupmode v3.5，编入 rootfs_dupmode.cpio.gz）
+
+- **M20a fill-vs-fwd**：子进程先绑 cpu1 触发建表 kick，等 /proc 槽位出
+  `B`（BUILDING）后按 25ms（rdtime 忙等，nanosleep 受 HZ=250 粒度限制
+  不可用）节奏对 200 个 1GB 跨度预映射区逐个首触——安装"降雨"覆盖 fill
+  光标整个爬行过程（fill 窗口 k=[20k,40k]ms，雨 k=25k ms 恒落窗内）；
+  READY 后全量校验哨兵。F1 命中形态=校验读活锁（boot 级可观测）。
+- **M20b fwd-vs-clear**：同 mm 双线程（clone VM|FS|FILES）；A 循环
+  remap chunk4+chunk8 并首触（hook 触发后被 <hook> stall 挂住）、等
+  4ms、读已 munmap 的 chunk6；B 死循环 munmap 两 chunk。**epoch 判别**
+  （m20_a/b_epoch 共享计数）：仅当观测读前后 B 的 munmap 对数递增
+  （chunk 确在 remap 之后被 B 拆除）才判 F2 HIT——否则 A 自己 remap 的
+  新 VMA 合法服务该访问（良性探针竞态，曾致 v22 一轮假阳性）。
+- **M21 kill-vs-build**：子进程绑 cpu1 等 READY 后无限首触循环（每次
+  触发 forward hook 被 <hook> stall），父进程随机 1-9ms 延迟 SIGKILL；
+  40 轮。注：自杀版（旧 M21）结构上打不中 F3（信号在用户态返回点递
+  送，进程不可能死在自己的 hook 内）。
+- 坑记录：QEMU riscv timebase=10MHz（rdtime 忙等常数按 10^7/s 算）；
+  HZ=250 下 msleep 最小粒度 4ms；ko 必须随内核重建（module_layout
+  版本失配 → M15/M17/M19 全 FAIL rc=3/fffffff8）；M21 探针绑核必须
+  在 poll_slots 之前（否则子进程落在镜像 node 永不建表、静默超时）。
+
+### Kconfig 脆弱点（本轮踩坑）
+
+`HIGHMEM`（riscv Kconfig default y）× `NUMA` × `SPARSEMEM_VMEMMAP`
+组合触发 arch/riscv/mm/init.c:194 `#error`；`make olddefconfig` 会把
+HIGHMEM 重新拉起并可能丢 `# CONFIG_DUPKTEXT is not set`→CONFIG_DUPKTEXT=y
+行。208 的 .config 已固定为 HIGHMEM=n + DUPKTEXT=y；改 config 后**不要
+再跑 olddefconfig**，或改完用 python/sed 精确回写再直接 make。
+
+### 修复提交（208 pr-duptext，未 push）
+
+```
+3bba2c83ad81 riscv: mm: dupktext: add dupktext_stall_us debug knobs to widen race windows
+815ee4e7fa27 riscv: mm: dupktext: serialize forward hooks and build fill under the node pgd_lock
+c263dc766bc6 riscv: mm: dupktext: test the raw Valid bit in the fill guard and keep killed-build pages as spares
+c86d39428512 riscv: mm: dupktext: fill node tables in one condition-store pass   (基线)
+```
+
+交付物（/mnt/home/heyilin/dupktext_repro/）：Image `8fe4c3ab`（prod，
+3-commit 栈）+ rootfs `c558897f`（dupmode v3.5 + 匹配 ko），
+stall=0/2000/20000 全套 M1-M21 全 PASS（bb_20260923_prod_final_m1m21）。
+归档：`bb_20260922_f2_hit`（坏内核首轮 F2 现场）、`bb_20260922_f2fix_v1`
+、`bb_20260923_f2_broken_stall_r11..13`（阳性 3/3）、`bb_20260923_f2fix_*
+`、`bb_20260923_kasan_clean_r4`（修复版 KASAN 全绿）、`bb_20260923_prod_
+final_m1m21`（最终全绿）等 20+ 个 .log.keep。
+
+### T5/T6 原始定因记录
 
 T2 定因证据链：AUDIT 插桩证明子树 pud 全程 present（排除映射丢失）→
 无条件 vmap 重放仍 fault（排除 mask 门控单因）→ master pte 现场 X 位在
