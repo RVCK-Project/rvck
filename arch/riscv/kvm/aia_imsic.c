@@ -57,6 +57,9 @@ struct imsic {
 	int vsfile_hgei;
 	void __iomem *vsfile_va;
 	phys_addr_t vsfile_pa;
+	/* A partial retarget can keep this VS-file reachable until destruction. */
+	int failed_vsfile_cpu;
+	int failed_vsfile_hgei;
 
 	/* IMSIC SW-file */
 	struct imsic_mrif *swfile;
@@ -621,6 +624,9 @@ static void imsic_vsfile_cleanup(struct imsic *imsic)
 
 	if (old_vsfile_cpu >= 0)
 		kvm_riscv_aia_free_hgei(old_vsfile_cpu, old_vsfile_hgei);
+	if (imsic->failed_vsfile_cpu >= 0)
+		kvm_riscv_aia_free_hgei(imsic->failed_vsfile_cpu,
+				      imsic->failed_vsfile_hgei);
 }
 
 static void imsic_swfile_extirq_update(struct kvm_vcpu *vcpu)
@@ -867,9 +873,57 @@ void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu)
 	kvm_riscv_aia_free_hgei(old_vsfile_cpu, old_vsfile_hgei);
 }
 
+static u64 imsic_msi_addr_mask(struct kvm *kvm)
+{
+	struct kvm_aia *aia = &kvm->arch.aia;
+	u64 group_mask = BIT_ULL(aia->nr_group_bits) - 1;
+
+	return (group_mask << (aia->nr_group_shift - IMSIC_MMIO_PAGE_SHIFT)) |
+	       (BIT_ULL(aia->nr_hart_bits + aia->nr_guest_bits) - 1);
+}
+
+static int imsic_vsfile_target_replace(struct kvm_vcpu *vcpu, phys_addr_t vsfile_pa)
+{
+	struct kvm *kvm = vcpu->kvm;
+	struct kvm_aia *aia = &kvm->arch.aia;
+	struct imsic *imsic = vcpu->arch.aia_context.imsic_state;
+	struct riscv_iommu_ir_target *target = &aia->targets[vcpu->vcpu_idx];
+	struct riscv_iommu_ir_vcpu_info vcpu_info = {
+		.cmd = RISCV_IOMMU_IR_UPDATE_TARGET,
+		.owner = kvm,
+		.msi_addr_mask = imsic_msi_addr_mask(kvm),
+	};
+	struct kvm_kernel_irqfd *irqfd;
+	int ret;
+
+	guard(spinlock_irqsave)(&kvm->irqfds.lock);
+
+	if (imsic->vsfile_cpu < 0) {
+		target->type = RISCV_IOMMU_IR_TARGET_IMSIC;
+		target->hpa = vsfile_pa;
+		return 0;
+	}
+
+	vcpu_info.msi_addr_pattern = (target->gpa >> IMSIC_MMIO_PAGE_SHIFT) &
+				     ~vcpu_info.msi_addr_mask;
+	vcpu_info.target = *target;
+	vcpu_info.target.type = RISCV_IOMMU_IR_TARGET_IMSIC;
+	vcpu_info.target.hpa = vsfile_pa;
+	list_for_each_entry(irqfd, &kvm->irqfds.items, list) {
+		if (!xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd))
+			continue;
+
+		ret = irq_set_vcpu_affinity(irqfd->producer->irq, &vcpu_info);
+		if (ret)
+			return ret;
+	}
+	*target = vcpu_info.target;
+
+	return 0;
+}
+
 int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu)
 {
-	unsigned long flags;
 	phys_addr_t new_vsfile_pa;
 	struct imsic_mrif tmrif;
 	void __iomem *new_vsfile_va;
@@ -887,11 +941,12 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu)
 	if (!imsic)
 		return 1;
 
-	/* Read old IMSIC VS-file details */
-	read_lock_irqsave(&imsic->vsfile_lock, flags);
-	old_vsfile_hgei = imsic->vsfile_hgei;
-	old_vsfile_cpu = imsic->vsfile_cpu;
-	read_unlock_irqrestore(&imsic->vsfile_lock, flags);
+	scoped_guard(read_lock_irqsave, &imsic->vsfile_lock) {
+		if (imsic->failed_vsfile_cpu >= 0)
+			return -EIO;
+		old_vsfile_hgei = imsic->vsfile_hgei;
+		old_vsfile_cpu = imsic->vsfile_cpu;
+	}
 
 	/* Do nothing if we are continuing on same CPU */
 	if (old_vsfile_cpu == vcpu->cpu)
@@ -938,14 +993,22 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu)
 	if (ret)
 		goto fail_free_vsfile_hgei;
 
-	/* TODO: Update the IOMMU mapping ??? */
+	/* Keep target replacement and VS-file publication together. */
+	scoped_guard(write_lock_irqsave, &imsic->vsfile_lock) {
+		/* Update the IOMMU mapping */
+		ret = imsic_vsfile_target_replace(vcpu, new_vsfile_pa);
+		if (ret) {
+			/* G-stage and some MSI PTEs may already use this file. */
+			imsic->failed_vsfile_cpu = vcpu->cpu;
+			imsic->failed_vsfile_hgei = new_vsfile_hgei;
+			goto fail_retarget;
+		}
 
-	/* Update new IMSIC VS-file details in IMSIC context */
-	write_lock_irqsave(&imsic->vsfile_lock, flags);
-	imsic_vsfile_set_hgei(imsic, vcpu->cpu, new_vsfile_hgei);
-	imsic->vsfile_va = new_vsfile_va;
-	imsic->vsfile_pa = new_vsfile_pa;
-	write_unlock_irqrestore(&imsic->vsfile_lock, flags);
+		/* Update new IMSIC VS-file details in IMSIC context */
+		imsic_vsfile_set_hgei(imsic, vcpu->cpu, new_vsfile_hgei);
+		imsic->vsfile_va = new_vsfile_va;
+		imsic->vsfile_pa = new_vsfile_pa;
+	}
 
 	/*
 	 * At this point, all interrupt producers have been moved
@@ -955,7 +1018,7 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu)
 
 	memset(&tmrif, 0, sizeof(tmrif));
 	if (old_vsfile_cpu >= 0) {
-		/* Read and clear register state from old IMSIC VS-file */
+		/* The synchronous IPI must run without vsfile_lock held. */
 		imsic_vsfile_read(old_vsfile_hgei, old_vsfile_cpu,
 				  imsic->nr_hw_eix, true, &tmrif);
 
@@ -978,6 +1041,10 @@ done:
 
 	/* Continue run-loop */
 	return 1;
+
+fail_retarget:
+	KVM_BUG(ret, kvm, "Failed to retarget forwarded MSIs: %d\n", ret);
+	return ret;
 
 fail_free_vsfile_hgei:
 	kvm_riscv_aia_free_hgei(vcpu->cpu, new_vsfile_hgei);
@@ -1203,6 +1270,7 @@ int kvm_riscv_vcpu_aia_imsic_init(struct kvm_vcpu *vcpu)
 	imsic->nr_eix = BITS_TO_U64(imsic->nr_msis);
 	imsic->nr_hw_eix = BITS_TO_U64(kvm_riscv_aia_max_ids);
 	imsic->vsfile_hgei = imsic->vsfile_cpu = -1;
+	imsic->failed_vsfile_hgei = imsic->failed_vsfile_cpu = -1;
 
 	/* Setup IMSIC SW-file */
 	swfile_page = alloc_pages(GFP_KERNEL | __GFP_ZERO,
