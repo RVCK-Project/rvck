@@ -1199,16 +1199,6 @@
 			status = "disabled";
 		};
 
-		usb3_portb_u3phy: phy@81f00000 {
-			compatible = "spacemit,k3-usb3-phy";
-			spacemit,syscon-apmu = <&syscon_apmu>;
-			spacemit,syscon-apb-spare = <&pll>;
-			reg = <0x0 0x81f00000 0x0 0x200>;
-			combo-usb-bit = <2>;
-			#phy-cells = <0>;
-			status = "disabled";
-		};
-
 		usb3_portb: usb3@81400000 {
 			compatible = "spacemit,k3-dwc3";
 			reg = <0x0 0x81400000 0x0 0x10000>;
@@ -1219,8 +1209,6 @@
 			interrupt-parent = <&saplic>;
 			clocks = <&syscon_apmu CLK_APMU_USB3_PORTB_BUS>;
 			resets = <&syscon_apmu RESET_APMU_USB3_PORTB>;
-			phys = <&usb3_portb_u2phy>, <&usb3_portb_u3phy>;
-			phy-names = "usb2-phy", "usb3-phy";
 			phy_type = "utmi";
 			snps,dis_enblslpm_quirk;
 			snps,dis_u2_susphy_quirk;
