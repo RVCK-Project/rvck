@@ -1,4 +1,4 @@
-# dupktext 验证总结（异常场景 12h 轮 + 修复轮 + 放置驱动重验 + 分支覆盖轮 + F 系定向复现轮）
+# dupktext 验证总结（异常场景 12h 轮 + 修复轮 + 放置驱动重验 + 分支覆盖轮 + F 系定向复现轮 + G 轮同步复验）
 
 - 分支：pr-duptext（内核 6.6.143+，本页最新轮基线 962fddd69f28）
 - 环境：QEMU virt 2 node × 1 CPU（附加 4 node 边界轮）、SV48、
@@ -182,6 +182,59 @@ build 竞态、hotplug 后 per-CPU 残留、ftrace patch 副本原子性），
   已记录的假阳性类别）。
 CPU 分布两 node 均匀（57:66），与 node 表无关联；七轮内核侧
 Oops/LOCKUP/panic/WARNING 计数均为 0。
+
+## G 轮同步复验与探针假挂死排查（2026-09-28，基线 300e37d2abb8 = F 系修复栈）
+
+F 系修复栈整理入本地 pr-duptext（4356e7b5 串行化 + 300e37d2 文档）后，
+从本地 HEAD 同步 208 重建（Image md5 `27746c5b`，零插桩纯代码）跑"发现
+更多问题"导向的验证矩阵。g3 轮出现 guest 静默挂死，排查定论：**内核零
+新问题，挂死与全部 SIGSEGV 均为测试程序 dupmode v3.5 自身缺陷**。
+
+### 验证矩阵
+
+| 轮次 | 内容 | 结果 |
+|---|---|---|
+| g1 | 纯 HEAD + dupmode v3.5 M1-M21（on 模式） | 全 PASS，0 内核异常 |
+| g2chaos | 模块 churn × dupmode 并发 | CHAOS_KERNEL_ERRS=0 |
+| g3asid | ASID 压测 runner（fcrunmode_asid.sh：40 dupmode 串行 + 600 taskset ping-pong + 200 CLONE_VM flap） | t=1873.4s 后 guest 静默，vCPU1 TCG 线程满转 49min → 触发排查 |
+| g4dbg | 调试构建（T5/T6 十项 config）+ 同 runner | 5.8h 完整通过（概率性未复现，排除内核随机竞态方向） |
+| g5 | **dupmode v3.6（探针修复）** + 同 runner | 40 实例 1487s 全部完成，干净 powerdown，ASID_KERNEL_ERRS=0 |
+
+### g3 挂死定因链（探针三缺陷 → v3.6 修复）
+
+1. **M20b 线程 B 标志错误（主因）**：`clone(CLONE_VM|SIGCHLD, ...)` 缺
+   CLONE_THREAD——B 是独立进程而非线程；A 死于 SEGV 后 `m20_go` 未清
+   零，B 被 init 收养成孤儿**死循环 munmap、pin cpu1、100% CPU**，把
+   同 pin cpu1 的 dupmode 主进程挤死 → 后续实例全部停滞（loaded 停在
+   50/200）。v3.6：改 `CLONE_VM|CLONE_FS|CLONE_FILES`，A 结束时清
+   `m20_go` + 延时自退。
+2. **parent 判读折叠丢失信号位**：`st >>= 8` 先于信号判读，child 死于
+   SIGSEGV(11) 被静默当 PASS。v3.6：先取 `sig = st & 0x7f` 再右移，
+   sig==11 计入 `m20b_segv` 不判 FAIL（观察写撞 munmap 洞是内核正确路径）。
+3. **M21 索引越界**：`p[(k & 1023) * 16384]` 最大 128MB > 64MB mmap，
+   k≥512 必 OOB SEGV，child 先于父 kill 死亡、kill 窗口失效。v3.6：改
+   `k & 511`。
+
+排查方法论：perf 采 vCPU 线程——`riscv_get_tb_cpu_state`+tb_lookup 高
+（用户态满转）、csrrw 仅 2.6%、do_interrupt 1%、无 softlockup
+（SOFTLOCKUP_DETECTOR=y 未触发）= 非内核态锁死，直指用户态死循环。
+
+SIGSEGV 全量定性（g3 88 次/10 实例 ≈ g5 318 次/40 实例，同量级）：M5
+中槽探针（SIGSEGV 即 PASS 判据，epc 0x12516）+ M20b 观察写撞 munmap
+洞（epc 0x12938，内核正确递送）。修复前后频率一致，证实均为探针预期
+路径而非内核行为。
+
+### G 轮交付与资产分支
+
+- 探针 dupmode v3.6（4 处修复，`m20b_segv` 显式计数）+ 匹配 ko →
+  rootfs_dupmode_v36.cpio.gz；v3.5 备份 dupmode.c.v35.bak（md5 f06f8387）。
+- **测试代码分支 `dupktext-tests`**（自 300e37d2abb8 分出，不进 Gerrit
+  代码线）：probes/{dupmode.c, benchcheck.c}、modules/{dupmod.c,
+  dupdiag.c, Makefile}、runners/{run_dupmode.sh, run_topo.sh,
+  run_branch.sh, run_freeze_hunt.sh, fcrunmode_asid.sh}、patches/（F 系
+  stall 插桩 0001-0003 备份）+ README。
+- 归档：bb_20260928_{resync_g1, resync_g2chaos, g3asid_sigsegv,
+  g4dbg_full_5p8h, g5_v36_clean}.log.keep。
 
 ## 测试链路（现役）
 
