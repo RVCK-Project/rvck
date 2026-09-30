@@ -98,7 +98,7 @@ void dupktext_mm_init(mm) { mm->dupktext = 开启 ? kzalloc载体 : NULL; }
 
 ### 3.2 lazy 建表：触发与执行分离
 
-**约束链**（为什么不能在 switch_mm 里同步建表）：`switch_mm` ← `__schedule`（rq->lock + 关中断 + preempt 禁止）；`set_mm_asid` 自身持 `raw_spin_lock_irqsave(&context_lock)`。此处**不可睡眠**——`__get_free_page(GFP_KERNEL)`、`kzalloc`、`mmap_write_lock` 全部非法。**queue_work 也不能在 select 里直接调**：`queue_work → kick_pool → wake_up_process` 需 pi_lock/task_rq_lock，与自身 rq->lock 自死锁（曾实测硬 lockup）。故"第一次切换 CPU 时建表"落地为**延迟一拍 + per-CPU 待办槽**：
+**约束链**（为什么不能在 switch_mm 里同步建表）：`switch_mm` ← `__schedule`（rq->lock + 关中断 + preempt 禁止）；`set_mm_asid` 自身持 `raw_spin_lock_irqsave(&context_lock)`。此处**不可睡眠**——`__get_free_page(GFP_KERNEL)`、`kzalloc`、`mmap_*_lock` 全部非法。**queue_work 也不能在 select 里直接调**：`queue_work → kick_pool → wake_up_process` 需 pi_lock/task_rq_lock，与自身 rq->lock 自死锁（曾实测硬 lockup）。故"第一次切换 CPU 时建表"落地为**延迟一拍 + per-CPU 待办槽**：
 
 ```c
 /* 触发（switch_mm 内，atomic-safe）：本次回退 mm->pgd，把建表意图记入待办 */
@@ -145,9 +145,10 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
     atomic_set(&d->node_state[nid], DUPKTEXT_BUILDING);
     smp_store_release(&d->node_pgd[nid], pgd);
 
-    mmap_write_lock_killable(mm);               /* 填充窗口 */
+    mmap_read_lock_killable(mm);                /* 填充窗口（读锁：只排除写侧顶层拆除，
+                                                   安装型并发全部放行，见下条封闭性） */
     /* 单遍分区填充（无 memcpy）：三个区域三个源。
-     * 用户半铁律：采样为 none 的 master 值绝不写回（pgd_present 守卫）——
+     * 用户半铁律：采样为 none 的 master 值绝不写回（裸 Valid 位守卫）——
      * 它可能比 forward 钩子已提交的项更旧（RVWMO 下两 load 观测可乱序）；
      * 只有新采样且 present 的项才写，其值与 forward 写同值同向、两两可交换，
      * 窗口内无任何写者可覆盖他人（详见下条封闭性）。n≠m 比较仅为省冗余写。 */
@@ -164,8 +165,7 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
             pgd[i] = READ_ONCE(init_mm.pgd[i]);  /* 内核半：init_mm 为权威源
                                 （mm->pgd 内核半 lazy，含 stale-PRESENT 项） */
     }
-    mmap_write_unlock(mm);
-
+    mmap_read_unlock(mm);
     atomic_set_release(&d->node_state[nid], DUPKTEXT_READY);  /* 此后 select 起用本表 */
 clear:
     clear_bit(nid, d->build_pending);  /* 成败皆清：位图只管去重，非状态机 */
@@ -173,7 +173,7 @@ clear:
 ```
 
 - BUILDING 发布前 select 持续回退 `mm->pgd`；READY 发布后**下一次** switch_mm 起用 node 表（`dup_last_pgd` 检测换表，§5）。丢失的只是建表期间一拍的本地化收益。
-- **填充窗口的并发封闭性**（关键不变量：采样为 none 的值绝不写回）：顶层项生产者按锁分为两类——持 `mmap_read_lock`/`mmap_write_lock` 的（mmap/munmap/GUP/持读锁缺页），被 `mmap_write_lock` 填充窗口直接互斥；以及 **PER_VMA_LOCK 下只持 VMA 锁的首触缺页**（`lock_vma_under_rcu` → `__handle_mm_fault` 顶层 `pXX_alloc`），**不受 mmap 写锁约束**，可与填充循环并发。对后者，闭合靠用户半的铁律 **`pgd_present(m)` 守卫**：master 采样为 none 就跳过（把该槽让给 forward 钩子），present 才写、且写值 = 当前 master 项——写锁期间 master 顶层项单调（顶层拆除同锁），该值与 forward 钩子写的**同值同向**，两两可交换（commutative），任意交错终态皆 present+正确。为什么守卫是必要的：采样与提交解耦——`m` 读到 none 可能只是 install 尚未传播到本 CPU（RVWMO 下两次 load 观测顺序不受源序约束），若此时 `n` 已读到 forward 的 V 并把 none 写回，即永久丢项（master 正常、硬件仍走 node 表，该范围反复 fault 活锁）；无条件 memcpy 的原罪正是把这种过期采样提交出去。`n≠m` 比较与 `get_zeroed_page` 零页都不是闭合的承重件：前者省冗余写，后者让未安装槽免写即正确。内核半不参与此纪律：唯一写者是填充循环（源 init_mm 为权威，mm->pgd 内核半 lazy 且含 stale-PRESENT 项），装表后的缺失由 `vmalloc_fault()` 按 SATP 现场修复（fault.c 直取当前表，非 `active_mm->pgd`）。
+- **填充窗口的并发封闭性**（关键不变量：采样为 none 的值绝不写回）：填充持 `mmap_read_lock`——其唯一正确性依赖是"循环期间无顶层拆除"（free_pgtables → pgd_clear 走**写侧**，被读侧排除，这是最小充分排除）。顶层项生产者于是全部与填充并发：**PER_VMA_LOCK 下只持 VMA 锁的首触缺页**（`lock_vma_under_rcu` → `__handle_mm_fault` 顶层 `pXX_alloc`）、以及持读锁的安装型分配（mmap/GUP/持读锁缺页）——两者都只**安装**顶层项（master 单调性不受破坏），加入同一交换集。闭合靠用户半的铁律 **裸 Valid 位守卫**：master 采样为 none 就跳过（把该槽让给 forward 钩子），present 才写、且写值 = 当前 master 项——读锁期间 master 顶层项单调（顶层拆除在写锁域，被读侧排除），该值与 forward 钩子写的**同值同向**，两两可交换（commutative），任意交错终态皆 present+正确。为什么守卫是必要的：采样与提交解耦——`m` 读到 none 可能只是 install 尚未传播到本 CPU（RVWMO 下两次 load 观测顺序不受源序约束），若此时 `n` 已读到 forward 的 V 并把 none 写回，即永久丢项（master 正常、硬件仍走 node 表，该范围反复 fault 活锁）；无条件 memcpy 的原罪正是把这种过期采样提交出去。`n≠m` 比较与 `get_zeroed_page` 零页都不是闭合的承重件：前者省冗余写，后者让未安装槽免写即正确。内核半不参与此纪律：唯一写者是填充循环（源 init_mm 为权威，mm->pgd 内核半 lazy 且含 stale-PRESENT 项），装表后的缺失由 `vmalloc_fault()` 按 SATP 现场修复（fault.c 直取当前表，非 `active_mm->pgd`）。
 - 下层物理页**天然共享**：node 表用户半 PGD 项值 = `mm->pgd` 同槽位值，指向同一张 PUD/PMD/PTE 物理页——缺页处理程序在 `mm->pgd` 链上填的任何 PTE，node 表自动可见。只有**顶层 PGD 项**需要同步（§6）。
 
 ### 3.3 状态机不变量（关键）

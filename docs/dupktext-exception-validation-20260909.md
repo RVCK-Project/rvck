@@ -236,6 +236,34 @@ SIGSEGV 全量定性（g3 88 次/10 实例 ≈ g5 318 次/40 实例，同量级�
 - 归档：bb_20260928_{resync_g1, resync_g2chaos, g3asid_sigsegv,
   g4dbg_full_5p8h, g5_v36_clean}.log.keep。
 
+## H 轮填充窗口锁降级复验（2026-09-29，基线 2cf50e600ac6 + 读锁改动）
+
+改动：`dupktext_build_one` 填充窗口 `mmap_write_lock_killable` →
+`mmap_read_lock_killable`（`mmap_write_unlock` → `mmap_read_unlock`）。
+依据：填充对 mmap 锁的唯一正确性依赖是"循环期间无顶层拆除"——
+free_pgtables → pgd_clear 走写侧，读侧即最小充分排除；持读锁的安装型
+分配（mmap/GUP/持读锁缺页）与 VMA 锁 fault 一样只安装顶层项（master
+单调性不破坏），加入同一交换集（裸 Valid 位守卫 + pgd_lock 串行化不变）。
+killed 分支 spare 页语义不变（down_read_killable 同样可被信号打断）；
+锁序 mmap_lock → pgd_lock 单向、无反向嵌套；填充不碰 VMA 无需
+vma_end_write_all 配对。
+
+| 轮次 | 内容 | 结果 |
+|---|---|---|
+| h1 | on 全套 M1-M21（stall=0） | 27 项全 PASS，MODE_KERNEL_ERRS=0，LOCKUP/Oops/panic=0 |
+| h2 | asid 压测 runner × 5.8h（stall=0 回归，stall 插桩 Image） | ASID_DONE + 干净 powerdown；320 SIGSEGV 全为 M5/M20b 已知探针路径；0 内核异常；9198 次建表 |
+| h3 | **F2/F1 定向窗口**：dupktext_stall_us=2000,2000 + M20a/M20b/M21 | 全 PASS（fill/hook 窗口各拉宽到 2ms 仍归零）——读锁下 pgd_lock 串行化 + 裸 Valid 位守卫继续闭合；8 SIGSEGV 均为已知路径 |
+| h3b | off 模式回归 | 建表类 M1/M3/M4/M7 等按预期 FAIL（0 建表）、压力项 PASS；0 异常 |
+| h4 | chaos（模块 churn × dupmode 并发，纯读锁 Image） | CHAOS_KERNEL_ERRS=0；1647 次建表；64 SIGSEGV 均为已知路径；0 内核异常 |
+| h5 | asid 压测 runner × 5.9h（纯读锁 Image） | 首跑因 208 整机断连维护窗口丢失（/tmp 清空），重发 h5r：ASID_DONE + 干净 powerdown（21211s）；320 SIGSEGV 已知路径；9346 次建表；0 内核异常 |
+| h6 | 反向编译（DUPKTEXT=n 全量重编） | EXIT_CODE=0（首次失败系 olddefconfig 拉回 HIGHMEM 撞 init.c:194 #error 的已知 Kconfig 坑，与改动无关；恢复 HIGHMEM=n 后通过，零 error） |
+| h6b | config 往返后 on 全套复跑（ko 随内核重编后） | 27 项全 PASS，MODE_KERNEL_ERRS=0（首轮 M15/M17/M19 FAIL 系 ko module_layout 失配已知坑，ko 重编 + rootfs 重打后归零） |
+
+结论：**填充窗口写锁 → 读锁降级验证通过**。安装型并发（读锁分配器 + VMA 锁
+fault）与填充并发的交换集论证在 stall=2000,2000 放大与 12h 级 asid/chaos
+压测下均未破。归档：bb_20260929_h{2,3,3b,4}_readlock_*.log.keep、
+bb_20260930_h5r_readlock_asid / h6_config_roundtrip / h6b_final_smoke.log.keep。
+
 ## 测试链路（现役）
 
 ```sh

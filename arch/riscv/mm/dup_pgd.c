@@ -489,8 +489,8 @@ int dup_pgd_copy_lock(int nid, unsigned long start, unsigned long end)
  * feature is up. Tables are built lazily and per actually-visited node:
  * the first switch_mm to a replica node's CPU records a kick (per-CPU
  * slot, drained in finish_task_switch); the work snapshots the user half
- * under mmap_write_lock and publishes the table one scheduling tick later
- * (select falls back to mm->pgd meanwhile - safe transition). Which nodes
+ * under the mmap read lock and publishes the table one scheduling tick
+ * later (select falls back to mm->pgd meanwhile - safe transition). Which nodes
  * a process MIGHT run on (affinity) is never consulted - the actual
  * running node is the only trigger, so a table exists exactly for the
  * replica nodes the mm has really run on.
@@ -774,19 +774,21 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 	 * branch below). */
 	atomic_set(&d->node_state[nid], DUPKTEXT_BUILDING);
 
-	/* Why the WRITE flavor: the fill's only correctness dependency on
+	/* Why the READ flavor: the fill's only correctness dependency on
 	 * this lock is the window property "no top-level teardown while the
-	 * loop runs" (master entries monotonic => per-slot value unique =>
-	 * the present-guard commutation closes the VMA-lock-fault race).
-	 * free_pgtables runs under the write side of this very rwsem, so an
-	 * mmap_read_lock would exclude exactly that and is the minimal
-	 * sufficient exclusion - read-lock allocators would simply join the
-	 * same commutation set the per-VMA-lock faults are already in. The
-	 * write lock is kept as the conservative choice: it additionally
-	 * quiets read-lock allocators during the one-shot fill, shrinking
-	 * the concurrent-writer set to the minimum that had to be argued
-	 * correct anyway. */
-	rc = mmap_write_lock_killable(mm);
+	 * loop runs" - master top-level entries must stay monotonic so that
+	 * every present value committed under the slot lock is the same one
+	 * the forward hooks store (see the user-half arm below). Top-level
+	 * teardown (free_pgtables -> pgd_clear) runs under the WRITE side of
+	 * this very rwsem, so the read side excludes exactly that - the
+	 * minimal sufficient exclusion. Read-lock allocators and per-VMA-lock
+	 * faults stay concurrent with the fill: they only INSTALL top-level
+	 * entries (monotonic, no teardown), so they join the same commutation
+	 * set the VMA-lock faults were already argued into. The former write
+	 * lock additionally quieted every read-lock fault in the system for
+	 * the duration of the one-shot fill - a strictly larger disruption
+	 * than this change needs to pay for. */
+	rc = mmap_read_lock_killable(mm);
 	if (rc) {
 		/* Killed: abandon the attempt, stay NONE, retry later.
 		 *
@@ -840,14 +842,16 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 	 * fixes mm->pgd while hardware keeps walking this table, so later
 	 * accesses to the range would refault forever. Hence the
 	 * present-guard: only a freshly-sampled present entry is
-	 * stored, and since master top-level entries are monotonic while
-	 * the write lock is held (top-level teardown runs under the same
-	 * lock), that value is exactly what the forward hooks store - every
-	 * writer in the window stores the same value in the same direction,
-	 * so the writes commute and every interleaving converges on
-	 * present+correct. The n != m compare is only a redundant-store
-	 * skip; the zeroed page is likewise not load-bearing for the race
-	 * (it just makes uninstalled slots read as none without a store).
+	 * stored, and since master top-level entries are monotonic
+	 * while the fill holds the mmap READ lock (top-level teardown
+	 * runs under the WRITE side of the same lock, which the read
+	 * side excludes), that value is exactly what the forward hooks
+	 * store - every writer in the window stores the same value in
+	 * the same direction, so the writes commute and every
+	 * interleaving converges on present+correct. The n != m compare
+	 * is only a redundant-store skip; the zeroed page is likewise
+	 * not load-bearing for the race (it just makes uninstalled
+	 * slots read as none without a store).
 	 */
 	for (i = 0; i < PTRS_PER_PGD; i++) {
 		if (i == KTEXT_PGD_INDEX) {
@@ -875,10 +879,12 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 				 * must not land between our (locked)
 				 * sample and commit... and since BOTH
 				 * sides now sample inside the lock and
-				 * the mmap write lock keeps master
-				 * entries monotonic, the values written
-				 * are identical anyway - the lock makes
-				 * the commutation argument unconditional. */
+				 * the mmap read lock keeps top-level
+				 * teardown out, master entries stay
+				 * monotonic - the values written are
+				 * identical anyway - the lock makes
+				 * the commutation argument
+				 * unconditional. */
 				spin_lock_irqsave(&dup_pgt[nid].pgd_lock,
 						  flags);
 				m = READ_ONCE(mm->pgd[i]);
@@ -890,7 +896,7 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 			pgd[i] = READ_ONCE(init_mm.pgd[i]);
 		}
 	}
-	mmap_write_unlock(mm);
+	mmap_read_unlock(mm);
 
 	/* Publish READY last: select() starts using the table only when
 	 * state >= READY, and the acquire read pairs with this release. */
