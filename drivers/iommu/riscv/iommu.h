@@ -47,6 +47,7 @@ struct riscv_iommu_msi_table {
 	const void *owner;
 	u64 required_caps;
 	struct xarray noflat_imsics;
+	unsigned int nr_noflat_irqs; /* forwarded IRQs relying on @noflat_imsics */
 };
 
 /* This struct contains protection domain specific IOMMU driver data. */
