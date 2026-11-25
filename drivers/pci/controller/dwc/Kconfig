@@ -441,7 +441,7 @@ config PCIE_ULTRARISC
 
 
 config PCIE_SPACEMIT_K1
-	tristate "SpacemiT K1 PCIe controller (host mode)"
+	tristate "SpacemiT PCIe controller (host mode)"
 	depends on ARCH_SPACEMIT || COMPILE_TEST
 	depends on OF && PCI_MSI
 	depends on HAS_IOMEM
