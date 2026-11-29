@@ -1,12 +1,23 @@
 # 阿里达摩院 提交列表（纯文本视图）
-# 共 429 个提交
-# 生成时间: 2026-11-27 15:24:02
+# 共 440 个提交
+# 生成时间: 2026-11-29 23:46:32
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
-c964f52c | 2026-11-27 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration
-42abdc4c | 2026-11-27 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()
-cba89d56 | 2026-11-27 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()
+2d39a3c7 | 2026-11-29 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration
+d53c92c6 | 2026-11-29 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()
+a1d62bd8 | 2026-11-29 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()
+faccd135 | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable Xuange PMU modules
+13836dc2 | 2026-11-25 | Dong Yan | docs: perf: document Xuange PCIe BMU PMU
+f9250b91 | 2026-11-25 | Dong Yan | drivers/perf: add Xuange PCIe BMU PMU support
+e5dab520 | 2026-11-25 | Dong Yan | MAINTAINERS: add Xuange CPM and DDR PMU drivers
+7b8d0743 | 2026-11-25 | Dong Yan | drivers/perf: add Xuange DDR PMU support
+5c653cd8 | 2026-11-25 | Dong Yan | docs: perf: document Xuange DDR PMU
+4e8e7a81 | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange DDR PMU
+83810945 | 2026-11-25 | Dong Yan | drivers/perf: add Xuange CPM PMU support
+e4bebde1 | 2026-11-25 | Dong Yan | docs: perf: document Xuange CPM PMU
+2b3893a4 | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange CPM PMU
+84978dfb | 2026-11-25 | Dong Yan | dt-bindings: vendor-prefixes: Add Xuange
 4990a7ac | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: separate device tree nodes with empty lines
 bee6abbe | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: fix UART pinctrl on Melon Pi and EVB
 317d88e3 | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: enable second GMAC on Melon Pi

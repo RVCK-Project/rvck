@@ -3,8 +3,8 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 429</li>
-<li><strong>统计时间</strong>: 2026-11-27 15:24:02</li>
+<li><strong>贡献提交数</strong>: 440</li>
+<li><strong>统计时间</strong>: 2026-11-29 23:46:32</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,6 +18,17 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [b0efd4ec](https://github.com/RVCK-Project/rvck/commit/b0efd4ec1ee9ee698f86de95391e8b2662d6bcb7) | 2023-09-14 | Sohil Mehta | arch: Reserve map_shadow_stack() syscall number for all architectures |
+| [0cfa1113](https://github.com/RVCK-Project/rvck/commit/0cfa1113a425cc28bfd1db76b65594e87763f466) | 2026-06-04 | ZhenXing Zhu | soc: thead: adapt AON drivers to new th1520-aon protocol API |
+| [9a3c82d3](https://github.com/RVCK-Project/rvck/commit/9a3c82d3ad7ad53f362a38643bf5ba5aa11af1e3) | 2026-06-04 | ZhenXing Zhu | drivers/soc/event: Add THEAD TH1520 event driver |
+| [4dd41266](https://github.com/RVCK-Project/rvck/commit/4dd41266c702b70505f8ee3522f534023955fb64) | 2026-06-04 | ZhenXing Zhu | drivers/watchdog: Add THEAD TH1520 pmic watchdog driver |
+| [eeb52343](https://github.com/RVCK-Project/rvck/commit/eeb5234339fe25e5b43f02a74bf5215625a93495) | 2026-06-03 | ZhenXing Zhu | riscv: dts: th1520: add watchdog nodes for reboot support |
+| [fdf3c69d](https://github.com/RVCK-Project/rvck/commit/fdf3c69d1bc038db23bb1d6059bafc97d582ce47) | 2026-06-03 | ZhenXing Zhu | riscv: th1520: lpi4a: fix fan not spinning |
+| [d11f34d3](https://github.com/RVCK-Project/rvck/commit/d11f34d3ebedb3ea40cb8680252978105f9d675b) | 2026-06-03 | ZhenXing Zhu | riscv: defconfig: th1520: fix DWMAC config symbol for ethernet |
+| [79f52bdb](https://github.com/RVCK-Project/rvck/commit/79f52bdb477ee3ec86358d6da0793640aef6c5f3) | 2024-04-19 | Robin Murphy | dma-mapping: Simplify arch_setup_dma_ops() |
+| [0fa825f7](https://github.com/RVCK-Project/rvck/commit/0fa825f71de14aa8e68c2cec506231b9e752d12c) | 2024-04-19 | Robin Murphy | iommu/dma: Centralise iommu_setup_dma_ops() |
+| [9ffe6e5e](https://github.com/RVCK-Project/rvck/commit/9ffe6e5e431c7864b2b5d2b2c008d9804b51a4bb) | 2024-04-19 | Robin Murphy | iommu/dma: Make limit checks self-contained |
+| [520cd6d9](https://github.com/RVCK-Project/rvck/commit/520cd6d90b33fb5e4573be2441345a44dbcabff9) | 2024-04-19 | Robin Murphy | dma-mapping: Add helpers for dma_range_map bounds |
 | [65c88671](https://github.com/RVCK-Project/rvck/commit/65c886713256b6d659554462ee3d06c8064b5d99) | 2024-04-19 | Robin Murphy | ACPI/IORT: Handle memory address size limits as limits |
 | [2c62fd42](https://github.com/RVCK-Project/rvck/commit/2c62fd4273a311d25157b7ae75c8b749dec98489) | 2024-04-19 | Robin Murphy | OF: Simplify DMA range calculations |
 | [4fa6351b](https://github.com/RVCK-Project/rvck/commit/4fa6351b9aee5ca5a3b3aca291f7720aeac415ad) | 2024-04-19 | Robin Murphy | OF: Retire dma-ranges mask workaround |
@@ -207,20 +218,9 @@
 | [edcb9edb](https://github.com/RVCK-Project/rvck/commit/edcb9edbba7d576333aa0d147ed6fe1e6123f935) | 2024-03-27 | Chen Pei | riscv: build: Support compiling kernel using Xuantie toolchain |
 | [442725c6](https://github.com/RVCK-Project/rvck/commit/442725c63e99d0ec6322a2d8fa6d1fae9620be54) | 2024-06-17 | David Li | i2s: remove debug message |
 | [e47885f8](https://github.com/RVCK-Project/rvck/commit/e47885f82b494d9c065f9f3cbd0d83eb5b83df8d) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the aon gpio range configuration error |
-| [52510caa](https://github.com/RVCK-Project/rvck/commit/52510caa3156bcc071d98e0943a3bc0582cd56ab) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix spi/qspi1 cs pin duplicate configuration error |
-| [7791afcf](https://github.com/RVCK-Project/rvck/commit/7791afcf198f182b019a7d8c5cbb835d60700e60) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the gpio range configuration error |
-| [b4ba84f0](https://github.com/RVCK-Project/rvck/commit/b4ba84f05746bbde94e122ae2f506ebfc36e69f7) | 2024-06-16 | Esther Z | drivers: regulator: add th1520 AON virtual regulator control support. |
-| [8333e86b](https://github.com/RVCK-Project/rvck/commit/8333e86b48f072acd5392f093cc825b692a95d61) | 2024-06-16 | Esther Z | dt-bindings: add AON resource id headfile |
-| [ccb4aa58](https://github.com/RVCK-Project/rvck/commit/ccb4aa588b76ed5ad7b02c709a67e182eb3d04c7) | 2024-06-16 | Esther Z | drivers: pmdomain: support th1520 Power domain control. |
-| [5aa4bff5](https://github.com/RVCK-Project/rvck/commit/5aa4bff572ac8ca8000e4f14fdbb9bdb40583cd4) | 2024-06-15 | David Li | i2s: add i2s driver for XuanTie TH1520 SoC |
-| [ea90098b](https://github.com/RVCK-Project/rvck/commit/ea90098b638d172cec2f2a1af510ab1696d6545d) | 2024-06-15 | David Li | configs: xuantie: correct definition of SoC Architecture |
-| [4370b518](https://github.com/RVCK-Project/rvck/commit/4370b5183b11d0dda896b71b8614db17ebd8b781) | 2024-06-11 | lst | i2c: designware: add support for hcnt/lcnt got from dt |
-| [6ea7c193](https://github.com/RVCK-Project/rvck/commit/6ea7c193c58fe527d85042f26d61aee6d6d58ee1) | 2024-06-06 | Xiangyi Zeng | riscv:dts:thead: Add TH1520 event and watchdog device node |
-| [fff99582](https://github.com/RVCK-Project/rvck/commit/fff995823a4577da74aa44d5750f282be334137b) | 2024-06-06 | Xiangyi Zeng | dt-bindings:wdt: Add Documentation for THEAD TH1520 pmic watchdog |
-| [51a3fdd9](https://github.com/RVCK-Project/rvck/commit/51a3fdd97383e507357eaaac38b5368c17db46f4) | 2024-06-06 | Xiangyi Zeng | drivers/watchdog: Add THEAD TH1520 pmic watchdog driver |
 ---
 
-**共 429 条提交，显示 201-400**
+**共 440 条提交，显示 201-400**
 
 [1](阿里达摩院.md) **[2]** [3](阿里达摩院_page3.md)
 
@@ -231,5 +231,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-27 15:24:02*
-*数据来源: 主分支 rvck-6.6@b420239d*
+*本页面最后更新于 2026-11-29 23:46:32*
+*数据来源: 主分支 rvck-6.6@d349355e*

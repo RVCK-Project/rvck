@@ -3,8 +3,8 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 429</li>
-<li><strong>统计时间</strong>: 2026-11-27 15:24:02</li>
+<li><strong>贡献提交数</strong>: 440</li>
+<li><strong>统计时间</strong>: 2026-11-29 23:46:32</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,9 +18,20 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [c964f52c](https://github.com/RVCK-Project/rvck/commit/c964f52c717a88a71208097e74cd6a00a31f1fe9) | 2026-11-27 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration |
-| [42abdc4c](https://github.com/RVCK-Project/rvck/commit/42abdc4c0bafe9073800eda3f19b51f09220c26f) | 2026-11-27 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_a... |
-| [cba89d56](https://github.com/RVCK-Project/rvck/commit/cba89d56e2d7a97be9fee4180511b86537e92945) | 2026-11-27 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_at... |
+| [2d39a3c7](https://github.com/RVCK-Project/rvck/commit/2d39a3c785f908dfbdf6c29cbce4ccc346734409) | 2026-11-29 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration |
+| [d53c92c6](https://github.com/RVCK-Project/rvck/commit/d53c92c6ba607680e69cd712b132fbe49ef17040) | 2026-11-29 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_a... |
+| [a1d62bd8](https://github.com/RVCK-Project/rvck/commit/a1d62bd842ea01f37df8240f8a6104657de9063e) | 2026-11-29 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_at... |
+| [faccd135](https://github.com/RVCK-Project/rvck/commit/faccd13537d2b5eee99c1469d072826ff0fb1d5c) | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable Xuange PMU modules |
+| [13836dc2](https://github.com/RVCK-Project/rvck/commit/13836dc21cd81ae5983f15cb14b7a6fa4ea27353) | 2026-11-25 | Dong Yan | docs: perf: document Xuange PCIe BMU PMU |
+| [f9250b91](https://github.com/RVCK-Project/rvck/commit/f9250b91bbf46fb573580fb226ba8d2f7388d179) | 2026-11-25 | Dong Yan | drivers/perf: add Xuange PCIe BMU PMU support |
+| [e5dab520](https://github.com/RVCK-Project/rvck/commit/e5dab520e7d3e5717439109a8f3f540fc046627c) | 2026-11-25 | Dong Yan | MAINTAINERS: add Xuange CPM and DDR PMU drivers |
+| [7b8d0743](https://github.com/RVCK-Project/rvck/commit/7b8d0743dd8c6c2f4b0307f16cdb79a55579e95a) | 2026-11-25 | Dong Yan | drivers/perf: add Xuange DDR PMU support |
+| [5c653cd8](https://github.com/RVCK-Project/rvck/commit/5c653cd88fc5e4027ea38fc2ce774ea2c33a714b) | 2026-11-25 | Dong Yan | docs: perf: document Xuange DDR PMU |
+| [4e8e7a81](https://github.com/RVCK-Project/rvck/commit/4e8e7a8100517672b3ad2a289bdade46c8e281aa) | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange DDR PMU |
+| [83810945](https://github.com/RVCK-Project/rvck/commit/838109457109b93f7c53b9b8bb41b3bcb0425fce) | 2026-11-25 | Dong Yan | drivers/perf: add Xuange CPM PMU support |
+| [e4bebde1](https://github.com/RVCK-Project/rvck/commit/e4bebde1924290ee2501d8174c8cb159bb736694) | 2026-11-25 | Dong Yan | docs: perf: document Xuange CPM PMU |
+| [2b3893a4](https://github.com/RVCK-Project/rvck/commit/2b3893a480db2d7b01e2c6973533fea6b1884f9b) | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange CPM PMU |
+| [84978dfb](https://github.com/RVCK-Project/rvck/commit/84978dfb61126b1c3a16f3e26e2ee52f5b2f7866) | 2026-11-25 | Dong Yan | dt-bindings: vendor-prefixes: Add Xuange |
 | [4990a7ac](https://github.com/RVCK-Project/rvck/commit/4990a7ac83b0fb736df2e77da5929771a42dd728) | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: separate device tree nodes with empty lines |
 | [bee6abbe](https://github.com/RVCK-Project/rvck/commit/bee6abbe063bdd6f63dda26cd1d3a20ace4bcb6d) | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: fix UART pinctrl on Melon Pi and EVB |
 | [317d88e3](https://github.com/RVCK-Project/rvck/commit/317d88e3d7bea228ca621e1d897ccb86004fe6ac) | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: enable second GMAC on Melon Pi |
@@ -449,7 +460,7 @@
 | [ec633acf](https://github.com/RVCK-Project/rvck/commit/ec633acf6cb8c703aa089c9e71eef12fca88079e) | 2024-03-18 | Heiko Stuebner | T-Head C9xx cores implement an older version (0.7.1) of the vector specification... |
 ---
 
-**共 429 条提交（显示全部）**
+**共 440 条提交（显示全部）**
 
 [分页显示](阿里达摩院.md) | [纯文本视图](阿里达摩院_commits.txt)
 ## 🔙 返回
@@ -458,5 +469,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-27 15:24:02*
-*数据来源: 主分支 rvck-6.6@b420239d*
+*本页面最后更新于 2026-11-29 23:46:32*
+*数据来源: 主分支 rvck-6.6@d349355e*

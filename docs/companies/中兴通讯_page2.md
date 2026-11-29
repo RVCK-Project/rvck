@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 579</li>
-<li><strong>统计时间</strong>: 2026-11-27 15:24:02</li>
+<li><strong>贡献提交数</strong>: 590</li>
+<li><strong>统计时间</strong>: 2026-11-29 23:46:32</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,6 +18,17 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [12140ebd](https://github.com/RVCK-Project/rvck/commit/12140ebd2314e029c1675f5e73900bafaf1399ab) | 2025-02-17 | Andrew Jones | riscv: KVM: Fix hart suspend_type use |
+| [18b32ea4](https://github.com/RVCK-Project/rvck/commit/18b32ea4ddedb6e400ae0385f338b57d44420401) | 2025-02-21 | BillXiang | riscv: KVM: Remove unnecessary vcpu kick |
+| [f39c036f](https://github.com/RVCK-Project/rvck/commit/f39c036ff862e3c853ff2e3df652861935728af5) | 2024-08-15 | Anup Patel | RISC-V: KVM: Don't zero-out PMU snapshot area before freeing data |
+| [c16aaa69](https://github.com/RVCK-Project/rvck/commit/c16aaa69270765009092216f374a90dd146a5562) | 2026-02-02 | Jiakai Xu | RISC-V: KVM: Fix use-after-free in kvm_riscv_gstage_get_leaf() |
+| [b6911468](https://github.com/RVCK-Project/rvck/commit/b6911468446425acff3ac1722696dab73db42b4f) | 2026-03-30 | Wang Yechao | RISC-V: KVM: Split huge pages during fault handling for dirty logging |
+| [c317c09b](https://github.com/RVCK-Project/rvck/commit/c317c09bce0dad03f68a365ab467a6d42c397e4a) | 2026-03-30 | Wang Yechao | RISC-V: KVM: Fix lost write protection on huge pages during dirty logging |
+| [aebd7679](https://github.com/RVCK-Project/rvck/commit/aebd7679b30f943930eeca28d28c076f992d417c) | 2026-02-26 | Wang Yechao | RISC-V: KVM: Skip THP support check during dirty logging |
+| [0f8b32f6](https://github.com/RVCK-Project/rvck/commit/0f8b32f610f50042feb0ecc79b752ebb0f615a17) | 2025-11-27 | Jessica Liu | RISC-V: KVM: Transparent huge page support |
+| [92d3f75a](https://github.com/RVCK-Project/rvck/commit/92d3f75ad7cc9a7e6801d0ae48d4e31aaf1379eb) | 2025-01-08 | Andrew Bresticker | riscv: Support huge pfnmaps |
+| [85f232b0](https://github.com/RVCK-Project/rvck/commit/85f232b095a41a0bd548a44535d1f1e069c7b44e) | 2025-06-18 | Anup Patel | RISC-V: KVM: Pass VMID as parameter to kvm_riscv_hfence_xyz() APIs |
+| [2c6b0d3b](https://github.com/RVCK-Project/rvck/commit/2c6b0d3b7c31a9e97ac0dbee6c34b085fba36c2b) | 2025-06-18 | Anup Patel | RISC-V: KVM: Factor-out g-stage page table management |
 | [ca3f0958](https://github.com/RVCK-Project/rvck/commit/ca3f09588fe29723dd230e2f39831220346afcf8) | 2025-06-18 | Anup Patel | RISC-V: KVM: Add vmid field to struct kvm_riscv_hfence |
 | [4b8ff22f](https://github.com/RVCK-Project/rvck/commit/4b8ff22fb412fadae0557226db00df43078bd395) | 2025-06-18 | Anup Patel | RISC-V: KVM: Introduce struct kvm_gstage_mapping |
 | [150dde0e](https://github.com/RVCK-Project/rvck/commit/150dde0ef8c6836b1be2441e3541d236a33d39d5) | 2025-06-18 | Anup Patel | RISC-V: KVM: Factor-out MMU related declarations into separate headers |
@@ -207,20 +218,9 @@
 | [84b3020b](https://github.com/RVCK-Project/rvck/commit/84b3020b33637120b606eae9ad98088ac3d5919c) | 2025-04-21 | Alexandre Ghiti | riscv: Add support for Zicbop |
 | [341840a4](https://github.com/RVCK-Project/rvck/commit/341840a4334289228cf3012f97657cff5bf200d7) | 2025-04-21 | Alexandre Ghiti | riscv: Introduce Zicbop instructions |
 | [8dd04a61](https://github.com/RVCK-Project/rvck/commit/8dd04a61ac349285da9b494595e5cadae9a5c651) | 2025-02-26 | Yunhui Cui | RISC-V: Enable cbo.clean/flush in usermode |
-| [990064a8](https://github.com/RVCK-Project/rvck/commit/990064a8106f7f4d4296f3d3ae5d89a646f51418) | 2024-08-14 | Samuel Holland | riscv: Add support for per-thread envcfg CSR values |
-| [dffad1df](https://github.com/RVCK-Project/rvck/commit/dffad1dfca15f9453c1ea74e758f19ccca5c531c) | 2024-06-19 | Clément Léger | RISC-V: KVM: Allow Zaamo/Zalrsc extensions for Guest/VM |
-| [f6dbdc1a](https://github.com/RVCK-Project/rvck/commit/f6dbdc1a153d5ade46ee02087ce1599a234337fd) | 2024-06-19 | Clément Léger | riscv: hwprobe: export Zaamo and Zalrsc extensions |
-| [bd14e349](https://github.com/RVCK-Project/rvck/commit/bd14e349ab5a1c05068946c5ec2a9fee2ffbcf2c) | 2024-06-19 | Clément Léger | riscv: add parsing for Zaamo and Zalrsc extensions |
-| [44210473](https://github.com/RVCK-Project/rvck/commit/442104731f2bb8842b074972e95cf49f3b5ec57c) | 2025-02-13 | Inochi Amaoto | riscv: hwprobe: export bfloat16 ISA extension |
-| [cf5c1da6](https://github.com/RVCK-Project/rvck/commit/cf5c1da6cbbde0554eef815f2b867c71b77b484e) | 2025-02-13 | Inochi Amaoto | riscv: add ISA extension parsing for bfloat16 ISA extension |
-| [af7e3c74](https://github.com/RVCK-Project/rvck/commit/af7e3c742a6c1d00091f4694749e5dee59804696) | 2024-05-24 | Xiao Wang | riscv, bpf: Introduce shift add helper with Zba optimization |
-| [46e9ebd0](https://github.com/RVCK-Project/rvck/commit/46e9ebd03ff42ab66cc7dcdefcd68cfac5059482) | 2024-05-16 | Xiao Wang | riscv, bpf: Optimize zextw insn with Zba extension |
-| [0acbffc6](https://github.com/RVCK-Project/rvck/commit/0acbffc66cd759cd1bd85990abf0edcaae0684d6) | 2024-01-15 | Pu Lehui | riscv, bpf: Optimize bswap insns with Zbb support |
-| [5232ff63](https://github.com/RVCK-Project/rvck/commit/5232ff638143ccec1d9c37492dc18c10dfbc9f0f) | 2024-01-15 | Pu Lehui | riscv, bpf: Optimize sign-extention mov insns with Zbb support |
-| [61d21e63](https://github.com/RVCK-Project/rvck/commit/61d21e63fce6f7f025785166d6f5b65c2687309a) | 2024-01-15 | Pu Lehui | riscv, bpf: Add necessary Zbb instructions |
 ---
 
-**共 579 条提交，显示 201-400**
+**共 590 条提交，显示 201-400**
 
 [1](中兴通讯.md) **[2]** [3](中兴通讯_page3.md)
 
@@ -231,5 +231,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-27 15:24:02*
-*数据来源: 主分支 rvck-6.6@b420239d*
+*本页面最后更新于 2026-11-29 23:46:32*
+*数据来源: 主分支 rvck-6.6@d349355e*

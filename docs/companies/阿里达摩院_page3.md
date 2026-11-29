@@ -3,8 +3,8 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 429</li>
-<li><strong>统计时间</strong>: 2026-11-27 15:24:02</li>
+<li><strong>贡献提交数</strong>: 440</li>
+<li><strong>统计时间</strong>: 2026-11-29 23:46:32</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,6 +18,17 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [52510caa](https://github.com/RVCK-Project/rvck/commit/52510caa3156bcc071d98e0943a3bc0582cd56ab) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix spi/qspi1 cs pin duplicate configuration error |
+| [7791afcf](https://github.com/RVCK-Project/rvck/commit/7791afcf198f182b019a7d8c5cbb835d60700e60) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the gpio range configuration error |
+| [b4ba84f0](https://github.com/RVCK-Project/rvck/commit/b4ba84f05746bbde94e122ae2f506ebfc36e69f7) | 2024-06-16 | Esther Z | drivers: regulator: add th1520 AON virtual regulator control support. |
+| [8333e86b](https://github.com/RVCK-Project/rvck/commit/8333e86b48f072acd5392f093cc825b692a95d61) | 2024-06-16 | Esther Z | dt-bindings: add AON resource id headfile |
+| [ccb4aa58](https://github.com/RVCK-Project/rvck/commit/ccb4aa588b76ed5ad7b02c709a67e182eb3d04c7) | 2024-06-16 | Esther Z | drivers: pmdomain: support th1520 Power domain control. |
+| [5aa4bff5](https://github.com/RVCK-Project/rvck/commit/5aa4bff572ac8ca8000e4f14fdbb9bdb40583cd4) | 2024-06-15 | David Li | i2s: add i2s driver for XuanTie TH1520 SoC |
+| [ea90098b](https://github.com/RVCK-Project/rvck/commit/ea90098b638d172cec2f2a1af510ab1696d6545d) | 2024-06-15 | David Li | configs: xuantie: correct definition of SoC Architecture |
+| [4370b518](https://github.com/RVCK-Project/rvck/commit/4370b5183b11d0dda896b71b8614db17ebd8b781) | 2024-06-11 | lst | i2c: designware: add support for hcnt/lcnt got from dt |
+| [6ea7c193](https://github.com/RVCK-Project/rvck/commit/6ea7c193c58fe527d85042f26d61aee6d6d58ee1) | 2024-06-06 | Xiangyi Zeng | riscv:dts:thead: Add TH1520 event and watchdog device node |
+| [fff99582](https://github.com/RVCK-Project/rvck/commit/fff995823a4577da74aa44d5750f282be334137b) | 2024-06-06 | Xiangyi Zeng | dt-bindings:wdt: Add Documentation for THEAD TH1520 pmic watchdog |
+| [51a3fdd9](https://github.com/RVCK-Project/rvck/commit/51a3fdd97383e507357eaaac38b5368c17db46f4) | 2024-06-06 | Xiangyi Zeng | drivers/watchdog: Add THEAD TH1520 pmic watchdog driver |
 | [11e7141a](https://github.com/RVCK-Project/rvck/commit/11e7141a0204d37f04892139ecdcd6f8875b7adf) | 2024-06-06 | Xiangyi Zeng | dt-bindings:event: Add Documentation for THEAD TH1520 event driver |
 | [bd0149be](https://github.com/RVCK-Project/rvck/commit/bd0149beaf43a111028fe89a3db8d9efabcb3e3c) | 2024-06-06 | Xiangyi Zeng | drivers/soc/event: Add THEAD TH1520 event driver |
 | [f690f65b](https://github.com/RVCK-Project/rvck/commit/f690f65bfab485445b5bac5a606bae8aae37d71a) | 2024-06-05 | xianbing Zhu | net:stmmac: increase timeout for dma reset |
@@ -49,7 +60,7 @@
 | [ec633acf](https://github.com/RVCK-Project/rvck/commit/ec633acf6cb8c703aa089c9e71eef12fca88079e) | 2024-03-18 | Heiko Stuebner | T-Head C9xx cores implement an older version (0.7.1) of the vector specification... |
 ---
 
-**共 429 条提交，显示 401-429**
+**共 440 条提交，显示 401-440**
 
 [1](阿里达摩院.md) [2](阿里达摩院_page2.md) **[3]**
 
@@ -60,5 +71,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-27 15:24:02*
-*数据来源: 主分支 rvck-6.6@b420239d*
+*本页面最后更新于 2026-11-29 23:46:32*
+*数据来源: 主分支 rvck-6.6@d349355e*

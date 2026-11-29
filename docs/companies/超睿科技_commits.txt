@@ -1,9 +1,13 @@
 # 超睿科技 提交列表（纯文本视图）
-# 共 92 个提交
-# 生成时间: 2026-11-27 15:24:02
+# 共 96 个提交
+# 生成时间: 2026-11-29 23:46:32
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
+f57ccbd0 | 2026-11-19 | Xincheng Ji | riscv: dts: ultrarisc: Expand DP1000 PCIe MEM64 apertures to 256 GiB
+1edc08b3 | 2026-11-20 | Xincheng Ji | PCI: dwc: Remove legacy DP1000 segmented MEM mapping
+d6a3facc | 2026-09-05 | Xincheng Zhang | PCI: ultrarisc: Skip MEM outbound iATU setup on DP1000
+41b09eeb | 2026-09-05 | Xincheng Zhang | PCI: dwc: Allow drivers to skip MEM outbound iATU setup
 3402447b | 2026-07-02 | Jia Wang | gpio: dwapb: Defer clock gating until noirq
 6f02821f | 2026-11-13 | Xincheng Ji | PCI/MSI: Limit the Sophgo device allowlist to the Mango platform
 de27ffd8 | 2026-08-20 | Jia Wang | riscv: rvck_defconfig: enable VFIO support

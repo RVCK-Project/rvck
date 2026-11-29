@@ -1,14 +1,70 @@
 {
-  "total_commits": 2101,
-  "commits_with_company": 1992,
-  "total_insertions": 1766186,
-  "total_deletions": 124368,
+  "total_commits": 2127,
+  "commits_with_company": 2018,
+  "total_insertions": 1770646,
+  "total_deletions": 124425,
   "companies": {
     "超睿科技": {
-      "count": 92,
-      "insertions": 10410,
-      "deletions": 820,
+      "count": 96,
+      "insertions": 10440,
+      "deletions": 871,
       "commits": [
+        {
+          "hash": "f57ccbd06f56a1491b9def9a8bd7cef135b340c9",
+          "author_name": "Xincheng Ji",
+          "author_email": "jixincheng@ultrarisc.com",
+          "date": "2026-11-19 15:57:41 +0800",
+          "subject": "riscv: dts: ultrarisc: Expand DP1000 PCIe MEM64 apertures to 256 GiB",
+          "insertions": 3,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Xincheng Ji <jixincheng@ultrarisc.com>",
+            "Xincheng Ji <jixincheng@ultrarisc.com>"
+          ]
+        },
+        {
+          "hash": "1edc08b3aafddefcf15a6405aacac002a51db88e",
+          "author_name": "Xincheng Ji",
+          "author_email": "jixincheng@ultrarisc.com",
+          "date": "2026-11-20 12:48:12 +0800",
+          "subject": "PCI: dwc: Remove legacy DP1000 segmented MEM mapping",
+          "insertions": 0,
+          "deletions": 46,
+          "signatures": [
+            "Signed-off-by: Xincheng Ji <jixincheng@ultrarisc.com>",
+            "Xincheng Ji <jixincheng@ultrarisc.com>"
+          ]
+        },
+        {
+          "hash": "d6a3facc6e25b8911de4fae9b94d6eb36d7235bb",
+          "author_name": "Xincheng Zhang",
+          "author_email": "zhangxincheng@ultrarisc.com",
+          "date": "2026-09-05 10:56:35 +0800",
+          "subject": "PCI: ultrarisc: Skip MEM outbound iATU setup on DP1000",
+          "insertions": 6,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Xincheng Zhang <zhangxincheng@ultrarisc.com>",
+            "Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>",
+            "Signed-off-by: Xincheng Ji <jixincheng@ultrarisc.com>",
+            "Xincheng Zhang <zhangxincheng@ultrarisc.com>"
+          ]
+        },
+        {
+          "hash": "41b09eebd6515518381d51550fb1bd9822b8f1c2",
+          "author_name": "Xincheng Zhang",
+          "author_email": "zhangxincheng@ultrarisc.com",
+          "date": "2026-09-05 10:56:34 +0800",
+          "subject": "PCI: dwc: Allow drivers to skip MEM outbound iATU setup",
+          "insertions": 21,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Xincheng Zhang <zhangxincheng@ultrarisc.com>",
+            "Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>",
+            "Signed-off-by: Xincheng Ji <jixincheng@ultrarisc.com>",
+            "Xincheng Zhang <zhangxincheng@ultrarisc.com>"
+          ]
+        },
         {
           "hash": "3402447b7c8092df0b60d100cb77b11eee86cd25",
           "author_name": "Jia Wang",
@@ -3828,15 +3884,15 @@
       ]
     },
     "中兴通讯": {
-      "count": 579,
-      "insertions": 40430,
-      "deletions": 9541,
+      "count": 590,
+      "insertions": 40653,
+      "deletions": 9547,
       "commits": [
         {
-          "hash": "f5ceb62197de1a193bc9fd087cf0884d717d50d9",
+          "hash": "0b5537f3685c59e356ebea41c35cafcf752d52be",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-11-27 15:25:02 +0800",
+          "date": "2026-11-29 23:47:34 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -3850,10 +3906,10 @@
           ]
         },
         {
-          "hash": "cc90c2c9a25b57541c589e868c46379907b5f849",
+          "hash": "6d6c8d61b9b661492f1232279e58d6294ad7739e",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-11-27 15:25:01 +0800",
+          "date": "2026-11-29 23:47:34 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -3866,10 +3922,10 @@
           ]
         },
         {
-          "hash": "8977b5da5918b4164d47cacdcc85c24f51dbddbd",
+          "hash": "9b12327d11c0a5c876aed0ed5a26b4314025c4db",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-11-27 15:24:58 +0800",
+          "date": "2026-11-29 23:47:31 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -3879,6 +3935,190 @@
             "Signed-off-by: yechao-w <wang.yechao255@zte.com.cn>",
             "Signed-off-by: Yanteng Si <si.yanteng@linux.dev>",
             "Mayuresh Chitale <mchitale@ventanamicro.com>"
+          ]
+        },
+        {
+          "hash": "27096cf53f00d5ccfb412afb46e2c345ca732b74",
+          "author_name": "Lv Yating",
+          "author_email": "lv.yating@zte.com.cn",
+          "date": "2026-11-13 13:19:44 +0800",
+          "subject": "[STAGED v2] riscv: Add LeapRise Technology to the vendor list",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Lv Yating <lv.yating@zte.com.cn>",
+            "Lv Yating <lv.yating@zte.com.cn>"
+          ]
+        },
+        {
+          "hash": "24ae1cf9d41a5b62b675adb2da4d510ee3d46d9f",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:32 -0600",
+          "subject": "dt-bindings: riscv: add Counter delegation ISA extensions description",
+          "insertions": 41,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "3bd225f6aed9e6cef16bfeca452bc9ffff3695f1",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:32 -0600",
+          "subject": "RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing",
+          "insertions": 26,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "c39c7c691afa7e2845c00a26903b7938028b3708",
+          "author_name": "Kaiwen Xue",
+          "author_email": "kaiwenx@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Add Ssccfg extension CSR definition",
+          "insertions": 18,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Kaiwen Xue <kaiwenx@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Kaiwen Xue <kaiwenx@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "ee88e4a7281ee1db893d27104c339ca74232b8c2",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "dt-bindings: riscv: add Smcntrpmf ISA extension description",
+          "insertions": 6,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "55fce83633996ccb9d942068cb5889c91e04e65c",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Add Smcntrpmf extension parsing",
+          "insertions": 2,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "8d60759927f040610d90f4047f05cf43e09c47df",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Define indirect CSR access helpers",
+          "insertions": 50,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "99e42c6a61bb8b0114bbdddcbf8cfefdd7190327",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions",
+          "insertions": 16,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "34089d3d05637d21451527355441955602f17c68",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing",
+          "insertions": 6,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "734e2b76e86074567ac56cf7d0cb28d6cc696b95",
+          "author_name": "Kaiwen Xue",
+          "author_email": "kaiwenx@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions",
+          "insertions": 30,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Kaiwen Xue <kaiwenx@rivosinc.com>",
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Kaiwen Xue <kaiwenx@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "1eee5050e2681cafe9efb12270c66d8a0c69d1ef",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@meta.com",
+          "date": "2026-08-07 19:24:30 -0600",
+          "subject": "RISC-V: perf: fix resource cleanup on driver probe failure",
+          "insertions": 27,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@meta.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@meta.com>"
           ]
         },
         {
@@ -12974,15 +13214,15 @@
       ]
     },
     "阿里达摩院": {
-      "count": 429,
-      "insertions": 64040,
+      "count": 440,
+      "insertions": 68247,
       "deletions": 20293,
       "commits": [
         {
-          "hash": "c964f52c717a88a71208097e74cd6a00a31f1fe9",
+          "hash": "2d39a3c785f908dfbdf6c29cbce4ccc346734409",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-11-27 15:25:00 +0800",
+          "date": "2026-11-29 23:47:33 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -12994,10 +13234,10 @@
           ]
         },
         {
-          "hash": "42abdc4c0bafe9073800eda3f19b51f09220c26f",
+          "hash": "d53c92c6ba607680e69cd712b132fbe49ef17040",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-27 15:25:00 +0800",
+          "date": "2026-11-29 23:47:33 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -13010,10 +13250,10 @@
           ]
         },
         {
-          "hash": "cba89d56e2d7a97be9fee4180511b86537e92945",
+          "hash": "a1d62bd842ea01f37df8240f8a6104657de9063e",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-27 15:24:59 +0800",
+          "date": "2026-11-29 23:47:32 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -13023,6 +13263,149 @@
             "Signed-off-by: Anup Patel <anup@brainfault.org>",
             "Signed-off-by: ZhenXing Zhu <zhenxing.zhu@linux.alibaba.com>",
             "Jiakai Xu <jiakaipeanut@gmail.com>"
+          ]
+        },
+        {
+          "hash": "faccd13537d2b5eee99c1469d072826ff0fb1d5c",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-26 10:58:07 +0800",
+          "subject": "riscv: rvck_defconfig: enable Xuange PMU modules",
+          "insertions": 3,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "13836dc21cd81ae5983f15cb14b7a6fa4ea27353",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 20:22:30 +0800",
+          "subject": "docs: perf: document Xuange PCIe BMU PMU",
+          "insertions": 52,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "f9250b91bbf46fb573580fb226ba8d2f7388d179",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 20:22:30 +0800",
+          "subject": "drivers/perf: add Xuange PCIe BMU PMU support",
+          "insertions": 1659,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "e5dab520e7d3e5717439109a8f3f540fc046627c",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "MAINTAINERS: add Xuange CPM and DDR PMU drivers",
+          "insertions": 14,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "7b8d0743dd8c6c2f4b0307f16cdb79a55579e95a",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 20:09:44 +0800",
+          "subject": "drivers/perf: add Xuange DDR PMU support",
+          "insertions": 959,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "5c653cd88fc5e4027ea38fc2ce774ea2c33a714b",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "docs: perf: document Xuange DDR PMU",
+          "insertions": 45,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "4e8e7a8100517672b3ad2a289bdade46c8e281aa",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "dt-bindings: perf: add Xuange DDR PMU",
+          "insertions": 57,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "838109457109b93f7c53b9b8bb41b3bcb0425fce",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "drivers/perf: add Xuange CPM PMU support",
+          "insertions": 1296,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "e4bebde1924290ee2501d8174c8cb159bb736694",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "docs: perf: document Xuange CPM PMU",
+          "insertions": 48,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "2b3893a480db2d7b01e2c6973533fea6b1884f9b",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:53 +0800",
+          "subject": "dt-bindings: perf: add Xuange CPM PMU",
+          "insertions": 72,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "84978dfb61126b1c3a16f3e26e2ee52f5b2f7866",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:53 +0800",
+          "subject": "dt-bindings: vendor-prefixes: Add Xuange",
+          "insertions": 2,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
           ]
         },
         {
@@ -31984,18 +32367,18 @@
       ]
     }
   ],
-  "total_contribution": 2166,
+  "total_contribution": 2192,
   "companies_contribution": {
     "超睿科技": {
-      "count": 94,
-      "insertions": 10410,
-      "deletions": 826,
+      "count": 98,
+      "insertions": 10440,
+      "deletions": 877,
       "commits": [
         {
-          "hash": "c964f52c717a88a71208097e74cd6a00a31f1fe9",
+          "hash": "2d39a3c785f908dfbdf6c29cbce4ccc346734409",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-11-27 15:25:00 +0800",
+          "date": "2026-11-29 23:47:33 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -32004,6 +32387,62 @@
             "Signed-off-by: Anup Patel <anup@brainfault.org>",
             "Signed-off-by: ZhenXing Zhu <zhenxing.zhu@linux.alibaba.com>",
             "Xie Bo <xb@ultrarisc.com>"
+          ]
+        },
+        {
+          "hash": "f57ccbd06f56a1491b9def9a8bd7cef135b340c9",
+          "author_name": "Xincheng Ji",
+          "author_email": "jixincheng@ultrarisc.com",
+          "date": "2026-11-19 15:57:41 +0800",
+          "subject": "riscv: dts: ultrarisc: Expand DP1000 PCIe MEM64 apertures to 256 GiB",
+          "insertions": 3,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Xincheng Ji <jixincheng@ultrarisc.com>",
+            "Xincheng Ji <jixincheng@ultrarisc.com>"
+          ]
+        },
+        {
+          "hash": "1edc08b3aafddefcf15a6405aacac002a51db88e",
+          "author_name": "Xincheng Ji",
+          "author_email": "jixincheng@ultrarisc.com",
+          "date": "2026-11-20 12:48:12 +0800",
+          "subject": "PCI: dwc: Remove legacy DP1000 segmented MEM mapping",
+          "insertions": 0,
+          "deletions": 46,
+          "signatures": [
+            "Signed-off-by: Xincheng Ji <jixincheng@ultrarisc.com>",
+            "Xincheng Ji <jixincheng@ultrarisc.com>"
+          ]
+        },
+        {
+          "hash": "d6a3facc6e25b8911de4fae9b94d6eb36d7235bb",
+          "author_name": "Xincheng Zhang",
+          "author_email": "zhangxincheng@ultrarisc.com",
+          "date": "2026-09-05 10:56:35 +0800",
+          "subject": "PCI: ultrarisc: Skip MEM outbound iATU setup on DP1000",
+          "insertions": 6,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Xincheng Zhang <zhangxincheng@ultrarisc.com>",
+            "Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>",
+            "Signed-off-by: Xincheng Ji <jixincheng@ultrarisc.com>",
+            "Xincheng Zhang <zhangxincheng@ultrarisc.com>"
+          ]
+        },
+        {
+          "hash": "41b09eebd6515518381d51550fb1bd9822b8f1c2",
+          "author_name": "Xincheng Zhang",
+          "author_email": "zhangxincheng@ultrarisc.com",
+          "date": "2026-09-05 10:56:34 +0800",
+          "subject": "PCI: dwc: Allow drivers to skip MEM outbound iATU setup",
+          "insertions": 21,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Xincheng Zhang <zhangxincheng@ultrarisc.com>",
+            "Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>",
+            "Signed-off-by: Xincheng Ji <jixincheng@ultrarisc.com>",
+            "Xincheng Zhang <zhangxincheng@ultrarisc.com>"
           ]
         },
         {
@@ -35838,15 +36277,15 @@
       ]
     },
     "中兴通讯": {
-      "count": 579,
-      "insertions": 40430,
-      "deletions": 9541,
+      "count": 590,
+      "insertions": 40653,
+      "deletions": 9547,
       "commits": [
         {
-          "hash": "f5ceb62197de1a193bc9fd087cf0884d717d50d9",
+          "hash": "0b5537f3685c59e356ebea41c35cafcf752d52be",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-11-27 15:25:02 +0800",
+          "date": "2026-11-29 23:47:34 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -35860,10 +36299,10 @@
           ]
         },
         {
-          "hash": "cc90c2c9a25b57541c589e868c46379907b5f849",
+          "hash": "6d6c8d61b9b661492f1232279e58d6294ad7739e",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-11-27 15:25:01 +0800",
+          "date": "2026-11-29 23:47:34 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -35876,10 +36315,10 @@
           ]
         },
         {
-          "hash": "8977b5da5918b4164d47cacdcc85c24f51dbddbd",
+          "hash": "9b12327d11c0a5c876aed0ed5a26b4314025c4db",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-11-27 15:24:58 +0800",
+          "date": "2026-11-29 23:47:31 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -35889,6 +36328,190 @@
             "Signed-off-by: yechao-w <wang.yechao255@zte.com.cn>",
             "Signed-off-by: Yanteng Si <si.yanteng@linux.dev>",
             "Mayuresh Chitale <mchitale@ventanamicro.com>"
+          ]
+        },
+        {
+          "hash": "27096cf53f00d5ccfb412afb46e2c345ca732b74",
+          "author_name": "Lv Yating",
+          "author_email": "lv.yating@zte.com.cn",
+          "date": "2026-11-13 13:19:44 +0800",
+          "subject": "[STAGED v2] riscv: Add LeapRise Technology to the vendor list",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Lv Yating <lv.yating@zte.com.cn>",
+            "Lv Yating <lv.yating@zte.com.cn>"
+          ]
+        },
+        {
+          "hash": "24ae1cf9d41a5b62b675adb2da4d510ee3d46d9f",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:32 -0600",
+          "subject": "dt-bindings: riscv: add Counter delegation ISA extensions description",
+          "insertions": 41,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "3bd225f6aed9e6cef16bfeca452bc9ffff3695f1",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:32 -0600",
+          "subject": "RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing",
+          "insertions": 26,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "c39c7c691afa7e2845c00a26903b7938028b3708",
+          "author_name": "Kaiwen Xue",
+          "author_email": "kaiwenx@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Add Ssccfg extension CSR definition",
+          "insertions": 18,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Kaiwen Xue <kaiwenx@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Kaiwen Xue <kaiwenx@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "ee88e4a7281ee1db893d27104c339ca74232b8c2",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "dt-bindings: riscv: add Smcntrpmf ISA extension description",
+          "insertions": 6,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "55fce83633996ccb9d942068cb5889c91e04e65c",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Add Smcntrpmf extension parsing",
+          "insertions": 2,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "8d60759927f040610d90f4047f05cf43e09c47df",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Define indirect CSR access helpers",
+          "insertions": 50,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "99e42c6a61bb8b0114bbdddcbf8cfefdd7190327",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions",
+          "insertions": 16,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "34089d3d05637d21451527355441955602f17c68",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing",
+          "insertions": 6,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "734e2b76e86074567ac56cf7d0cb28d6cc696b95",
+          "author_name": "Kaiwen Xue",
+          "author_email": "kaiwenx@rivosinc.com",
+          "date": "2026-08-07 19:24:31 -0600",
+          "subject": "RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions",
+          "insertions": 30,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Kaiwen Xue <kaiwenx@rivosinc.com>",
+            "Signed-off-by: Atish Patra <atishp@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Kaiwen Xue <kaiwenx@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "1eee5050e2681cafe9efb12270c66d8a0c69d1ef",
+          "author_name": "Atish Patra",
+          "author_email": "atishp@meta.com",
+          "date": "2026-08-07 19:24:30 -0600",
+          "subject": "RISC-V: perf: fix resource cleanup on driver probe failure",
+          "insertions": 27,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Atish Patra <atishp@meta.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: lvyating <lv.yating@zte.com.cn>",
+            "Signed-off-by: heyilin <he.yilin@zte.com.cn>",
+            "Signed-off-by: liuqingtao <liu.qingtao2@zte.com.cn>",
+            "Atish Patra <atishp@meta.com>"
           ]
         },
         {
@@ -44984,15 +45607,15 @@
       ]
     },
     "阿里达摩院": {
-      "count": 544,
-      "insertions": 89962,
+      "count": 555,
+      "insertions": 94169,
       "deletions": 25639,
       "commits": [
         {
-          "hash": "c964f52c717a88a71208097e74cd6a00a31f1fe9",
+          "hash": "2d39a3c785f908dfbdf6c29cbce4ccc346734409",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-11-27 15:25:00 +0800",
+          "date": "2026-11-29 23:47:33 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -45004,10 +45627,10 @@
           ]
         },
         {
-          "hash": "42abdc4c0bafe9073800eda3f19b51f09220c26f",
+          "hash": "d53c92c6ba607680e69cd712b132fbe49ef17040",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-27 15:25:00 +0800",
+          "date": "2026-11-29 23:47:33 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -45020,10 +45643,10 @@
           ]
         },
         {
-          "hash": "cba89d56e2d7a97be9fee4180511b86537e92945",
+          "hash": "a1d62bd842ea01f37df8240f8a6104657de9063e",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-27 15:24:59 +0800",
+          "date": "2026-11-29 23:47:32 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -45033,6 +45656,149 @@
             "Signed-off-by: Anup Patel <anup@brainfault.org>",
             "Signed-off-by: ZhenXing Zhu <zhenxing.zhu@linux.alibaba.com>",
             "Jiakai Xu <jiakaipeanut@gmail.com>"
+          ]
+        },
+        {
+          "hash": "faccd13537d2b5eee99c1469d072826ff0fb1d5c",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-26 10:58:07 +0800",
+          "subject": "riscv: rvck_defconfig: enable Xuange PMU modules",
+          "insertions": 3,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "13836dc21cd81ae5983f15cb14b7a6fa4ea27353",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 20:22:30 +0800",
+          "subject": "docs: perf: document Xuange PCIe BMU PMU",
+          "insertions": 52,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "f9250b91bbf46fb573580fb226ba8d2f7388d179",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 20:22:30 +0800",
+          "subject": "drivers/perf: add Xuange PCIe BMU PMU support",
+          "insertions": 1659,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "e5dab520e7d3e5717439109a8f3f540fc046627c",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "MAINTAINERS: add Xuange CPM and DDR PMU drivers",
+          "insertions": 14,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "7b8d0743dd8c6c2f4b0307f16cdb79a55579e95a",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 20:09:44 +0800",
+          "subject": "drivers/perf: add Xuange DDR PMU support",
+          "insertions": 959,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "5c653cd88fc5e4027ea38fc2ce774ea2c33a714b",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "docs: perf: document Xuange DDR PMU",
+          "insertions": 45,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "4e8e7a8100517672b3ad2a289bdade46c8e281aa",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "dt-bindings: perf: add Xuange DDR PMU",
+          "insertions": 57,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "838109457109b93f7c53b9b8bb41b3bcb0425fce",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "drivers/perf: add Xuange CPM PMU support",
+          "insertions": 1296,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "e4bebde1924290ee2501d8174c8cb159bb736694",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:54 +0800",
+          "subject": "docs: perf: document Xuange CPM PMU",
+          "insertions": 48,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "2b3893a480db2d7b01e2c6973533fea6b1884f9b",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:53 +0800",
+          "subject": "dt-bindings: perf: add Xuange CPM PMU",
+          "insertions": 72,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "84978dfb61126b1c3a16f3e26e2ee52f5b2f7866",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-25 19:48:53 +0800",
+          "subject": "dt-bindings: vendor-prefixes: Add Xuange",
+          "insertions": 2,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
           ]
         },
         {
@@ -54762,10 +55528,10 @@
       "deletions": 64934,
       "commits": [
         {
-          "hash": "42abdc4c0bafe9073800eda3f19b51f09220c26f",
+          "hash": "d53c92c6ba607680e69cd712b132fbe49ef17040",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-27 15:25:00 +0800",
+          "date": "2026-11-29 23:47:33 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -54778,10 +55544,10 @@
           ]
         },
         {
-          "hash": "cba89d56e2d7a97be9fee4180511b86537e92945",
+          "hash": "a1d62bd842ea01f37df8240f8a6104657de9063e",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-27 15:24:59 +0800",
+          "date": "2026-11-29 23:47:32 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -65053,8 +65819,8 @@
       ]
     }
   },
-  "generated_at": "2026-11-27 15:24:02",
+  "generated_at": "2026-11-29 23:46:32",
   "main_branch": "rvck-6.6",
-  "main_commit": "b420239d",
+  "main_commit": "d349355e",
   "start_tag": "v6.6.161"
 }

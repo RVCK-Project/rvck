@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 579</li>
-<li><strong>统计时间</strong>: 2026-11-27 15:24:02</li>
+<li><strong>贡献提交数</strong>: 590</li>
+<li><strong>统计时间</strong>: 2026-11-29 23:46:32</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,9 +18,20 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [f5ceb621](https://github.com/RVCK-Project/rvck/commit/f5ceb62197de1a193bc9fd087cf0884d717d50d9) | 2026-11-27 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
-| [cc90c2c9](https://github.com/RVCK-Project/rvck/commit/cc90c2c9a25b57541c589e868c46379907b5f849) | 2026-11-27 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
-| [8977b5da](https://github.com/RVCK-Project/rvck/commit/8977b5da5918b4164d47cacdcc85c24f51dbddbd) | 2026-11-27 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [0b5537f3](https://github.com/RVCK-Project/rvck/commit/0b5537f3685c59e356ebea41c35cafcf752d52be) | 2026-11-29 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
+| [6d6c8d61](https://github.com/RVCK-Project/rvck/commit/6d6c8d61b9b661492f1232279e58d6294ad7739e) | 2026-11-29 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
+| [9b12327d](https://github.com/RVCK-Project/rvck/commit/9b12327d11c0a5c876aed0ed5a26b4314025c4db) | 2026-11-29 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [27096cf5](https://github.com/RVCK-Project/rvck/commit/27096cf53f00d5ccfb412afb46e2c345ca732b74) | 2026-11-13 | Lv Yating | [STAGED v2] riscv: Add LeapRise Technology to the vendor list |
+| [24ae1cf9](https://github.com/RVCK-Project/rvck/commit/24ae1cf9d41a5b62b675adb2da4d510ee3d46d9f) | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Counter delegation ISA extensions description |
+| [3bd225f6](https://github.com/RVCK-Project/rvck/commit/3bd225f6aed9e6cef16bfeca452bc9ffff3695f1) | 2026-08-07 | Atish Patra | RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing |
+| [c39c7c69](https://github.com/RVCK-Project/rvck/commit/c39c7c691afa7e2845c00a26903b7938028b3708) | 2026-08-07 | Kaiwen Xue | RISC-V: Add Ssccfg extension CSR definition |
+| [ee88e4a7](https://github.com/RVCK-Project/rvck/commit/ee88e4a7281ee1db893d27104c339ca74232b8c2) | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Smcntrpmf ISA extension description |
+| [55fce836](https://github.com/RVCK-Project/rvck/commit/55fce83633996ccb9d942068cb5889c91e04e65c) | 2026-08-07 | Atish Patra | RISC-V: Add Smcntrpmf extension parsing |
+| [8d607599](https://github.com/RVCK-Project/rvck/commit/8d60759927f040610d90f4047f05cf43e09c47df) | 2026-08-07 | Atish Patra | RISC-V: Define indirect CSR access helpers |
+| [99e42c6a](https://github.com/RVCK-Project/rvck/commit/99e42c6a61bb8b0114bbdddcbf8cfefdd7190327) | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions |
+| [34089d3d](https://github.com/RVCK-Project/rvck/commit/34089d3d05637d21451527355441955602f17c68) | 2026-08-07 | Atish Patra | RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing |
+| [734e2b76](https://github.com/RVCK-Project/rvck/commit/734e2b76e86074567ac56cf7d0cb28d6cc696b95) | 2026-08-07 | Kaiwen Xue | RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions |
+| [1eee5050](https://github.com/RVCK-Project/rvck/commit/1eee5050e2681cafe9efb12270c66d8a0c69d1ef) | 2026-08-07 | Atish Patra | RISC-V: perf: fix resource cleanup on driver probe failure |
 | [849f8929](https://github.com/RVCK-Project/rvck/commit/849f8929ef13fe8377297e888f264b0496459524) | 2025-09-10 | Chen Pei | ACPI: SPCR: Add support for DBG2 RISC-V SBI port subtype |
 | [c14fdee9](https://github.com/RVCK-Project/rvck/commit/c14fdee9e5e6aaa8fb73a7d911eb6f8bfeebc43f) | 2025-10-24 | Punit Agrawal | ACPI: SPCR: Check for table version when using precise baudrate |
 | [16e749be](https://github.com/RVCK-Project/rvck/commit/16e749be4492115729957b75911e872c184f418b) | 2025-09-13 | Chen Pei | ACPI: SPCR: Support Precise Baud Rate field |
@@ -599,7 +610,7 @@
 | [cbf4f664](https://github.com/RVCK-Project/rvck/commit/cbf4f6644bd0355282d69aa396267bbf334cb104) | 2024-01-17 | Haibo Xu | ACPICA: SRAT: Add RISC-V RINTC affinity structure |
 ---
 
-**共 579 条提交（显示全部）**
+**共 590 条提交（显示全部）**
 
 [分页显示](中兴通讯.md) | [纯文本视图](中兴通讯_commits.txt)
 ## 🔙 返回
@@ -608,5 +619,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-27 15:24:02*
-*数据来源: 主分支 rvck-6.6@b420239d*
+*本页面最后更新于 2026-11-29 23:46:32*
+*数据来源: 主分支 rvck-6.6@d349355e*

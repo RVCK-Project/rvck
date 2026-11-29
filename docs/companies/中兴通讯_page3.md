@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 579</li>
-<li><strong>统计时间</strong>: 2026-11-27 15:24:02</li>
+<li><strong>贡献提交数</strong>: 590</li>
+<li><strong>统计时间</strong>: 2026-11-29 23:46:32</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,6 +18,17 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [990064a8](https://github.com/RVCK-Project/rvck/commit/990064a8106f7f4d4296f3d3ae5d89a646f51418) | 2024-08-14 | Samuel Holland | riscv: Add support for per-thread envcfg CSR values |
+| [dffad1df](https://github.com/RVCK-Project/rvck/commit/dffad1dfca15f9453c1ea74e758f19ccca5c531c) | 2024-06-19 | Clément Léger | RISC-V: KVM: Allow Zaamo/Zalrsc extensions for Guest/VM |
+| [f6dbdc1a](https://github.com/RVCK-Project/rvck/commit/f6dbdc1a153d5ade46ee02087ce1599a234337fd) | 2024-06-19 | Clément Léger | riscv: hwprobe: export Zaamo and Zalrsc extensions |
+| [bd14e349](https://github.com/RVCK-Project/rvck/commit/bd14e349ab5a1c05068946c5ec2a9fee2ffbcf2c) | 2024-06-19 | Clément Léger | riscv: add parsing for Zaamo and Zalrsc extensions |
+| [44210473](https://github.com/RVCK-Project/rvck/commit/442104731f2bb8842b074972e95cf49f3b5ec57c) | 2025-02-13 | Inochi Amaoto | riscv: hwprobe: export bfloat16 ISA extension |
+| [cf5c1da6](https://github.com/RVCK-Project/rvck/commit/cf5c1da6cbbde0554eef815f2b867c71b77b484e) | 2025-02-13 | Inochi Amaoto | riscv: add ISA extension parsing for bfloat16 ISA extension |
+| [af7e3c74](https://github.com/RVCK-Project/rvck/commit/af7e3c742a6c1d00091f4694749e5dee59804696) | 2024-05-24 | Xiao Wang | riscv, bpf: Introduce shift add helper with Zba optimization |
+| [46e9ebd0](https://github.com/RVCK-Project/rvck/commit/46e9ebd03ff42ab66cc7dcdefcd68cfac5059482) | 2024-05-16 | Xiao Wang | riscv, bpf: Optimize zextw insn with Zba extension |
+| [0acbffc6](https://github.com/RVCK-Project/rvck/commit/0acbffc66cd759cd1bd85990abf0edcaae0684d6) | 2024-01-15 | Pu Lehui | riscv, bpf: Optimize bswap insns with Zbb support |
+| [5232ff63](https://github.com/RVCK-Project/rvck/commit/5232ff638143ccec1d9c37492dc18c10dfbc9f0f) | 2024-01-15 | Pu Lehui | riscv, bpf: Optimize sign-extention mov insns with Zbb support |
+| [61d21e63](https://github.com/RVCK-Project/rvck/commit/61d21e63fce6f7f025785166d6f5b65c2687309a) | 2024-01-15 | Pu Lehui | riscv, bpf: Add necessary Zbb instructions |
 | [9b509178](https://github.com/RVCK-Project/rvck/commit/9b5091783428841b11dddae1d5f88ebce466cbfc) | 2024-01-15 | Pu Lehui | riscv, bpf: Simplify sext and zext logics in branch instructions |
 | [51d9edf2](https://github.com/RVCK-Project/rvck/commit/51d9edf2b139e3be310e20229730789bd583120a) | 2024-01-15 | Pu Lehui | riscv, bpf: Unify 32-bit zero-extension to emit_zextw |
 | [5f7c5640](https://github.com/RVCK-Project/rvck/commit/5f7c5640b6037a40273dc186231475d2c5885253) | 2024-01-15 | Pu Lehui | riscv, bpf: Unify 32-bit sign-extension to emit_sextw |
@@ -199,7 +210,7 @@
 | [cbf4f664](https://github.com/RVCK-Project/rvck/commit/cbf4f6644bd0355282d69aa396267bbf334cb104) | 2024-01-17 | Haibo Xu | ACPICA: SRAT: Add RISC-V RINTC affinity structure |
 ---
 
-**共 579 条提交，显示 401-579**
+**共 590 条提交，显示 401-590**
 
 [1](中兴通讯.md) [2](中兴通讯_page2.md) **[3]**
 
@@ -210,5 +221,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-27 15:24:02*
-*数据来源: 主分支 rvck-6.6@b420239d*
+*本页面最后更新于 2026-11-29 23:46:32*
+*数据来源: 主分支 rvck-6.6@d349355e*
