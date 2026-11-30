@@ -1,12 +1,12 @@
 # 阿里达摩院 提交列表（纯文本视图）
-# 共 440 个提交
-# 生成时间: 2026-11-29 23:46:32
+# 共 462 个提交
+# 生成时间: 2026-11-30 11:16:49
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
-2d39a3c7 | 2026-11-29 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration
-d53c92c6 | 2026-11-29 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()
-a1d62bd8 | 2026-11-29 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()
+79f8de34 | 2026-11-30 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration
+3793b685 | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()
+1e6885e1 | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()
 faccd135 | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable Xuange PMU modules
 13836dc2 | 2026-11-25 | Dong Yan | docs: perf: document Xuange PCIe BMU PMU
 f9250b91 | 2026-11-25 | Dong Yan | drivers/perf: add Xuange PCIe BMU PMU support
@@ -18,6 +18,28 @@ e5dab520 | 2026-11-25 | Dong Yan | MAINTAINERS: add Xuange CPM and DDR PMU drive
 e4bebde1 | 2026-11-25 | Dong Yan | docs: perf: document Xuange CPM PMU
 2b3893a4 | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange CPM PMU
 84978dfb | 2026-11-25 | Dong Yan | dt-bindings: vendor-prefixes: Add Xuange
+bfd67d54 | 2026-11-24 | Chen Pei | riscv: rvck_defconfig: Enable XUANTIE NTrace driver
+2e43e871 | 2026-11-16 | Chen Pei | perf: Document XUANTIE NTrace
+df0a2e7c | 2026-11-16 | Chen Pei | perf: riscv: Add XUANTIE NTrace recording support
+dff4fea3 | 2026-11-16 | Chen Pei | perf: Add XUANTIE NTrace auxtrace support
+c75850e6 | 2026-11-16 | Chen Pei | perf: xuantie-ntrace: Add program flow decoding and output
+61c6dc33 | 2026-11-16 | Chen Pei | perf: xuantie-ntrace: Add instruction access and history accounting
+96a0b947 | 2026-11-16 | Chen Pei | perf: Add XUANTIE NTrace MSEO/MDO message decoding
+b883e755 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add IOMMU DMA sink buffer
+7b2385c0 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add ACPI enumeration
+491ac87e | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add sysfs session commit trigger
+58d1e2ce | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add PMU and perf AUX integration
+49664c1d | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add instruction filter control
+fb2f7274 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add funnel support
+f8713187 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder configuration
+76b88835 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder optional capability probing
+52d63fda | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder identification
+0a9cae4a | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add RAM sink support
+1045079d | 2026-11-16 | Chen Pei | drivers/hwtracing: Add XUANTIE NTrace component framework
+49fea635 | 2026-11-13 | Chen Pei | dt-bindings: riscv: ntrace: Add XUANTIE NTrace component bindings
+7bde1bc5 | 2024-12-17 | Valentina Fernandez | riscv: export __cpuid_to_hartid_map
+e817230b | 2024-03-11 | Tiezhu Yang | objtool/LoongArch: Implement instruction decoder
+6921ba41 | 2026-08-10 | Chen Pei | perf vendor events riscv: Add XUANTIE C950 JSON file
 4990a7ac | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: separate device tree nodes with empty lines
 bee6abbe | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: fix UART pinctrl on Melon Pi and EVB
 317d88e3 | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: enable second GMAC on Melon Pi

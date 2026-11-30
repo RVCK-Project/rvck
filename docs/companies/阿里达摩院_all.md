@@ -3,8 +3,8 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 440</li>
-<li><strong>统计时间</strong>: 2026-11-29 23:46:32</li>
+<li><strong>贡献提交数</strong>: 462</li>
+<li><strong>统计时间</strong>: 2026-11-30 11:16:49</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,9 +18,9 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [2d39a3c7](https://github.com/RVCK-Project/rvck/commit/2d39a3c785f908dfbdf6c29cbce4ccc346734409) | 2026-11-29 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration |
-| [d53c92c6](https://github.com/RVCK-Project/rvck/commit/d53c92c6ba607680e69cd712b132fbe49ef17040) | 2026-11-29 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_a... |
-| [a1d62bd8](https://github.com/RVCK-Project/rvck/commit/a1d62bd842ea01f37df8240f8a6104657de9063e) | 2026-11-29 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_at... |
+| [79f8de34](https://github.com/RVCK-Project/rvck/commit/79f8de34656a8a38a5676965be12b01ac9444cd0) | 2026-11-30 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration |
+| [3793b685](https://github.com/RVCK-Project/rvck/commit/3793b685dba9ba173542c2544c34c3daa1eac05c) | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_a... |
+| [1e6885e1](https://github.com/RVCK-Project/rvck/commit/1e6885e1c561e91d527725b45d6fdd95c4b85ad4) | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_at... |
 | [faccd135](https://github.com/RVCK-Project/rvck/commit/faccd13537d2b5eee99c1469d072826ff0fb1d5c) | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable Xuange PMU modules |
 | [13836dc2](https://github.com/RVCK-Project/rvck/commit/13836dc21cd81ae5983f15cb14b7a6fa4ea27353) | 2026-11-25 | Dong Yan | docs: perf: document Xuange PCIe BMU PMU |
 | [f9250b91](https://github.com/RVCK-Project/rvck/commit/f9250b91bbf46fb573580fb226ba8d2f7388d179) | 2026-11-25 | Dong Yan | drivers/perf: add Xuange PCIe BMU PMU support |
@@ -32,6 +32,28 @@
 | [e4bebde1](https://github.com/RVCK-Project/rvck/commit/e4bebde1924290ee2501d8174c8cb159bb736694) | 2026-11-25 | Dong Yan | docs: perf: document Xuange CPM PMU |
 | [2b3893a4](https://github.com/RVCK-Project/rvck/commit/2b3893a480db2d7b01e2c6973533fea6b1884f9b) | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange CPM PMU |
 | [84978dfb](https://github.com/RVCK-Project/rvck/commit/84978dfb61126b1c3a16f3e26e2ee52f5b2f7866) | 2026-11-25 | Dong Yan | dt-bindings: vendor-prefixes: Add Xuange |
+| [bfd67d54](https://github.com/RVCK-Project/rvck/commit/bfd67d545f8e949d15702f632977292c3484ce9d) | 2026-11-24 | Chen Pei | riscv: rvck_defconfig: Enable XUANTIE NTrace driver |
+| [2e43e871](https://github.com/RVCK-Project/rvck/commit/2e43e871c808d790948a8e69ad3499e36f6403e8) | 2026-11-16 | Chen Pei | perf: Document XUANTIE NTrace |
+| [df0a2e7c](https://github.com/RVCK-Project/rvck/commit/df0a2e7c485831b26813119dbbed41a586e96616) | 2026-11-16 | Chen Pei | perf: riscv: Add XUANTIE NTrace recording support |
+| [dff4fea3](https://github.com/RVCK-Project/rvck/commit/dff4fea3a803f00720a7e21c9a02ef513df49893) | 2026-11-16 | Chen Pei | perf: Add XUANTIE NTrace auxtrace support |
+| [c75850e6](https://github.com/RVCK-Project/rvck/commit/c75850e6a8b832e218be369d7c9052be5bbb1124) | 2026-11-16 | Chen Pei | perf: xuantie-ntrace: Add program flow decoding and output |
+| [61c6dc33](https://github.com/RVCK-Project/rvck/commit/61c6dc33f9a4884bc8a0a53464d75a158b4e3f0b) | 2026-11-16 | Chen Pei | perf: xuantie-ntrace: Add instruction access and history accounting |
+| [96a0b947](https://github.com/RVCK-Project/rvck/commit/96a0b947cd3d3902517652a2f75c34e21428e3e9) | 2026-11-16 | Chen Pei | perf: Add XUANTIE NTrace MSEO/MDO message decoding |
+| [b883e755](https://github.com/RVCK-Project/rvck/commit/b883e755184cfdcd29bd620d57574d4ee548f7ef) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add IOMMU DMA sink buffer |
+| [7b2385c0](https://github.com/RVCK-Project/rvck/commit/7b2385c00cd67a1f1c2f214d25bc92caeac95dda) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add ACPI enumeration |
+| [491ac87e](https://github.com/RVCK-Project/rvck/commit/491ac87e889c5c8c1121a53036de31c5c28fad6a) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add sysfs session commit trigger |
+| [58d1e2ce](https://github.com/RVCK-Project/rvck/commit/58d1e2ced18e914243421a3f128dae1e3ab16cf7) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add PMU and perf AUX integration |
+| [49664c1d](https://github.com/RVCK-Project/rvck/commit/49664c1d18f09694b73811f80fef311c478df796) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add instruction filter control |
+| [fb2f7274](https://github.com/RVCK-Project/rvck/commit/fb2f7274aed5180945eacb7aba8020491f8bf832) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add funnel support |
+| [f8713187](https://github.com/RVCK-Project/rvck/commit/f8713187ab7371da3cbfba30593f11a408026d7c) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder configuration |
+| [76b88835](https://github.com/RVCK-Project/rvck/commit/76b888357bb6e19c5c0cef223d16db817d31f3af) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder optional capability probing |
+| [52d63fda](https://github.com/RVCK-Project/rvck/commit/52d63fda7b7282e87c3cf6b241d798255a1ffd43) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder identification |
+| [0a9cae4a](https://github.com/RVCK-Project/rvck/commit/0a9cae4a2e7d86e0ce3458f43aeea21797c7d419) | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add RAM sink support |
+| [1045079d](https://github.com/RVCK-Project/rvck/commit/1045079d6a1f5ebc0f827846de8a96f52af3d0dd) | 2026-11-16 | Chen Pei | drivers/hwtracing: Add XUANTIE NTrace component framework |
+| [49fea635](https://github.com/RVCK-Project/rvck/commit/49fea635f984459867c4d11b74213841736d4e42) | 2026-11-13 | Chen Pei | dt-bindings: riscv: ntrace: Add XUANTIE NTrace component bindings |
+| [7bde1bc5](https://github.com/RVCK-Project/rvck/commit/7bde1bc5c16275160b3968f0395bebd13a0b1a6d) | 2024-12-17 | Valentina Fernandez | riscv: export __cpuid_to_hartid_map |
+| [e817230b](https://github.com/RVCK-Project/rvck/commit/e817230be26be31f981489ef135f53a122ac4faf) | 2024-03-11 | Tiezhu Yang | objtool/LoongArch: Implement instruction decoder |
+| [6921ba41](https://github.com/RVCK-Project/rvck/commit/6921ba419992f88a788cec79d5b0cbaac9b1ea42) | 2026-08-10 | Chen Pei | perf vendor events riscv: Add XUANTIE C950 JSON file |
 | [4990a7ac](https://github.com/RVCK-Project/rvck/commit/4990a7ac83b0fb736df2e77da5929771a42dd728) | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: separate device tree nodes with empty lines |
 | [bee6abbe](https://github.com/RVCK-Project/rvck/commit/bee6abbe063bdd6f63dda26cd1d3a20ace4bcb6d) | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: fix UART pinctrl on Melon Pi and EVB |
 | [317d88e3](https://github.com/RVCK-Project/rvck/commit/317d88e3d7bea228ca621e1d897ccb86004fe6ac) | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: enable second GMAC on Melon Pi |
@@ -460,7 +482,7 @@
 | [ec633acf](https://github.com/RVCK-Project/rvck/commit/ec633acf6cb8c703aa089c9e71eef12fca88079e) | 2024-03-18 | Heiko Stuebner | T-Head C9xx cores implement an older version (0.7.1) of the vector specification... |
 ---
 
-**共 440 条提交（显示全部）**
+**共 462 条提交（显示全部）**
 
 [分页显示](阿里达摩院.md) | [纯文本视图](阿里达摩院_commits.txt)
 ## 🔙 返回
@@ -469,5 +491,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-29 23:46:32*
-*数据来源: 主分支 rvck-6.6@d349355e*
+*本页面最后更新于 2026-11-30 11:16:49*
+*数据来源: 主分支 rvck-6.6@ddd55de2*

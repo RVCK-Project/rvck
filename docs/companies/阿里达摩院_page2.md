@@ -3,8 +3,8 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 440</li>
-<li><strong>统计时间</strong>: 2026-11-29 23:46:32</li>
+<li><strong>贡献提交数</strong>: 462</li>
+<li><strong>统计时间</strong>: 2026-11-30 11:16:49</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,6 +18,28 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [2b040465](https://github.com/RVCK-Project/rvck/commit/2b040465069ee8a31cf33dcd950fa0452f91e5b4) | 2026-01-25 | Deepak Gupta | prctl: add arch-agnostic prctl()s for indirect branch tracking |
+| [b6093d8a](https://github.com/RVCK-Project/rvck/commit/b6093d8a824296cf83bba5ad5be83c819578a9bc) | 2024-10-01 | Mark Brown | mman: Add map_shadow_stack() flags |
+| [f53e9f59](https://github.com/RVCK-Project/rvck/commit/f53e9f59b69f011287516b94bcd13652fc9f09b9) | 2024-10-01 | Mark Brown | prctl: arch-agnostic prctl for shadow stack |
+| [5bbfe50f](https://github.com/RVCK-Project/rvck/commit/5bbfe50fc8b2d9465ff93f2c5b83e749c7f1a117) | 2026-01-25 | Deepak Gupta | riscv: Implement arch-agnostic shadow stack prctls |
+| [299ef157](https://github.com/RVCK-Project/rvck/commit/299ef1572e663b36b4c1b5677f881773451814d5) | 2026-01-25 | Deepak Gupta | riscv/shstk: If needed allocate a new shadow stack on clone |
+| [4ecc589f](https://github.com/RVCK-Project/rvck/commit/4ecc589fad533c458bb91af51d757ca2ee308a5a) | 2026-01-25 | Deepak Gupta | riscv/mm: Implement map_shadow_stack() syscall |
+| [822d7e73](https://github.com/RVCK-Project/rvck/commit/822d7e73407b48130aac63ddfd51765bad992fdd) | 2026-01-25 | Deepak Gupta | riscv/mm: update write protect to work on shadow stacks |
+| [4d8215a1](https://github.com/RVCK-Project/rvck/commit/4d8215a17da8569bce8ede2ed390efa948968c89) | 2026-01-25 | Deepak Gupta | riscv/mm: teach pte_mkwrite to manufacture shadow stack PTEs |
+| [cf461e59](https://github.com/RVCK-Project/rvck/commit/cf461e59148fad5e71a87616a43d82143cd8710d) | 2026-01-25 | Deepak Gupta | riscv/mm: manufacture shadow stack ptes |
+| [385275f6](https://github.com/RVCK-Project/rvck/commit/385275f6ed700fe607281ecc69444098db28e2fc) | 2026-01-25 | Deepak Gupta | riscv/mm: ensure PROT_WRITE leads to VM_READ \| VM_WRITE |
+| [86de9132](https://github.com/RVCK-Project/rvck/commit/86de9132512a4309256292d52980be43d36065d3) | 2026-01-25 | Deepak Gupta | riscv: Add usercfi state for task and save/restore of CSR_SSP on trap entry/exit |
+| [3b4a67ce](https://github.com/RVCK-Project/rvck/commit/3b4a67ce0e0c39674dddc152ff8f427c40c74963) | 2026-01-25 | Deepak Gupta | riscv: add Zicfiss / Zicfilp extension CSR and bit definitions |
+| [8fa5b531](https://github.com/RVCK-Project/rvck/commit/8fa5b531d8de52a86c1315359b37fe9d7e821cc7) | 2026-01-25 | Deepak Gupta | riscv: zicfiss / zicfilp enumeration |
+| [48849cea](https://github.com/RVCK-Project/rvck/commit/48849cea8e2198f63da4d05d7ff1a872b74c7cf7) | 2026-01-25 | Deepak Gupta | dt-bindings: riscv: document zicfilp and zicfiss in extensions.yaml |
+| [a721a1fc](https://github.com/RVCK-Project/rvck/commit/a721a1fcc429b7e6911b7477bdbb19122c63f86d) | 2026-01-25 | Deepak Gupta | mm: add VM_SHADOW_STACK definition for riscv |
+| [f24367b2](https://github.com/RVCK-Project/rvck/commit/f24367b2719b927db53a8c322dbc349570b585ff) | 2024-04-27 | Masahiro Yamada | kbuild: use $(obj)/ instead of $(src)/ for common pattern rules |
+| [5be628d8](https://github.com/RVCK-Project/rvck/commit/5be628d81ca517deb575683d1d7512f23ec26005) | 2024-03-13 | Vladimir Isaev | riscv: hwprobe: do not produce frtace relocation |
+| [17334ad9](https://github.com/RVCK-Project/rvck/commit/17334ad91c0a98301c2f66cd7ae01038e117a000) | 2025-03-20 | Charlie Jenkins | riscv: entry: Split ret_from_fork() into user and kernel |
+| [1bce3b9c](https://github.com/RVCK-Project/rvck/commit/1bce3b9c7afbdee79943cf8f90fa8f8e3f6aea5e) | 2025-03-20 | Charlie Jenkins | riscv: entry: Convert ret_from_fork() to C |
+| [7c7438ec](https://github.com/RVCK-Project/rvck/commit/7c7438ec4bb3aadb1d2b0a90931bf8e0d139cdba) | 2025-04-11 | Xi Ruoyao | RISC-V: vDSO: Wire up getrandom() vDSO implementation |
+| [3f3601d6](https://github.com/RVCK-Project/rvck/commit/3f3601d642ccac119bb3cf61a0ffff6838dda907) | 2024-08-22 | Christophe Leroy | random: vDSO: add missing c-getrandom-y in Makefile |
+| [b2d8cd15](https://github.com/RVCK-Project/rvck/commit/b2d8cd15c0d64a3fc8411a0b25a6023f57bf526d) | 2025-11-12 | Andy Chiu | riscv: signal: abstract header saving for setup_sigcontext |
 | [b0efd4ec](https://github.com/RVCK-Project/rvck/commit/b0efd4ec1ee9ee698f86de95391e8b2662d6bcb7) | 2023-09-14 | Sohil Mehta | arch: Reserve map_shadow_stack() syscall number for all architectures |
 | [0cfa1113](https://github.com/RVCK-Project/rvck/commit/0cfa1113a425cc28bfd1db76b65594e87763f466) | 2026-06-04 | ZhenXing Zhu | soc: thead: adapt AON drivers to new th1520-aon protocol API |
 | [9a3c82d3](https://github.com/RVCK-Project/rvck/commit/9a3c82d3ad7ad53f362a38643bf5ba5aa11af1e3) | 2026-06-04 | ZhenXing Zhu | drivers/soc/event: Add THEAD TH1520 event driver |
@@ -196,31 +218,9 @@
 | [70400a2e](https://github.com/RVCK-Project/rvck/commit/70400a2e56406dc3c072ba8bea58d80af84df23c) | 2024-09-06 | Guo Ren | riscv: mm: Add support for Svinval extension |
 | [6ddd0e42](https://github.com/RVCK-Project/rvck/commit/6ddd0e4281ce3b2ea89cb5b1b41a2b7f90837467) | 2024-09-04 | Guo Ren | riscv: Add ACLINT SSWI support |
 | [12318968](https://github.com/RVCK-Project/rvck/commit/123189681073462b4971bef1ffb7e4cc44bad8b8) | 2024-07-29 | forain | drm: Fix HDMI hot-plug problem |
-| [026a8f84](https://github.com/RVCK-Project/rvck/commit/026a8f8495c0a8a89e97ef20dad2c69e6b59c21f) | 2024-07-25 | Hao Li | gpu/drm: hdmi: Add hdmi debounce to enhance hdmi plugin/out stable |
-| [6d7aa7ad](https://github.com/RVCK-Project/rvck/commit/6d7aa7ad1f8caf65498d39e596a7fbceba12bfe2) | 2024-07-21 | David Li | audio: th1520: fixup compile warning of i2s driver |
-| [5545f027](https://github.com/RVCK-Project/rvck/commit/5545f02723ccca7285e63575f8952fa29cf2c94d) | 2024-07-12 | David Li | dmaengine: dw-axi-dmac: Add support for Xuantie TH1520 DMA |
-| [cd24cf6f](https://github.com/RVCK-Project/rvck/commit/cd24cf6f35ec6920412fb6a48ff9fa34aab9eb94) | 2024-07-04 | Chen Pei | arch:rsicv:select ARCH_HAS_DMA_WRITE_COMBINE |
-| [2d9437a2](https://github.com/RVCK-Project/rvck/commit/2d9437a25023f7ebc4ba12ea7ac64549ba604720) | 2024-07-01 | Xiangyi Zeng | drivers: pinctrl: correct th1520 audio i2c1 bit mapping table |
-| [e8e09a24](https://github.com/RVCK-Project/rvck/commit/e8e09a241152149bff57624ccbc46b9962fd4fd4) | 2024-06-30 | Huaming | driver:padctrl:correct th1520 gpio_1 24/25 cfg |
-| [322a8e82](https://github.com/RVCK-Project/rvck/commit/322a8e829103f2a7ed2b89a0c068148888423b0e) | 2024-07-04 | Xiangyi Zeng | dts: th1520: add adc vref-supply regulator |
-| [9bef5562](https://github.com/RVCK-Project/rvck/commit/9bef5562c03a06918c85951bb494bef7b71ecd1a) | 2024-07-04 | Xiangyi Zeng | dts: th1520: add cpu thermal node and device thermal node |
-| [e4f20517](https://github.com/RVCK-Project/rvck/commit/e4f205170adf38fdd36451ac0c72d4029f23ae49) | 2024-07-04 | Xiangyi Zeng | drivers: event: add macro definition to control SW_PANIC event |
-| [76f8f541](https://github.com/RVCK-Project/rvck/commit/76f8f541e26f7ea0759f01a45534d3b3ac202576) | 2024-06-28 | David Li | audio: th1520: enable soundcard feature |
-| [3d3d6ed8](https://github.com/RVCK-Project/rvck/commit/3d3d6ed82b8fc14a3761211cc0f9b886ebf5fe1b) | 2024-06-27 | David Li | audio: th1520: support audiosys pinctrl feature |
-| [cb00f962](https://github.com/RVCK-Project/rvck/commit/cb00f962c6f87b2e7122f1188ba5cb81172fe43a) | 2024-06-26 | Xiangyi Zeng | dts: th1520: fix interrupt number config error in dts |
-| [3b996522](https://github.com/RVCK-Project/rvck/commit/3b996522288bab104323397ad9625de08b6090a9) | 2024-06-24 | forain | DPU: add DPU driver for Lichee-Pi-4A board |
-| [173ea821](https://github.com/RVCK-Project/rvck/commit/173ea8210e23260b283e2bc596708ff66f3a027b) | 2024-06-23 | tingming | dts: th1520: add npu device node |
-| [6efaaf64](https://github.com/RVCK-Project/rvck/commit/6efaaf6400545197dd19f2d271765d0bdc2af1f2) | 2024-06-21 | David Li | codec: audio: add codec driver for Lichee-Pi-4A board |
-| [eee5bd7f](https://github.com/RVCK-Project/rvck/commit/eee5bd7f29e4f7b46af5601505cf96df9af651f2) | 2024-06-20 | Chen Pei | riscv: vector: Fix the boot issue compiled using xuantie-toolchain or upstream-t... |
-| [3531cdf3](https://github.com/RVCK-Project/rvck/commit/3531cdf30ee4ae7ae5f0be07f956cd634693b402) | 2024-06-19 | Esther Z | drivers: cpufreq: add cpufreq driver. |
-| [a6c9526a](https://github.com/RVCK-Project/rvck/commit/a6c9526a1b9cbf217bd1f2f20d2dcd07ca61cb2d) | 2024-06-18 | Esther Z | riscv: dts: Introduce lichee-pi-4a fixed regulator support. |
-| [2e542bb2](https://github.com/RVCK-Project/rvck/commit/2e542bb2ebfc62156b9bbc63a6fc83e5061c9f9b) | 2024-06-17 | zhangye | Enable XUANTIE ISA for memcpy performance |
-| [edcb9edb](https://github.com/RVCK-Project/rvck/commit/edcb9edbba7d576333aa0d147ed6fe1e6123f935) | 2024-03-27 | Chen Pei | riscv: build: Support compiling kernel using Xuantie toolchain |
-| [442725c6](https://github.com/RVCK-Project/rvck/commit/442725c63e99d0ec6322a2d8fa6d1fae9620be54) | 2024-06-17 | David Li | i2s: remove debug message |
-| [e47885f8](https://github.com/RVCK-Project/rvck/commit/e47885f82b494d9c065f9f3cbd0d83eb5b83df8d) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the aon gpio range configuration error |
 ---
 
-**共 440 条提交，显示 201-400**
+**共 462 条提交，显示 201-400**
 
 [1](阿里达摩院.md) **[2]** [3](阿里达摩院_page3.md)
 
@@ -231,5 +231,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-29 23:46:32*
-*数据来源: 主分支 rvck-6.6@d349355e*
+*本页面最后更新于 2026-11-30 11:16:49*
+*数据来源: 主分支 rvck-6.6@ddd55de2*

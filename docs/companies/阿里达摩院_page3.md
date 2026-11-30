@@ -3,8 +3,8 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 440</li>
-<li><strong>统计时间</strong>: 2026-11-29 23:46:32</li>
+<li><strong>贡献提交数</strong>: 462</li>
+<li><strong>统计时间</strong>: 2026-11-30 11:16:49</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,6 +18,28 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [026a8f84](https://github.com/RVCK-Project/rvck/commit/026a8f8495c0a8a89e97ef20dad2c69e6b59c21f) | 2024-07-25 | Hao Li | gpu/drm: hdmi: Add hdmi debounce to enhance hdmi plugin/out stable |
+| [6d7aa7ad](https://github.com/RVCK-Project/rvck/commit/6d7aa7ad1f8caf65498d39e596a7fbceba12bfe2) | 2024-07-21 | David Li | audio: th1520: fixup compile warning of i2s driver |
+| [5545f027](https://github.com/RVCK-Project/rvck/commit/5545f02723ccca7285e63575f8952fa29cf2c94d) | 2024-07-12 | David Li | dmaengine: dw-axi-dmac: Add support for Xuantie TH1520 DMA |
+| [cd24cf6f](https://github.com/RVCK-Project/rvck/commit/cd24cf6f35ec6920412fb6a48ff9fa34aab9eb94) | 2024-07-04 | Chen Pei | arch:rsicv:select ARCH_HAS_DMA_WRITE_COMBINE |
+| [2d9437a2](https://github.com/RVCK-Project/rvck/commit/2d9437a25023f7ebc4ba12ea7ac64549ba604720) | 2024-07-01 | Xiangyi Zeng | drivers: pinctrl: correct th1520 audio i2c1 bit mapping table |
+| [e8e09a24](https://github.com/RVCK-Project/rvck/commit/e8e09a241152149bff57624ccbc46b9962fd4fd4) | 2024-06-30 | Huaming | driver:padctrl:correct th1520 gpio_1 24/25 cfg |
+| [322a8e82](https://github.com/RVCK-Project/rvck/commit/322a8e829103f2a7ed2b89a0c068148888423b0e) | 2024-07-04 | Xiangyi Zeng | dts: th1520: add adc vref-supply regulator |
+| [9bef5562](https://github.com/RVCK-Project/rvck/commit/9bef5562c03a06918c85951bb494bef7b71ecd1a) | 2024-07-04 | Xiangyi Zeng | dts: th1520: add cpu thermal node and device thermal node |
+| [e4f20517](https://github.com/RVCK-Project/rvck/commit/e4f205170adf38fdd36451ac0c72d4029f23ae49) | 2024-07-04 | Xiangyi Zeng | drivers: event: add macro definition to control SW_PANIC event |
+| [76f8f541](https://github.com/RVCK-Project/rvck/commit/76f8f541e26f7ea0759f01a45534d3b3ac202576) | 2024-06-28 | David Li | audio: th1520: enable soundcard feature |
+| [3d3d6ed8](https://github.com/RVCK-Project/rvck/commit/3d3d6ed82b8fc14a3761211cc0f9b886ebf5fe1b) | 2024-06-27 | David Li | audio: th1520: support audiosys pinctrl feature |
+| [cb00f962](https://github.com/RVCK-Project/rvck/commit/cb00f962c6f87b2e7122f1188ba5cb81172fe43a) | 2024-06-26 | Xiangyi Zeng | dts: th1520: fix interrupt number config error in dts |
+| [3b996522](https://github.com/RVCK-Project/rvck/commit/3b996522288bab104323397ad9625de08b6090a9) | 2024-06-24 | forain | DPU: add DPU driver for Lichee-Pi-4A board |
+| [173ea821](https://github.com/RVCK-Project/rvck/commit/173ea8210e23260b283e2bc596708ff66f3a027b) | 2024-06-23 | tingming | dts: th1520: add npu device node |
+| [6efaaf64](https://github.com/RVCK-Project/rvck/commit/6efaaf6400545197dd19f2d271765d0bdc2af1f2) | 2024-06-21 | David Li | codec: audio: add codec driver for Lichee-Pi-4A board |
+| [eee5bd7f](https://github.com/RVCK-Project/rvck/commit/eee5bd7f29e4f7b46af5601505cf96df9af651f2) | 2024-06-20 | Chen Pei | riscv: vector: Fix the boot issue compiled using xuantie-toolchain or upstream-t... |
+| [3531cdf3](https://github.com/RVCK-Project/rvck/commit/3531cdf30ee4ae7ae5f0be07f956cd634693b402) | 2024-06-19 | Esther Z | drivers: cpufreq: add cpufreq driver. |
+| [a6c9526a](https://github.com/RVCK-Project/rvck/commit/a6c9526a1b9cbf217bd1f2f20d2dcd07ca61cb2d) | 2024-06-18 | Esther Z | riscv: dts: Introduce lichee-pi-4a fixed regulator support. |
+| [2e542bb2](https://github.com/RVCK-Project/rvck/commit/2e542bb2ebfc62156b9bbc63a6fc83e5061c9f9b) | 2024-06-17 | zhangye | Enable XUANTIE ISA for memcpy performance |
+| [edcb9edb](https://github.com/RVCK-Project/rvck/commit/edcb9edbba7d576333aa0d147ed6fe1e6123f935) | 2024-03-27 | Chen Pei | riscv: build: Support compiling kernel using Xuantie toolchain |
+| [442725c6](https://github.com/RVCK-Project/rvck/commit/442725c63e99d0ec6322a2d8fa6d1fae9620be54) | 2024-06-17 | David Li | i2s: remove debug message |
+| [e47885f8](https://github.com/RVCK-Project/rvck/commit/e47885f82b494d9c065f9f3cbd0d83eb5b83df8d) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the aon gpio range configuration error |
 | [52510caa](https://github.com/RVCK-Project/rvck/commit/52510caa3156bcc071d98e0943a3bc0582cd56ab) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix spi/qspi1 cs pin duplicate configuration error |
 | [7791afcf](https://github.com/RVCK-Project/rvck/commit/7791afcf198f182b019a7d8c5cbb835d60700e60) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the gpio range configuration error |
 | [b4ba84f0](https://github.com/RVCK-Project/rvck/commit/b4ba84f05746bbde94e122ae2f506ebfc36e69f7) | 2024-06-16 | Esther Z | drivers: regulator: add th1520 AON virtual regulator control support. |
@@ -60,7 +82,7 @@
 | [ec633acf](https://github.com/RVCK-Project/rvck/commit/ec633acf6cb8c703aa089c9e71eef12fca88079e) | 2024-03-18 | Heiko Stuebner | T-Head C9xx cores implement an older version (0.7.1) of the vector specification... |
 ---
 
-**共 440 条提交，显示 401-440**
+**共 462 条提交，显示 401-462**
 
 [1](阿里达摩院.md) [2](阿里达摩院_page2.md) **[3]**
 
@@ -71,5 +93,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-29 23:46:32*
-*数据来源: 主分支 rvck-6.6@d349355e*
+*本页面最后更新于 2026-11-30 11:16:49*
+*数据来源: 主分支 rvck-6.6@ddd55de2*

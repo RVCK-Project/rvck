@@ -1,8 +1,8 @@
 {
-  "total_commits": 2127,
-  "commits_with_company": 2018,
-  "total_insertions": 1770646,
-  "total_deletions": 124425,
+  "total_commits": 2153,
+  "commits_with_company": 2040,
+  "total_insertions": 1785079,
+  "total_deletions": 124436,
   "companies": {
     "超睿科技": {
       "count": 96,
@@ -3889,10 +3889,10 @@
       "deletions": 9547,
       "commits": [
         {
-          "hash": "0b5537f3685c59e356ebea41c35cafcf752d52be",
+          "hash": "69a0afbe5c963131fb2eea9d794f0571f83e503d",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-11-29 23:47:34 +0800",
+          "date": "2026-11-30 11:17:49 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -3906,10 +3906,10 @@
           ]
         },
         {
-          "hash": "6d6c8d61b9b661492f1232279e58d6294ad7739e",
+          "hash": "8c0d67fabfad4a5dceaf5970eeea48a8ad1bf66f",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-11-29 23:47:34 +0800",
+          "date": "2026-11-30 11:17:48 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -3922,10 +3922,10 @@
           ]
         },
         {
-          "hash": "9b12327d11c0a5c876aed0ed5a26b4314025c4db",
+          "hash": "c0cd1609722e19743cf7ac50fdb841a5bf6fa710",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-11-29 23:47:31 +0800",
+          "date": "2026-11-30 11:17:46 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -13214,15 +13214,15 @@
       ]
     },
     "阿里达摩院": {
-      "count": 440,
-      "insertions": 68247,
-      "deletions": 20293,
+      "count": 462,
+      "insertions": 82039,
+      "deletions": 20304,
       "commits": [
         {
-          "hash": "2d39a3c785f908dfbdf6c29cbce4ccc346734409",
+          "hash": "79f8de34656a8a38a5676965be12b01ac9444cd0",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-11-29 23:47:33 +0800",
+          "date": "2026-11-30 11:17:48 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -13234,10 +13234,10 @@
           ]
         },
         {
-          "hash": "d53c92c6ba607680e69cd712b132fbe49ef17040",
+          "hash": "3793b685dba9ba173542c2544c34c3daa1eac05c",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-29 23:47:33 +0800",
+          "date": "2026-11-30 11:17:47 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -13250,10 +13250,10 @@
           ]
         },
         {
-          "hash": "a1d62bd842ea01f37df8240f8a6104657de9063e",
+          "hash": "1e6885e1c561e91d527725b45d6fdd95c4b85ad4",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-29 23:47:32 +0800",
+          "date": "2026-11-30 11:17:47 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -13406,6 +13406,298 @@
           "signatures": [
             "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
             "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "bfd67d545f8e949d15702f632977292c3484ce9d",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-24 10:38:35 +0800",
+          "subject": "riscv: rvck_defconfig: Enable XUANTIE NTrace driver",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "2e43e871c808d790948a8e69ad3499e36f6403e8",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:52:03 +0800",
+          "subject": "perf: Document XUANTIE NTrace",
+          "insertions": 227,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "df0a2e7c485831b26813119dbbed41a586e96616",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:51:11 +0800",
+          "subject": "perf: riscv: Add XUANTIE NTrace recording support",
+          "insertions": 330,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "dff4fea3a803f00720a7e21c9a02ef513df49893",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:50:12 +0800",
+          "subject": "perf: Add XUANTIE NTrace auxtrace support",
+          "insertions": 651,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "c75850e6a8b832e218be369d7c9052be5bbb1124",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:48:23 +0800",
+          "subject": "perf: xuantie-ntrace: Add program flow decoding and output",
+          "insertions": 1670,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "61c6dc33f9a4884bc8a0a53464d75a158b4e3f0b",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:42:05 +0800",
+          "subject": "perf: xuantie-ntrace: Add instruction access and history accounting",
+          "insertions": 671,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "96a0b947cd3d3902517652a2f75c34e21428e3e9",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:36:47 +0800",
+          "subject": "perf: Add XUANTIE NTrace MSEO/MDO message decoding",
+          "insertions": 715,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "b883e755184cfdcd29bd620d57574d4ee548f7ef",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:34:19 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add IOMMU DMA sink buffer",
+          "insertions": 68,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "7b2385c00cd67a1f1c2f214d25bc92caeac95dda",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:33:27 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add ACPI enumeration",
+          "insertions": 376,
+          "deletions": 10,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "491ac87e889c5c8c1121a53036de31c5c28fad6a",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:32:33 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add sysfs session commit trigger",
+          "insertions": 89,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "58d1e2ced18e914243421a3f128dae1e3ab16cf7",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:31:25 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add PMU and perf AUX integration",
+          "insertions": 1288,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "49664c1d18f09694b73811f80fef311c478df796",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:30:02 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add instruction filter control",
+          "insertions": 1123,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "fb2f7274aed5180945eacb7aba8020491f8bf832",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:24:21 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add funnel support",
+          "insertions": 239,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "f8713187ab7371da3cbfba30593f11a408026d7c",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:23:45 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add trace encoder configuration",
+          "insertions": 783,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "76b888357bb6e19c5c0cef223d16db817d31f3af",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:22:57 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add trace encoder optional capability probing",
+          "insertions": 470,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "52d63fda7b7282e87c3cf6b241d798255a1ffd43",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:21:55 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add trace encoder identification",
+          "insertions": 486,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "0a9cae4a2e7d86e0ce3458f43aeea21797c7d419",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:08:41 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add RAM sink support",
+          "insertions": 777,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "1045079d6a1f5ebc0f827846de8a96f52af3d0dd",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 07:58:45 +0800",
+          "subject": "drivers/hwtracing: Add XUANTIE NTrace component framework",
+          "insertions": 2029,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "49fea635f984459867c4d11b74213841736d4e42",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-13 23:31:20 +0800",
+          "subject": "dt-bindings: riscv: ntrace: Add XUANTIE NTrace component bindings",
+          "insertions": 409,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "7bde1bc5c16275160b3968f0395bebd13a0b1a6d",
+          "author_name": "Valentina Fernandez",
+          "author_email": "valentina.fernandezalanis@microchip.com",
+          "date": "2024-12-17 11:31:32 +0000",
+          "subject": "riscv: export __cpuid_to_hartid_map",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Valentina Fernandez <valentina.fernandezalanis@microchip.com>",
+            "Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>",
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Valentina Fernandez <valentina.fernandezalanis@microchip.com>"
+          ]
+        },
+        {
+          "hash": "e817230be26be31f981489ef135f53a122ac4faf",
+          "author_name": "Tiezhu Yang",
+          "author_email": "yangtiezhu@loongson.cn",
+          "date": "2024-03-11 22:23:47 +0800",
+          "subject": "objtool/LoongArch: Implement instruction decoder",
+          "insertions": 11,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Jinyang He <hejinyang@loongson.cn>",
+            "Signed-off-by: Youling Tang <tangyouling@loongson.cn>",
+            "Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>",
+            "Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>",
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Tiezhu Yang <yangtiezhu@loongson.cn>"
+          ]
+        },
+        {
+          "hash": "6921ba419992f88a788cec79d5b0cbaac9b1ea42",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-08-10 11:20:08 +0800",
+          "subject": "perf vendor events riscv: Add XUANTIE C950 JSON file",
+          "insertions": 1378,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
           ]
         },
         {
@@ -30838,6 +31130,58 @@
   },
   "no_company_commits": [
     {
+      "hash": "c4fcd363a6062daee949bd6820fadde75d6ee503",
+      "author_name": "guowei zhang",
+      "author_email": "longchi.zgw@alibaba-inc.com",
+      "date": "2026-11-25 13:44:04 +0800",
+      "subject": "riscv: defconfig: enable XuanTie XGMAC driver as module",
+      "insertions": 1,
+      "deletions": 0,
+      "signatures": [
+        "Signed-off-by: guowei zhang <longchi.zgw@alibaba-inc.com>",
+        "guowei zhang <longchi.zgw@alibaba-inc.com>"
+      ]
+    },
+    {
+      "hash": "f26bb7a1d3f2cf71f4439407e8a26c9cc34bf53a",
+      "author_name": "guowei zhang",
+      "author_email": "longchi.zgw@alibaba-inc.com",
+      "date": "2026-11-24 17:34:19 +0800",
+      "subject": "net: stmmac: add XuanTie XGMAC/XLGMAC PCI RCiEP support",
+      "insertions": 620,
+      "deletions": 0,
+      "signatures": [
+        "Signed-off-by: guowei zhang <longchi.zgw@alibaba-inc.com>",
+        "guowei zhang <longchi.zgw@alibaba-inc.com>"
+      ]
+    },
+    {
+      "hash": "9b0c72a5e03263d828a601f14b2024e68b1bc375",
+      "author_name": "guowei zhang",
+      "author_email": "longchi.zgw@alibaba-inc.com",
+      "date": "2026-11-24 17:33:56 +0800",
+      "subject": "net: stmmac: clamp hardware-reported queue counts to MTL array sizes",
+      "insertions": 11,
+      "deletions": 0,
+      "signatures": [
+        "Signed-off-by: guowei zhang <longchi.zgw@alibaba-inc.com>",
+        "guowei zhang <longchi.zgw@alibaba-inc.com>"
+      ]
+    },
+    {
+      "hash": "b473984567994454e1a0f63bec2cecfd4e7d2e1e",
+      "author_name": "guowei zhang",
+      "author_email": "longchi.zgw@alibaba-inc.com",
+      "date": "2026-11-24 17:33:45 +0800",
+      "subject": "net: stmmac: add post_hw_init callback to plat_stmmacenet_data",
+      "insertions": 9,
+      "deletions": 0,
+      "signatures": [
+        "Signed-off-by: guowei zhang <longchi.zgw@alibaba-inc.com>",
+        "guowei zhang <longchi.zgw@alibaba-inc.com>"
+      ]
+    },
+    {
       "hash": "4d382497f1549445b9dc0183b1a8abcc50780093",
       "author_name": "Qiang Ma",
       "author_email": "maqianga@uniontech.com",
@@ -32367,7 +32711,7 @@
       ]
     }
   ],
-  "total_contribution": 2192,
+  "total_contribution": 2214,
   "companies_contribution": {
     "超睿科技": {
       "count": 98,
@@ -32375,10 +32719,10 @@
       "deletions": 877,
       "commits": [
         {
-          "hash": "2d39a3c785f908dfbdf6c29cbce4ccc346734409",
+          "hash": "79f8de34656a8a38a5676965be12b01ac9444cd0",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-11-29 23:47:33 +0800",
+          "date": "2026-11-30 11:17:48 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -36282,10 +36626,10 @@
       "deletions": 9547,
       "commits": [
         {
-          "hash": "0b5537f3685c59e356ebea41c35cafcf752d52be",
+          "hash": "69a0afbe5c963131fb2eea9d794f0571f83e503d",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-11-29 23:47:34 +0800",
+          "date": "2026-11-30 11:17:49 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -36299,10 +36643,10 @@
           ]
         },
         {
-          "hash": "6d6c8d61b9b661492f1232279e58d6294ad7739e",
+          "hash": "8c0d67fabfad4a5dceaf5970eeea48a8ad1bf66f",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-11-29 23:47:34 +0800",
+          "date": "2026-11-30 11:17:48 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -36315,10 +36659,10 @@
           ]
         },
         {
-          "hash": "9b12327d11c0a5c876aed0ed5a26b4314025c4db",
+          "hash": "c0cd1609722e19743cf7ac50fdb841a5bf6fa710",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-11-29 23:47:31 +0800",
+          "date": "2026-11-30 11:17:46 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -45607,15 +45951,15 @@
       ]
     },
     "阿里达摩院": {
-      "count": 555,
-      "insertions": 94169,
-      "deletions": 25639,
+      "count": 577,
+      "insertions": 107961,
+      "deletions": 25650,
       "commits": [
         {
-          "hash": "2d39a3c785f908dfbdf6c29cbce4ccc346734409",
+          "hash": "79f8de34656a8a38a5676965be12b01ac9444cd0",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-11-29 23:47:33 +0800",
+          "date": "2026-11-30 11:17:48 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -45627,10 +45971,10 @@
           ]
         },
         {
-          "hash": "d53c92c6ba607680e69cd712b132fbe49ef17040",
+          "hash": "3793b685dba9ba173542c2544c34c3daa1eac05c",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-29 23:47:33 +0800",
+          "date": "2026-11-30 11:17:47 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -45643,10 +45987,10 @@
           ]
         },
         {
-          "hash": "a1d62bd842ea01f37df8240f8a6104657de9063e",
+          "hash": "1e6885e1c561e91d527725b45d6fdd95c4b85ad4",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-29 23:47:32 +0800",
+          "date": "2026-11-30 11:17:47 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -45799,6 +46143,298 @@
           "signatures": [
             "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
             "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "bfd67d545f8e949d15702f632977292c3484ce9d",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-24 10:38:35 +0800",
+          "subject": "riscv: rvck_defconfig: Enable XUANTIE NTrace driver",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "2e43e871c808d790948a8e69ad3499e36f6403e8",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:52:03 +0800",
+          "subject": "perf: Document XUANTIE NTrace",
+          "insertions": 227,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "df0a2e7c485831b26813119dbbed41a586e96616",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:51:11 +0800",
+          "subject": "perf: riscv: Add XUANTIE NTrace recording support",
+          "insertions": 330,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "dff4fea3a803f00720a7e21c9a02ef513df49893",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:50:12 +0800",
+          "subject": "perf: Add XUANTIE NTrace auxtrace support",
+          "insertions": 651,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "c75850e6a8b832e218be369d7c9052be5bbb1124",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:48:23 +0800",
+          "subject": "perf: xuantie-ntrace: Add program flow decoding and output",
+          "insertions": 1670,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "61c6dc33f9a4884bc8a0a53464d75a158b4e3f0b",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:42:05 +0800",
+          "subject": "perf: xuantie-ntrace: Add instruction access and history accounting",
+          "insertions": 671,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "96a0b947cd3d3902517652a2f75c34e21428e3e9",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 12:36:47 +0800",
+          "subject": "perf: Add XUANTIE NTrace MSEO/MDO message decoding",
+          "insertions": 715,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "b883e755184cfdcd29bd620d57574d4ee548f7ef",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:34:19 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add IOMMU DMA sink buffer",
+          "insertions": 68,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "7b2385c00cd67a1f1c2f214d25bc92caeac95dda",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:33:27 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add ACPI enumeration",
+          "insertions": 376,
+          "deletions": 10,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "491ac87e889c5c8c1121a53036de31c5c28fad6a",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:32:33 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add sysfs session commit trigger",
+          "insertions": 89,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "58d1e2ced18e914243421a3f128dae1e3ab16cf7",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:31:25 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add PMU and perf AUX integration",
+          "insertions": 1288,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "49664c1d18f09694b73811f80fef311c478df796",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:30:02 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add instruction filter control",
+          "insertions": 1123,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "fb2f7274aed5180945eacb7aba8020491f8bf832",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:24:21 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add funnel support",
+          "insertions": 239,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "f8713187ab7371da3cbfba30593f11a408026d7c",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:23:45 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add trace encoder configuration",
+          "insertions": 783,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "76b888357bb6e19c5c0cef223d16db817d31f3af",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:22:57 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add trace encoder optional capability probing",
+          "insertions": 470,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "52d63fda7b7282e87c3cf6b241d798255a1ffd43",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:21:55 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add trace encoder identification",
+          "insertions": 486,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "0a9cae4a2e7d86e0ce3458f43aeea21797c7d419",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 08:08:41 +0800",
+          "subject": "drivers/hwtracing: xuantie-ntrace: Add RAM sink support",
+          "insertions": 777,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "1045079d6a1f5ebc0f827846de8a96f52af3d0dd",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-16 07:58:45 +0800",
+          "subject": "drivers/hwtracing: Add XUANTIE NTrace component framework",
+          "insertions": 2029,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "49fea635f984459867c4d11b74213841736d4e42",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-11-13 23:31:20 +0800",
+          "subject": "dt-bindings: riscv: ntrace: Add XUANTIE NTrace component bindings",
+          "insertions": 409,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "7bde1bc5c16275160b3968f0395bebd13a0b1a6d",
+          "author_name": "Valentina Fernandez",
+          "author_email": "valentina.fernandezalanis@microchip.com",
+          "date": "2024-12-17 11:31:32 +0000",
+          "subject": "riscv: export __cpuid_to_hartid_map",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Valentina Fernandez <valentina.fernandezalanis@microchip.com>",
+            "Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>",
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Valentina Fernandez <valentina.fernandezalanis@microchip.com>"
+          ]
+        },
+        {
+          "hash": "e817230be26be31f981489ef135f53a122ac4faf",
+          "author_name": "Tiezhu Yang",
+          "author_email": "yangtiezhu@loongson.cn",
+          "date": "2024-03-11 22:23:47 +0800",
+          "subject": "objtool/LoongArch: Implement instruction decoder",
+          "insertions": 11,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Jinyang He <hejinyang@loongson.cn>",
+            "Signed-off-by: Youling Tang <tangyouling@loongson.cn>",
+            "Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>",
+            "Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>",
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Tiezhu Yang <yangtiezhu@loongson.cn>"
+          ]
+        },
+        {
+          "hash": "6921ba419992f88a788cec79d5b0cbaac9b1ea42",
+          "author_name": "Chen Pei",
+          "author_email": "cp0613@linux.alibaba.com",
+          "date": "2026-08-10 11:20:08 +0800",
+          "subject": "perf vendor events riscv: Add XUANTIE C950 JSON file",
+          "insertions": 1378,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chen Pei <cp0613@linux.alibaba.com>",
+            "Chen Pei <cp0613@linux.alibaba.com>"
           ]
         },
         {
@@ -55528,10 +56164,10 @@
       "deletions": 64934,
       "commits": [
         {
-          "hash": "d53c92c6ba607680e69cd712b132fbe49ef17040",
+          "hash": "3793b685dba9ba173542c2544c34c3daa1eac05c",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-29 23:47:33 +0800",
+          "date": "2026-11-30 11:17:47 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -55544,10 +56180,10 @@
           ]
         },
         {
-          "hash": "a1d62bd842ea01f37df8240f8a6104657de9063e",
+          "hash": "1e6885e1c561e91d527725b45d6fdd95c4b85ad4",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-29 23:47:32 +0800",
+          "date": "2026-11-30 11:17:47 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -65819,8 +66455,8 @@
       ]
     }
   },
-  "generated_at": "2026-11-29 23:46:32",
+  "generated_at": "2026-11-30 11:16:49",
   "main_branch": "rvck-6.6",
-  "main_commit": "d349355e",
+  "main_commit": "ddd55de2",
   "start_tag": "v6.6.161"
 }
