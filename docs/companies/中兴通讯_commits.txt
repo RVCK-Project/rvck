@@ -1,12 +1,12 @@
 # 中兴通讯 提交列表（纯文本视图）
 # 共 590 个提交
-# 生成时间: 2026-11-30 11:16:49
+# 生成时间: 2026-11-30 15:36:22
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
-69a0afbe | 2026-11-30 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches
-8c0d67fa | 2026-11-30 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit
-c0cd1609 | 2026-11-30 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config
+d73879e9 | 2026-11-30 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches
+2b7aa775 | 2026-11-30 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit
+4ed485a9 | 2026-11-30 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config
 27096cf5 | 2026-11-13 | Lv Yating | [STAGED v2] riscv: Add LeapRise Technology to the vendor list
 24ae1cf9 | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Counter delegation ISA extensions description
 3bd225f6 | 2026-08-07 | Atish Patra | RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing

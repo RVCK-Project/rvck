@@ -3,8 +3,8 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 462</li>
-<li><strong>统计时间</strong>: 2026-11-30 11:16:49</li>
+<li><strong>贡献提交数</strong>: 484</li>
+<li><strong>统计时间</strong>: 2026-11-30 15:36:22</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,6 +18,28 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [2099f301](https://github.com/RVCK-Project/rvck/commit/2099f301eb96219ac4d96345e7392297fde4d8c7) | 2024-01-21 | Heiko Stuebner | RISC-V: hook new crypto subdir into build-system |
+| [8b319967](https://github.com/RVCK-Project/rvck/commit/8b31996713985a5d4ce3be9f8b089e43a02b3e09) | 2024-01-21 | Eric Biggers | RISC-V: add TOOLCHAIN_HAS_VECTOR_CRYPTO |
+| [719807d0](https://github.com/RVCK-Project/rvck/commit/719807d0033f9d5201385ccd92ca0521494fdaaa) | 2024-01-21 | Heiko Stuebner | RISC-V: add helper function to read the vector VLEN |
+| [56a712a3](https://github.com/RVCK-Project/rvck/commit/56a712a3ac83fbc446ce932798161073c263e6e8) | 2023-10-12 | Ian Rogers | perf pmu: Lazily compute default config |
+| [ccf4a439](https://github.com/RVCK-Project/rvck/commit/ccf4a439af8e79587f423407bab157707cb0a2d8) | 2023-10-12 | Ian Rogers | perf pmu-events: Remember the perf_events_map for a PMU |
+| [1e3bf280](https://github.com/RVCK-Project/rvck/commit/1e3bf280cf501c780c09b64ddb22a158216006ee) | 2023-10-12 | Ian Rogers | perf pmu: Const-ify perf_pmu__config_terms |
+| [23610c8b](https://github.com/RVCK-Project/rvck/commit/23610c8bb514084a98ec8ab3f148c93c39928d2e) | 2023-10-12 | Ian Rogers | perf pmu: Const-ify file APIs |
+| [64dd924a](https://github.com/RVCK-Project/rvck/commit/64dd924a8929493d9e15067e8d2be077bd400657) | 2023-10-12 | Ian Rogers | perf arm-spe: Move PMU initialization from default config code |
+| [737a87e4](https://github.com/RVCK-Project/rvck/commit/737a87e40f8c88e7ffab4bcf8cdd7a73ff969917) | 2023-10-12 | Ian Rogers | perf intel-pt: Move PMU initialization from default config code |
+| [931f14b0](https://github.com/RVCK-Project/rvck/commit/931f14b00b3db89a2e4c5c9fa92080ebfcafc773) | 2023-10-12 | Ian Rogers | perf pmu: Rename perf_pmu__get_default_config to perf_pmu__arch_init |
+| [5431483e](https://github.com/RVCK-Project/rvck/commit/5431483ec836f556d6bfb882d26bf3f1466dfa33) | 2023-09-24 | Ian Rogers | perf pmus: Make PMU alias name loading lazy |
+| [17bb7cf6](https://github.com/RVCK-Project/rvck/commit/17bb7cf6cbd868cc331ca153589b49246b94baaf) | 2023-09-01 | Ian Rogers | perf parse-events: Introduce 'struct parse_events_terms' |
+| [b1310cba](https://github.com/RVCK-Project/rvck/commit/b1310cba2ed2cccbf3fd066e3fb0089b1156090b) | 2023-09-01 | Ian Rogers | perf parse-events: Copy fewer term lists |
+| [b96284f9](https://github.com/RVCK-Project/rvck/commit/b96284f93208fb995f5797d479421ac3a487699f) | 2023-09-01 | Ian Rogers | perf parse-events: Avoid enum casts |
+| [35727e33](https://github.com/RVCK-Project/rvck/commit/35727e33a9abad8bacc63ab9a0dcf9d667402e87) | 2023-09-01 | Ian Rogers | perf parse-events: Tidy up str parameter |
+| [ce655dd5](https://github.com/RVCK-Project/rvck/commit/ce655dd5935bf0b306167b375f39d510bb11aca9) | 2023-09-01 | Ian Rogers | perf parse-events: Remove unnecessary __maybe_unused |
+| [13d1ae81](https://github.com/RVCK-Project/rvck/commit/13d1ae81316f1863a01627ab2a0d8c1cb345cfcc) | 2024-04-22 | Shenlin Liang | perf kvm/riscv: Port perf kvm stat to RISC-V |
+| [23dbcebc](https://github.com/RVCK-Project/rvck/commit/23dbcebcd237bb92ffde1075ac35a5e368ef9f69) | 2024-04-22 | Shenlin Liang | RISCV: KVM: add tracepoints for entry and exit events |
+| [efa6cbcb](https://github.com/RVCK-Project/rvck/commit/efa6cbcb6b3145879f35fac47cc79e027f05d956) | 2024-06-21 | Huaming | defconfig:th1520: enable cma config |
+| [70400a2e](https://github.com/RVCK-Project/rvck/commit/70400a2e56406dc3c072ba8bea58d80af84df23c) | 2024-09-06 | Guo Ren | riscv: mm: Add support for Svinval extension |
+| [6ddd0e42](https://github.com/RVCK-Project/rvck/commit/6ddd0e4281ce3b2ea89cb5b1b41a2b7f90837467) | 2024-09-04 | Guo Ren | riscv: Add ACLINT SSWI support |
+| [12318968](https://github.com/RVCK-Project/rvck/commit/123189681073462b4971bef1ffb7e4cc44bad8b8) | 2024-07-29 | forain | drm: Fix HDMI hot-plug problem |
 | [026a8f84](https://github.com/RVCK-Project/rvck/commit/026a8f8495c0a8a89e97ef20dad2c69e6b59c21f) | 2024-07-25 | Hao Li | gpu/drm: hdmi: Add hdmi debounce to enhance hdmi plugin/out stable |
 | [6d7aa7ad](https://github.com/RVCK-Project/rvck/commit/6d7aa7ad1f8caf65498d39e596a7fbceba12bfe2) | 2024-07-21 | David Li | audio: th1520: fixup compile warning of i2s driver |
 | [5545f027](https://github.com/RVCK-Project/rvck/commit/5545f02723ccca7285e63575f8952fa29cf2c94d) | 2024-07-12 | David Li | dmaengine: dw-axi-dmac: Add support for Xuantie TH1520 DMA |
@@ -82,7 +104,7 @@
 | [ec633acf](https://github.com/RVCK-Project/rvck/commit/ec633acf6cb8c703aa089c9e71eef12fca88079e) | 2024-03-18 | Heiko Stuebner | T-Head C9xx cores implement an older version (0.7.1) of the vector specification... |
 ---
 
-**共 462 条提交，显示 401-462**
+**共 484 条提交，显示 401-484**
 
 [1](阿里达摩院.md) [2](阿里达摩院_page2.md) **[3]**
 
@@ -93,5 +115,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-30 11:16:49*
-*数据来源: 主分支 rvck-6.6@ddd55de2*
+*本页面最后更新于 2026-11-30 15:36:22*
+*数据来源: 主分支 rvck-6.6@4f5e8817*

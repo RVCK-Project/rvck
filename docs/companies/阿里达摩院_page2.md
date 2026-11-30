@@ -3,8 +3,8 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 462</li>
-<li><strong>统计时间</strong>: 2026-11-30 11:16:49</li>
+<li><strong>贡献提交数</strong>: 484</li>
+<li><strong>统计时间</strong>: 2026-11-30 15:36:22</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,6 +18,28 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [b43eb2f6](https://github.com/RVCK-Project/rvck/commit/b43eb2f6b8a569a47d68ab6432394a7865073714) | 2026-04-04 | Zong Li | riscv: cfi: clear CFI lock status in start_thread() |
+| [4f548c93](https://github.com/RVCK-Project/rvck/commit/4f548c9395f660c998ea8a1f4a0b9b4565750ece) | 2026-04-04 | Paul Walmsley | riscv: ptrace: cfi: expand "SS" references to "shadow stack" in uapi headers |
+| [8ca4b5b1](https://github.com/RVCK-Project/rvck/commit/8ca4b5b1497fbbfaee60cb3499ca0c63a56ae882) | 2026-04-04 | Paul Walmsley | prctl: rename branch landing pad implementation functions to be more explicit |
+| [0008f04f](https://github.com/RVCK-Project/rvck/commit/0008f04f4dca1d87ec3fa3457991e8a42abd92fb) | 2026-04-04 | Paul Walmsley | riscv: ptrace: expand "LP" references to "branch landing pads" in uapi headers |
+| [f41c38b9](https://github.com/RVCK-Project/rvck/commit/f41c38b9ecd2ae1fdbcec3caf701c9fe89ecac6e) | 2026-04-04 | Paul Walmsley | riscv: ptrace: cfi: fix "PRACE" typo in uapi header |
+| [b24ba0f3](https://github.com/RVCK-Project/rvck/commit/b24ba0f3877025918ea514f1237f0a30f1efeb35) | 2026-04-02 | Paul Walmsley | riscv: use _BITUL macro rather than BIT() in ptrace uapi and kselftests |
+| [a832e88e](https://github.com/RVCK-Project/rvck/commit/a832e88e5c392e929aa9157a10c9aeecfc210e48) | 2026-01-25 | Deepak Gupta | kselftest/riscv: add kselftest for user mode CFI |
+| [c62fdc19](https://github.com/RVCK-Project/rvck/commit/c62fdc1947709e75df3c126ae5d85d95f1f0e5cd) | 2026-01-25 | Deepak Gupta | riscv: add documentation for shadow stack |
+| [d3d398ac](https://github.com/RVCK-Project/rvck/commit/d3d398acc080d2cbc6a70375a1cfaaad4815240d) | 2026-01-25 | Deepak Gupta | riscv: add documentation for landing pad / indirect branch tracking |
+| [19e86700](https://github.com/RVCK-Project/rvck/commit/19e8670006e5f869b6a316860adc28b0db673c62) | 2026-01-25 | Deepak Gupta | riscv: create a Kconfig fragment for shadow stack and landing pad support |
+| [1b328e72](https://github.com/RVCK-Project/rvck/commit/1b328e721f4d655b2b0fcbd1b5727d7dc52b5b6b) | 2026-01-25 | Deepak Gupta | arch/riscv: add dual vdso creation logic and select vdso based on hw |
+| [5b08fd45](https://github.com/RVCK-Project/rvck/commit/5b08fd45eaa3a5e7696ac18df785a8a3d66b4fe8) | 2026-01-25 | Jim Shu | arch/riscv: compile vdso with landing pad and shadow stack note |
+| [54d77d96](https://github.com/RVCK-Project/rvck/commit/54d77d967230a0c39a1d880d54ed48af8466d10e) | 2024-10-16 | Alexandre Ghiti | riscv: Check that vdso does not contain any dynamic relocations |
+| [2807467e](https://github.com/RVCK-Project/rvck/commit/2807467ed1df8fa5fd35f8be8e390e62c519784c) | 2026-01-25 | Deepak Gupta | riscv: enable kernel access to shadow stack memory via the FWFT SBI call |
+| [c2a44b95](https://github.com/RVCK-Project/rvck/commit/c2a44b95c85aebee86117cce85d671e5305bf4d7) | 2026-01-25 | Deepak Gupta | riscv: add kernel command line option to opt out of user CFI |
+| [ac831700](https://github.com/RVCK-Project/rvck/commit/ac831700ecfe0a67b6e25afe712d25cf4dff439b) | 2026-01-25 | Deepak Gupta | riscv/hwprobe: add zicfilp / zicfiss enumeration in hwprobe |
+| [bbb63fe3](https://github.com/RVCK-Project/rvck/commit/bbb63fe32b0e52b328db82b7e0b4ef9139c24e06) | 2026-01-25 | Paul Walmsley | riscv: hwprobe: add support for RISCV_HWPROBE_KEY_IMA_EXT_1 |
+| [839d88aa](https://github.com/RVCK-Project/rvck/commit/839d88aac4df4cecbc23b15eaae27888fa7460b9) | 2026-01-25 | Deepak Gupta | riscv/ptrace: expose riscv CFI status and state via ptrace and in core files |
+| [a234100c](https://github.com/RVCK-Project/rvck/commit/a234100c605081e900bca1d3832a876f12ea2cff) | 2026-01-25 | Deepak Gupta | riscv/kernel: update __show_regs() to print shadow stack register |
+| [32912f04](https://github.com/RVCK-Project/rvck/commit/32912f049690617043693448c31b77a6a7088327) | 2026-01-25 | Deepak Gupta | riscv/signal: save and restore the shadow stack on a signal |
+| [68c37e0c](https://github.com/RVCK-Project/rvck/commit/68c37e0c99ab90d1f2f94d608d69bfc67bee1d4c) | 2026-01-25 | Deepak Gupta | riscv/traps: Introduce software check exception and uprobe handling |
+| [c375b6d8](https://github.com/RVCK-Project/rvck/commit/c375b6d8fa14c5a7c89924a2391ffcda8940281d) | 2026-01-25 | Deepak Gupta | riscv: Implement indirect branch tracking prctls |
 | [2b040465](https://github.com/RVCK-Project/rvck/commit/2b040465069ee8a31cf33dcd950fa0452f91e5b4) | 2026-01-25 | Deepak Gupta | prctl: add arch-agnostic prctl()s for indirect branch tracking |
 | [b6093d8a](https://github.com/RVCK-Project/rvck/commit/b6093d8a824296cf83bba5ad5be83c819578a9bc) | 2024-10-01 | Mark Brown | mman: Add map_shadow_stack() flags |
 | [f53e9f59](https://github.com/RVCK-Project/rvck/commit/f53e9f59b69f011287516b94bcd13652fc9f09b9) | 2024-10-01 | Mark Brown | prctl: arch-agnostic prctl for shadow stack |
@@ -196,31 +218,9 @@
 | [829267e9](https://github.com/RVCK-Project/rvck/commit/829267e9d825f943442988462782cd2967d709da) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated GHASH |
 | [754a7e98](https://github.com/RVCK-Project/rvck/commit/754a7e9899ef7c2e19a7f941edc43830fcaf6b16) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated ChaCha20 |
 | [0c7f75e6](https://github.com/RVCK-Project/rvck/commit/0c7f75e67e6bb786360bfa52c1994360b52667f3) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated AES-{ECB,CBC,CTR,XTS} |
-| [2099f301](https://github.com/RVCK-Project/rvck/commit/2099f301eb96219ac4d96345e7392297fde4d8c7) | 2024-01-21 | Heiko Stuebner | RISC-V: hook new crypto subdir into build-system |
-| [8b319967](https://github.com/RVCK-Project/rvck/commit/8b31996713985a5d4ce3be9f8b089e43a02b3e09) | 2024-01-21 | Eric Biggers | RISC-V: add TOOLCHAIN_HAS_VECTOR_CRYPTO |
-| [719807d0](https://github.com/RVCK-Project/rvck/commit/719807d0033f9d5201385ccd92ca0521494fdaaa) | 2024-01-21 | Heiko Stuebner | RISC-V: add helper function to read the vector VLEN |
-| [56a712a3](https://github.com/RVCK-Project/rvck/commit/56a712a3ac83fbc446ce932798161073c263e6e8) | 2023-10-12 | Ian Rogers | perf pmu: Lazily compute default config |
-| [ccf4a439](https://github.com/RVCK-Project/rvck/commit/ccf4a439af8e79587f423407bab157707cb0a2d8) | 2023-10-12 | Ian Rogers | perf pmu-events: Remember the perf_events_map for a PMU |
-| [1e3bf280](https://github.com/RVCK-Project/rvck/commit/1e3bf280cf501c780c09b64ddb22a158216006ee) | 2023-10-12 | Ian Rogers | perf pmu: Const-ify perf_pmu__config_terms |
-| [23610c8b](https://github.com/RVCK-Project/rvck/commit/23610c8bb514084a98ec8ab3f148c93c39928d2e) | 2023-10-12 | Ian Rogers | perf pmu: Const-ify file APIs |
-| [64dd924a](https://github.com/RVCK-Project/rvck/commit/64dd924a8929493d9e15067e8d2be077bd400657) | 2023-10-12 | Ian Rogers | perf arm-spe: Move PMU initialization from default config code |
-| [737a87e4](https://github.com/RVCK-Project/rvck/commit/737a87e40f8c88e7ffab4bcf8cdd7a73ff969917) | 2023-10-12 | Ian Rogers | perf intel-pt: Move PMU initialization from default config code |
-| [931f14b0](https://github.com/RVCK-Project/rvck/commit/931f14b00b3db89a2e4c5c9fa92080ebfcafc773) | 2023-10-12 | Ian Rogers | perf pmu: Rename perf_pmu__get_default_config to perf_pmu__arch_init |
-| [5431483e](https://github.com/RVCK-Project/rvck/commit/5431483ec836f556d6bfb882d26bf3f1466dfa33) | 2023-09-24 | Ian Rogers | perf pmus: Make PMU alias name loading lazy |
-| [17bb7cf6](https://github.com/RVCK-Project/rvck/commit/17bb7cf6cbd868cc331ca153589b49246b94baaf) | 2023-09-01 | Ian Rogers | perf parse-events: Introduce 'struct parse_events_terms' |
-| [b1310cba](https://github.com/RVCK-Project/rvck/commit/b1310cba2ed2cccbf3fd066e3fb0089b1156090b) | 2023-09-01 | Ian Rogers | perf parse-events: Copy fewer term lists |
-| [b96284f9](https://github.com/RVCK-Project/rvck/commit/b96284f93208fb995f5797d479421ac3a487699f) | 2023-09-01 | Ian Rogers | perf parse-events: Avoid enum casts |
-| [35727e33](https://github.com/RVCK-Project/rvck/commit/35727e33a9abad8bacc63ab9a0dcf9d667402e87) | 2023-09-01 | Ian Rogers | perf parse-events: Tidy up str parameter |
-| [ce655dd5](https://github.com/RVCK-Project/rvck/commit/ce655dd5935bf0b306167b375f39d510bb11aca9) | 2023-09-01 | Ian Rogers | perf parse-events: Remove unnecessary __maybe_unused |
-| [13d1ae81](https://github.com/RVCK-Project/rvck/commit/13d1ae81316f1863a01627ab2a0d8c1cb345cfcc) | 2024-04-22 | Shenlin Liang | perf kvm/riscv: Port perf kvm stat to RISC-V |
-| [23dbcebc](https://github.com/RVCK-Project/rvck/commit/23dbcebcd237bb92ffde1075ac35a5e368ef9f69) | 2024-04-22 | Shenlin Liang | RISCV: KVM: add tracepoints for entry and exit events |
-| [efa6cbcb](https://github.com/RVCK-Project/rvck/commit/efa6cbcb6b3145879f35fac47cc79e027f05d956) | 2024-06-21 | Huaming | defconfig:th1520: enable cma config |
-| [70400a2e](https://github.com/RVCK-Project/rvck/commit/70400a2e56406dc3c072ba8bea58d80af84df23c) | 2024-09-06 | Guo Ren | riscv: mm: Add support for Svinval extension |
-| [6ddd0e42](https://github.com/RVCK-Project/rvck/commit/6ddd0e4281ce3b2ea89cb5b1b41a2b7f90837467) | 2024-09-04 | Guo Ren | riscv: Add ACLINT SSWI support |
-| [12318968](https://github.com/RVCK-Project/rvck/commit/123189681073462b4971bef1ffb7e4cc44bad8b8) | 2024-07-29 | forain | drm: Fix HDMI hot-plug problem |
 ---
 
-**共 462 条提交，显示 201-400**
+**共 484 条提交，显示 201-400**
 
 [1](阿里达摩院.md) **[2]** [3](阿里达摩院_page3.md)
 
@@ -231,5 +231,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-30 11:16:49*
-*数据来源: 主分支 rvck-6.6@ddd55de2*
+*本页面最后更新于 2026-11-30 15:36:22*
+*数据来源: 主分支 rvck-6.6@4f5e8817*

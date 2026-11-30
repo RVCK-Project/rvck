@@ -3,8 +3,8 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 462</li>
-<li><strong>统计时间</strong>: 2026-11-30 11:16:49</li>
+<li><strong>贡献提交数</strong>: 484</li>
+<li><strong>统计时间</strong>: 2026-11-30 15:36:22</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,9 +18,31 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [79f8de34](https://github.com/RVCK-Project/rvck/commit/79f8de34656a8a38a5676965be12b01ac9444cd0) | 2026-11-30 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration |
-| [3793b685](https://github.com/RVCK-Project/rvck/commit/3793b685dba9ba173542c2544c34c3daa1eac05c) | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_a... |
-| [1e6885e1](https://github.com/RVCK-Project/rvck/commit/1e6885e1c561e91d527725b45d6fdd95c4b85ad4) | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_at... |
+| [33ce9d9a](https://github.com/RVCK-Project/rvck/commit/33ce9d9a1dc7b1f8d24e3caa48e66101f18a0220) | 2026-11-30 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration |
+| [d6b4e5f0](https://github.com/RVCK-Project/rvck/commit/d6b4e5f034017921f3688b80b48a0602608a2da8) | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_a... |
+| [bd547355](https://github.com/RVCK-Project/rvck/commit/bd547355e4833b167b74723c89cc728cf48c4739) | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_at... |
+| [01fe7722](https://github.com/RVCK-Project/rvck/commit/01fe77229065af6233de3e19bc6c3ad55e846122) | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable DesignWare PCIe PMU module |
+| [a52671b1](https://github.com/RVCK-Project/rvck/commit/a52671b1052392a6ec104d0531c8360ad30799be) | 2026-11-04 | Dong Yan | perf/dwc_pcie: Clear lane event bitmap before group validation |
+| [09193943](https://github.com/RVCK-Project/rvck/commit/09193943b41c3f5217861d54aeb03ed6064fbfe5) | 2025-09-23 | Ilkka Koskinen | perf/dwc_pcie: Fix use of uninitialized variable |
+| [de650ab0](https://github.com/RVCK-Project/rvck/commit/de650ab04076bf0342cbb087536b02cf35832d7e) | 2025-08-28 | Ilkka Koskinen | perf/dwc_pcie: Support counting multiple lane events in parallel |
+| [97f6bca2](https://github.com/RVCK-Project/rvck/commit/97f6bca260ca0e09547e21665aac4a56c4405372) | 2025-02-21 | Manivannan Sadhasivam | perf/dwc_pcie: Move common DWC struct definitions to 'pcie-dwc.h' |
+| [22297bae](https://github.com/RVCK-Project/rvck/commit/22297baed6378159fdb7494eeaa350b4764989e9) | 2025-02-20 | Yunhui Cui | perf/dwc_pcie: fix duplicate pci_dev devices |
+| [46d52969](https://github.com/RVCK-Project/rvck/commit/46d52969e6696217744c385734f8ccd61df7ddb1) | 2025-02-20 | Yunhui Cui | perf/dwc_pcie: fix some unreleased resources |
+| [169e3c82](https://github.com/RVCK-Project/rvck/commit/169e3c82f95145dbc78e27177d20cab57b760198) | 2024-12-09 | Bjorn Helgaas | perf/dwc_pcie: Qualify RAS DES VSEC Capability by Vendor, Revision |
+| [6a5d6e86](https://github.com/RVCK-Project/rvck/commit/6a5d6e86d49c31567f32e6cc89de5cf8138cf3d3) | 2024-12-05 | Ilkka Koskinen | perf/dwc_pcie: Fix the event numbers |
+| [7399dd12](https://github.com/RVCK-Project/rvck/commit/7399dd12511006b105ca8128b17d4f10a1369ad5) | 2024-10-08 | Ilkka Koskinen | perf/dwc_pcie: Fix typos in event names |
+| [8664e781](https://github.com/RVCK-Project/rvck/commit/8664e781eae6299dcf478bb4d14b13d1548ac416) | 2024-10-08 | Ilkka Koskinen | perf/dwc_pcie: Add support for Ampere SoCs |
+| [df245e9b](https://github.com/RVCK-Project/rvck/commit/df245e9bbe0193db887ca230e4fe109429010cbb) | 2024-10-16 | Ilkka Koskinen | perf/dwc_pcie: Convert the events with mixed case to lowercase |
+| [8979862d](https://github.com/RVCK-Project/rvck/commit/8979862d3531e617d767511552c78d946875e78a) | 2024-09-19 | Yunhui Cui | drivers perf: remove unused field pmu_node |
+| [ce128edd](https://github.com/RVCK-Project/rvck/commit/ce128edd96a73810c860506d1167ab2723045ca3) | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Add support for QCOM vendor devices |
+| [ee0f97f9](https://github.com/RVCK-Project/rvck/commit/ee0f97f9c931880b524302b06c8c497a50e6fcfc) | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Always register for PCIe bus notifier |
+| [7941bf63](https://github.com/RVCK-Project/rvck/commit/7941bf63fc77e60244d09de40a0330ec2e2ce577) | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Fix registration issue in multi PCIe controller instances |
+| [ecab67e5](https://github.com/RVCK-Project/rvck/commit/ecab67e511c4dd3159b5b08ccac86795db4e79af) | 2024-04-03 | Dawei Li | perf/dwc_pcie: Avoid placing cpumask on the stack |
+| [894106cc](https://github.com/RVCK-Project/rvck/commit/894106ccf7c766aa40ace8d493182992c9d83af8) | 2026-11-24 | Mark Rutland | cpumask: add cpumask_any_and_but() |
+| [cf485dec](https://github.com/RVCK-Project/rvck/commit/cf485deccf35537d55b708dc27366d0ddeb7ca82) | 2023-12-08 | Shuai Xue | drivers/perf: add DesignWare PCIe PMU driver |
+| [22fe9ed2](https://github.com/RVCK-Project/rvck/commit/22fe9ed2f614df1eb7982fec29d3bf7aa0fd5f92) | 2023-12-08 | Shuai Xue | PCI: Move pci_clear_and_set_dword() helper to PCI header |
+| [65227490](https://github.com/RVCK-Project/rvck/commit/652274907e673fd56d7b8f8a10e0e0f01ab79f18) | 2023-12-08 | Shuai Xue | PCI: Add Alibaba Vendor ID to linux/pci_ids.h |
+| [521f670a](https://github.com/RVCK-Project/rvck/commit/521f670a577b8aa4e43974df64e9d65611e92467) | 2023-12-08 | Shuai Xue | docs: perf: Add description for Synopsys DesignWare PCIe PMU driver |
 | [faccd135](https://github.com/RVCK-Project/rvck/commit/faccd13537d2b5eee99c1469d072826ff0fb1d5c) | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable Xuange PMU modules |
 | [13836dc2](https://github.com/RVCK-Project/rvck/commit/13836dc21cd81ae5983f15cb14b7a6fa4ea27353) | 2026-11-25 | Dong Yan | docs: perf: document Xuange PCIe BMU PMU |
 | [f9250b91](https://github.com/RVCK-Project/rvck/commit/f9250b91bbf46fb573580fb226ba8d2f7388d179) | 2026-11-25 | Dong Yan | drivers/perf: add Xuange PCIe BMU PMU support |
@@ -482,7 +504,7 @@
 | [ec633acf](https://github.com/RVCK-Project/rvck/commit/ec633acf6cb8c703aa089c9e71eef12fca88079e) | 2024-03-18 | Heiko Stuebner | T-Head C9xx cores implement an older version (0.7.1) of the vector specification... |
 ---
 
-**共 462 条提交（显示全部）**
+**共 484 条提交（显示全部）**
 
 [分页显示](阿里达摩院.md) | [纯文本视图](阿里达摩院_commits.txt)
 ## 🔙 返回
@@ -491,5 +513,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-30 11:16:49*
-*数据来源: 主分支 rvck-6.6@ddd55de2*
+*本页面最后更新于 2026-11-30 15:36:22*
+*数据来源: 主分支 rvck-6.6@4f5e8817*

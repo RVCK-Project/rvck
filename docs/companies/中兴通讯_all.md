@@ -4,7 +4,7 @@
 <p><strong>📊 统计信息</strong></p>
 <ul>
 <li><strong>贡献提交数</strong>: 590</li>
-<li><strong>统计时间</strong>: 2026-11-30 11:16:49</li>
+<li><strong>统计时间</strong>: 2026-11-30 15:36:22</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.161</li>
 </ul>
@@ -18,9 +18,9 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [69a0afbe](https://github.com/RVCK-Project/rvck/commit/69a0afbe5c963131fb2eea9d794f0571f83e503d) | 2026-11-30 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
-| [8c0d67fa](https://github.com/RVCK-Project/rvck/commit/8c0d67fabfad4a5dceaf5970eeea48a8ad1bf66f) | 2026-11-30 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
-| [c0cd1609](https://github.com/RVCK-Project/rvck/commit/c0cd1609722e19743cf7ac50fdb841a5bf6fa710) | 2026-11-30 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [d73879e9](https://github.com/RVCK-Project/rvck/commit/d73879e94c8bfe18929df01a04285471849f1d00) | 2026-11-30 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
+| [2b7aa775](https://github.com/RVCK-Project/rvck/commit/2b7aa7758f84124bbc29db49032819f94661c0f6) | 2026-11-30 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
+| [4ed485a9](https://github.com/RVCK-Project/rvck/commit/4ed485a91d5f8d6e71fc0bbeee135c148cab95dc) | 2026-11-30 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
 | [27096cf5](https://github.com/RVCK-Project/rvck/commit/27096cf53f00d5ccfb412afb46e2c345ca732b74) | 2026-11-13 | Lv Yating | [STAGED v2] riscv: Add LeapRise Technology to the vendor list |
 | [24ae1cf9](https://github.com/RVCK-Project/rvck/commit/24ae1cf9d41a5b62b675adb2da4d510ee3d46d9f) | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Counter delegation ISA extensions description |
 | [3bd225f6](https://github.com/RVCK-Project/rvck/commit/3bd225f6aed9e6cef16bfeca452bc9ffff3695f1) | 2026-08-07 | Atish Patra | RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing |
@@ -619,5 +619,5 @@
 
 ---
 
-*本页面最后更新于 2026-11-30 11:16:49*
-*数据来源: 主分支 rvck-6.6@ddd55de2*
+*本页面最后更新于 2026-11-30 15:36:22*
+*数据来源: 主分支 rvck-6.6@4f5e8817*

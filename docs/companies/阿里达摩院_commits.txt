@@ -1,12 +1,34 @@
 # 阿里达摩院 提交列表（纯文本视图）
-# 共 462 个提交
-# 生成时间: 2026-11-30 11:16:49
+# 共 484 个提交
+# 生成时间: 2026-11-30 15:36:22
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
-79f8de34 | 2026-11-30 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration
-3793b685 | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()
-1e6885e1 | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()
+33ce9d9a | 2026-11-30 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration
+d6b4e5f0 | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()
+bd547355 | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()
+01fe7722 | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable DesignWare PCIe PMU module
+a52671b1 | 2026-11-04 | Dong Yan | perf/dwc_pcie: Clear lane event bitmap before group validation
+09193943 | 2025-09-23 | Ilkka Koskinen | perf/dwc_pcie: Fix use of uninitialized variable
+de650ab0 | 2025-08-28 | Ilkka Koskinen | perf/dwc_pcie: Support counting multiple lane events in parallel
+97f6bca2 | 2025-02-21 | Manivannan Sadhasivam | perf/dwc_pcie: Move common DWC struct definitions to 'pcie-dwc.h'
+22297bae | 2025-02-20 | Yunhui Cui | perf/dwc_pcie: fix duplicate pci_dev devices
+46d52969 | 2025-02-20 | Yunhui Cui | perf/dwc_pcie: fix some unreleased resources
+169e3c82 | 2024-12-09 | Bjorn Helgaas | perf/dwc_pcie: Qualify RAS DES VSEC Capability by Vendor, Revision
+6a5d6e86 | 2024-12-05 | Ilkka Koskinen | perf/dwc_pcie: Fix the event numbers
+7399dd12 | 2024-10-08 | Ilkka Koskinen | perf/dwc_pcie: Fix typos in event names
+8664e781 | 2024-10-08 | Ilkka Koskinen | perf/dwc_pcie: Add support for Ampere SoCs
+df245e9b | 2024-10-16 | Ilkka Koskinen | perf/dwc_pcie: Convert the events with mixed case to lowercase
+8979862d | 2024-09-19 | Yunhui Cui | drivers perf: remove unused field pmu_node
+ce128edd | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Add support for QCOM vendor devices
+ee0f97f9 | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Always register for PCIe bus notifier
+7941bf63 | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Fix registration issue in multi PCIe controller instances
+ecab67e5 | 2024-04-03 | Dawei Li | perf/dwc_pcie: Avoid placing cpumask on the stack
+894106cc | 2026-11-24 | Mark Rutland | cpumask: add cpumask_any_and_but()
+cf485dec | 2023-12-08 | Shuai Xue | drivers/perf: add DesignWare PCIe PMU driver
+22fe9ed2 | 2023-12-08 | Shuai Xue | PCI: Move pci_clear_and_set_dword() helper to PCI header
+65227490 | 2023-12-08 | Shuai Xue | PCI: Add Alibaba Vendor ID to linux/pci_ids.h
+521f670a | 2023-12-08 | Shuai Xue | docs: perf: Add description for Synopsys DesignWare PCIe PMU driver
 faccd135 | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable Xuange PMU modules
 13836dc2 | 2026-11-25 | Dong Yan | docs: perf: document Xuange PCIe BMU PMU
 f9250b91 | 2026-11-25 | Dong Yan | drivers/perf: add Xuange PCIe BMU PMU support

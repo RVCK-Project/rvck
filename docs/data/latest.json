@@ -1,8 +1,8 @@
 {
-  "total_commits": 2153,
-  "commits_with_company": 2040,
-  "total_insertions": 1785079,
-  "total_deletions": 124436,
+  "total_commits": 2175,
+  "commits_with_company": 2062,
+  "total_insertions": 1786310,
+  "total_deletions": 124606,
   "companies": {
     "超睿科技": {
       "count": 96,
@@ -3889,10 +3889,10 @@
       "deletions": 9547,
       "commits": [
         {
-          "hash": "69a0afbe5c963131fb2eea9d794f0571f83e503d",
+          "hash": "d73879e94c8bfe18929df01a04285471849f1d00",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-11-30 11:17:49 +0800",
+          "date": "2026-11-30 15:37:23 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -3906,10 +3906,10 @@
           ]
         },
         {
-          "hash": "8c0d67fabfad4a5dceaf5970eeea48a8ad1bf66f",
+          "hash": "2b7aa7758f84124bbc29db49032819f94661c0f6",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-11-30 11:17:48 +0800",
+          "date": "2026-11-30 15:37:22 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -3922,10 +3922,10 @@
           ]
         },
         {
-          "hash": "c0cd1609722e19743cf7ac50fdb841a5bf6fa710",
+          "hash": "4ed485a91d5f8d6e71fc0bbeee135c148cab95dc",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-11-30 11:17:46 +0800",
+          "date": "2026-11-30 15:37:21 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -13214,15 +13214,15 @@
       ]
     },
     "阿里达摩院": {
-      "count": 462,
-      "insertions": 82039,
-      "deletions": 20304,
+      "count": 484,
+      "insertions": 83270,
+      "deletions": 20474,
       "commits": [
         {
-          "hash": "79f8de34656a8a38a5676965be12b01ac9444cd0",
+          "hash": "33ce9d9a1dc7b1f8d24e3caa48e66101f18a0220",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-11-30 11:17:48 +0800",
+          "date": "2026-11-30 15:37:22 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -13234,10 +13234,10 @@
           ]
         },
         {
-          "hash": "3793b685dba9ba173542c2544c34c3daa1eac05c",
+          "hash": "d6b4e5f034017921f3688b80b48a0602608a2da8",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-30 11:17:47 +0800",
+          "date": "2026-11-30 15:37:22 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -13250,10 +13250,10 @@
           ]
         },
         {
-          "hash": "1e6885e1c561e91d527725b45d6fdd95c4b85ad4",
+          "hash": "bd547355e4833b167b74723c89cc728cf48c4739",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-30 11:17:47 +0800",
+          "date": "2026-11-30 15:37:21 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -13263,6 +13263,351 @@
             "Signed-off-by: Anup Patel <anup@brainfault.org>",
             "Signed-off-by: ZhenXing Zhu <zhenxing.zhu@linux.alibaba.com>",
             "Jiakai Xu <jiakaipeanut@gmail.com>"
+          ]
+        },
+        {
+          "hash": "01fe77229065af6233de3e19bc6c3ad55e846122",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-26 11:01:30 +0800",
+          "subject": "riscv: rvck_defconfig: enable DesignWare PCIe PMU module",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "a52671b1052392a6ec104d0531c8360ad30799be",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-04 15:56:55 +0800",
+          "subject": "perf/dwc_pcie: Clear lane event bitmap before group validation",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "09193943b41c3f5217861d54aeb03ed6064fbfe5",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2025-09-23 14:31:36 -0700",
+          "subject": "perf/dwc_pcie: Fix use of uninitialized variable",
+          "insertions": 1,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "de650ab04076bf0342cbb087536b02cf35832d7e",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2025-08-28 15:35:19 -0700",
+          "subject": "perf/dwc_pcie: Support counting multiple lane events in parallel",
+          "insertions": 132,
+          "deletions": 33,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "97f6bca260ca0e09547e21665aac4a56c4405372",
+          "author_name": "Manivannan Sadhasivam",
+          "author_email": "manivannan.sadhasivam@linaro.org",
+          "date": "2025-02-21 18:45:44 +0530",
+          "subject": "perf/dwc_pcie: Move common DWC struct definitions to 'pcie-dwc.h'",
+          "insertions": 38,
+          "deletions": 22,
+          "signatures": [
+            "Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>",
+            "Signed-off-by: Shradha Todi <shradha.t@samsung.com>",
+            "Signed-off-by: Krzysztof Wilczyński <kwilczynski@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>"
+          ]
+        },
+        {
+          "hash": "22297baed6378159fdb7494eeaa350b4764989e9",
+          "author_name": "Yunhui Cui",
+          "author_email": "cuiyunhui@bytedance.com",
+          "date": "2025-02-20 20:17:16 +0800",
+          "subject": "perf/dwc_pcie: fix duplicate pci_dev devices",
+          "insertions": 12,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Yunhui Cui <cuiyunhui@bytedance.com>"
+          ]
+        },
+        {
+          "hash": "46d52969e6696217744c385734f8ccd61df7ddb1",
+          "author_name": "Yunhui Cui",
+          "author_email": "cuiyunhui@bytedance.com",
+          "date": "2025-02-20 20:17:15 +0800",
+          "subject": "perf/dwc_pcie: fix some unreleased resources",
+          "insertions": 22,
+          "deletions": 11,
+          "signatures": [
+            "Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Yunhui Cui <cuiyunhui@bytedance.com>"
+          ]
+        },
+        {
+          "hash": "169e3c82f95145dbc78e27177d20cab57b760198",
+          "author_name": "Bjorn Helgaas",
+          "author_email": "bhelgaas@google.com",
+          "date": "2024-12-09 16:29:38 -0600",
+          "subject": "perf/dwc_pcie: Qualify RAS DES VSEC Capability by Vendor, Revision",
+          "insertions": 37,
+          "deletions": 31,
+          "signatures": [
+            "Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Bjorn Helgaas <bhelgaas@google.com>"
+          ]
+        },
+        {
+          "hash": "6a5d6e86d49c31567f32e6cc89de5cf8138cf3d3",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2024-12-05 06:19:13 +0000",
+          "subject": "perf/dwc_pcie: Fix the event numbers",
+          "insertions": 2,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "7399dd12511006b105ca8128b17d4f10a1369ad5",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2024-10-08 23:18:24 +0000",
+          "subject": "perf/dwc_pcie: Fix typos in event names",
+          "insertions": 3,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "8664e781eae6299dcf478bb4d14b13d1548ac416",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2024-10-08 23:18:22 +0000",
+          "subject": "perf/dwc_pcie: Add support for Ampere SoCs",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "df245e9bbe0193db887ca230e4fe109429010cbb",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2024-10-16 14:01:36 -0700",
+          "subject": "perf/dwc_pcie: Convert the events with mixed case to lowercase",
+          "insertions": 4,
+          "deletions": 4,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "8979862d3531e617d767511552c78d946875e78a",
+          "author_name": "Yunhui Cui",
+          "author_email": "cuiyunhui@bytedance.com",
+          "date": "2024-09-19 11:46:01 +0800",
+          "subject": "drivers perf: remove unused field pmu_node",
+          "insertions": 0,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Yunhui Cui <cuiyunhui@bytedance.com>"
+          ]
+        },
+        {
+          "hash": "ce128edd96a73810c860506d1167ab2723045ca3",
+          "author_name": "Krishna chaitanya chundru",
+          "author_email": "quic_krichai@quicinc.com",
+          "date": "2024-08-16 20:47:23 +0530",
+          "subject": "perf/dwc_pcie: Add support for QCOM vendor devices",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Krishna chaitanya chundru <quic_krichai@quicinc.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Krishna chaitanya chundru <quic_krichai@quicinc.com>"
+          ]
+        },
+        {
+          "hash": "ee0f97f9c931880b524302b06c8c497a50e6fcfc",
+          "author_name": "Krishna chaitanya chundru",
+          "author_email": "quic_krichai@quicinc.com",
+          "date": "2024-08-16 20:47:22 +0530",
+          "subject": "perf/dwc_pcie: Always register for PCIe bus notifier",
+          "insertions": 0,
+          "deletions": 5,
+          "signatures": [
+            "Signed-off-by: Krishna chaitanya chundru <quic_krichai@quicinc.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Krishna chaitanya chundru <quic_krichai@quicinc.com>"
+          ]
+        },
+        {
+          "hash": "7941bf63fc77e60244d09de40a0330ec2e2ce577",
+          "author_name": "Krishna chaitanya chundru",
+          "author_email": "quic_krichai@quicinc.com",
+          "date": "2024-08-16 20:47:20 +0530",
+          "subject": "perf/dwc_pcie: Fix registration issue in multi PCIe controller instances",
+          "insertions": 8,
+          "deletions": 8,
+          "signatures": [
+            "Signed-off-by: Krishna chaitanya chundru <quic_krichai@quicinc.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Krishna chaitanya chundru <quic_krichai@quicinc.com>"
+          ]
+        },
+        {
+          "hash": "ecab67e511c4dd3159b5b08ccac86795db4e79af",
+          "author_name": "Dawei Li",
+          "author_email": "dawei.li@shingroup.cn",
+          "date": "2024-04-03 23:59:46 +0800",
+          "subject": "perf/dwc_pcie: Avoid placing cpumask on the stack",
+          "insertions": 4,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Dawei Li <dawei.li@shingroup.cn>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dawei Li <dawei.li@shingroup.cn>"
+          ]
+        },
+        {
+          "hash": "894106ccf7c766aa40ace8d493182992c9d83af8",
+          "author_name": "Mark Rutland",
+          "author_email": "mark.rutland@arm.com",
+          "date": "2026-11-24 21:05:18 +0800",
+          "subject": "cpumask: add cpumask_any_and_but()",
+          "insertions": 23,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Mark Rutland <mark.rutland@arm.com>",
+            "Signed-off-by: Dawei Li <dawei.li@shingroup.cn>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Mark Rutland <mark.rutland@arm.com>"
+          ]
+        },
+        {
+          "hash": "cf485deccf35537d55b708dc27366d0ddeb7ca82",
+          "author_name": "Shuai Xue",
+          "author_email": "xueshuai@linux.alibaba.com",
+          "date": "2023-12-08 10:56:51 +0800",
+          "subject": "drivers/perf: add DesignWare PCIe PMU driver",
+          "insertions": 800,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Shuai Xue <xueshuai@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "22fe9ed2f614df1eb7982fec29d3bf7aa0fd5f92",
+          "author_name": "Shuai Xue",
+          "author_email": "xueshuai@linux.alibaba.com",
+          "date": "2023-12-08 10:56:50 +0800",
+          "subject": "PCI: Move pci_clear_and_set_dword() helper to PCI header",
+          "insertions": 44,
+          "deletions": 35,
+          "signatures": [
+            "Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Shuai Xue <xueshuai@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "652274907e673fd56d7b8f8a10e0e0f01ab79f18",
+          "author_name": "Shuai Xue",
+          "author_email": "xueshuai@linux.alibaba.com",
+          "date": "2023-12-08 10:56:49 +0800",
+          "subject": "PCI: Add Alibaba Vendor ID to linux/pci_ids.h",
+          "insertions": 2,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Shuai Xue <xueshuai@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "521f670a577b8aa4e43974df64e9d65611e92467",
+          "author_name": "Shuai Xue",
+          "author_email": "xueshuai@linux.alibaba.com",
+          "date": "2023-12-08 10:56:48 +0800",
+          "subject": "docs: perf: Add description for Synopsys DesignWare PCIe PMU driver",
+          "insertions": 95,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Shuai Xue <xueshuai@linux.alibaba.com>"
           ]
         },
         {
@@ -32711,7 +33056,7 @@
       ]
     }
   ],
-  "total_contribution": 2214,
+  "total_contribution": 2236,
   "companies_contribution": {
     "超睿科技": {
       "count": 98,
@@ -32719,10 +33064,10 @@
       "deletions": 877,
       "commits": [
         {
-          "hash": "79f8de34656a8a38a5676965be12b01ac9444cd0",
+          "hash": "33ce9d9a1dc7b1f8d24e3caa48e66101f18a0220",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-11-30 11:17:48 +0800",
+          "date": "2026-11-30 15:37:22 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -36626,10 +36971,10 @@
       "deletions": 9547,
       "commits": [
         {
-          "hash": "69a0afbe5c963131fb2eea9d794f0571f83e503d",
+          "hash": "d73879e94c8bfe18929df01a04285471849f1d00",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-11-30 11:17:49 +0800",
+          "date": "2026-11-30 15:37:23 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -36643,10 +36988,10 @@
           ]
         },
         {
-          "hash": "8c0d67fabfad4a5dceaf5970eeea48a8ad1bf66f",
+          "hash": "2b7aa7758f84124bbc29db49032819f94661c0f6",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-11-30 11:17:48 +0800",
+          "date": "2026-11-30 15:37:22 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -36659,10 +37004,10 @@
           ]
         },
         {
-          "hash": "c0cd1609722e19743cf7ac50fdb841a5bf6fa710",
+          "hash": "4ed485a91d5f8d6e71fc0bbeee135c148cab95dc",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-11-30 11:17:46 +0800",
+          "date": "2026-11-30 15:37:21 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -45951,15 +46296,15 @@
       ]
     },
     "阿里达摩院": {
-      "count": 577,
-      "insertions": 107961,
-      "deletions": 25650,
+      "count": 599,
+      "insertions": 109192,
+      "deletions": 25820,
       "commits": [
         {
-          "hash": "79f8de34656a8a38a5676965be12b01ac9444cd0",
+          "hash": "33ce9d9a1dc7b1f8d24e3caa48e66101f18a0220",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-11-30 11:17:48 +0800",
+          "date": "2026-11-30 15:37:22 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -45971,10 +46316,10 @@
           ]
         },
         {
-          "hash": "3793b685dba9ba173542c2544c34c3daa1eac05c",
+          "hash": "d6b4e5f034017921f3688b80b48a0602608a2da8",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-30 11:17:47 +0800",
+          "date": "2026-11-30 15:37:22 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -45987,10 +46332,10 @@
           ]
         },
         {
-          "hash": "1e6885e1c561e91d527725b45d6fdd95c4b85ad4",
+          "hash": "bd547355e4833b167b74723c89cc728cf48c4739",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-30 11:17:47 +0800",
+          "date": "2026-11-30 15:37:21 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -46000,6 +46345,351 @@
             "Signed-off-by: Anup Patel <anup@brainfault.org>",
             "Signed-off-by: ZhenXing Zhu <zhenxing.zhu@linux.alibaba.com>",
             "Jiakai Xu <jiakaipeanut@gmail.com>"
+          ]
+        },
+        {
+          "hash": "01fe77229065af6233de3e19bc6c3ad55e846122",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-26 11:01:30 +0800",
+          "subject": "riscv: rvck_defconfig: enable DesignWare PCIe PMU module",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "a52671b1052392a6ec104d0531c8360ad30799be",
+          "author_name": "Dong Yan",
+          "author_email": "yandong@linux.alibaba.com",
+          "date": "2026-11-04 15:56:55 +0800",
+          "subject": "perf/dwc_pcie: Clear lane event bitmap before group validation",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dong Yan <yandong@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "09193943b41c3f5217861d54aeb03ed6064fbfe5",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2025-09-23 14:31:36 -0700",
+          "subject": "perf/dwc_pcie: Fix use of uninitialized variable",
+          "insertions": 1,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "de650ab04076bf0342cbb087536b02cf35832d7e",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2025-08-28 15:35:19 -0700",
+          "subject": "perf/dwc_pcie: Support counting multiple lane events in parallel",
+          "insertions": 132,
+          "deletions": 33,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "97f6bca260ca0e09547e21665aac4a56c4405372",
+          "author_name": "Manivannan Sadhasivam",
+          "author_email": "manivannan.sadhasivam@linaro.org",
+          "date": "2025-02-21 18:45:44 +0530",
+          "subject": "perf/dwc_pcie: Move common DWC struct definitions to 'pcie-dwc.h'",
+          "insertions": 38,
+          "deletions": 22,
+          "signatures": [
+            "Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>",
+            "Signed-off-by: Shradha Todi <shradha.t@samsung.com>",
+            "Signed-off-by: Krzysztof Wilczyński <kwilczynski@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>"
+          ]
+        },
+        {
+          "hash": "22297baed6378159fdb7494eeaa350b4764989e9",
+          "author_name": "Yunhui Cui",
+          "author_email": "cuiyunhui@bytedance.com",
+          "date": "2025-02-20 20:17:16 +0800",
+          "subject": "perf/dwc_pcie: fix duplicate pci_dev devices",
+          "insertions": 12,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Yunhui Cui <cuiyunhui@bytedance.com>"
+          ]
+        },
+        {
+          "hash": "46d52969e6696217744c385734f8ccd61df7ddb1",
+          "author_name": "Yunhui Cui",
+          "author_email": "cuiyunhui@bytedance.com",
+          "date": "2025-02-20 20:17:15 +0800",
+          "subject": "perf/dwc_pcie: fix some unreleased resources",
+          "insertions": 22,
+          "deletions": 11,
+          "signatures": [
+            "Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Yunhui Cui <cuiyunhui@bytedance.com>"
+          ]
+        },
+        {
+          "hash": "169e3c82f95145dbc78e27177d20cab57b760198",
+          "author_name": "Bjorn Helgaas",
+          "author_email": "bhelgaas@google.com",
+          "date": "2024-12-09 16:29:38 -0600",
+          "subject": "perf/dwc_pcie: Qualify RAS DES VSEC Capability by Vendor, Revision",
+          "insertions": 37,
+          "deletions": 31,
+          "signatures": [
+            "Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Bjorn Helgaas <bhelgaas@google.com>"
+          ]
+        },
+        {
+          "hash": "6a5d6e86d49c31567f32e6cc89de5cf8138cf3d3",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2024-12-05 06:19:13 +0000",
+          "subject": "perf/dwc_pcie: Fix the event numbers",
+          "insertions": 2,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "7399dd12511006b105ca8128b17d4f10a1369ad5",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2024-10-08 23:18:24 +0000",
+          "subject": "perf/dwc_pcie: Fix typos in event names",
+          "insertions": 3,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "8664e781eae6299dcf478bb4d14b13d1548ac416",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2024-10-08 23:18:22 +0000",
+          "subject": "perf/dwc_pcie: Add support for Ampere SoCs",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "df245e9bbe0193db887ca230e4fe109429010cbb",
+          "author_name": "Ilkka Koskinen",
+          "author_email": "ilkka@os.amperecomputing.com",
+          "date": "2024-10-16 14:01:36 -0700",
+          "subject": "perf/dwc_pcie: Convert the events with mixed case to lowercase",
+          "insertions": 4,
+          "deletions": 4,
+          "signatures": [
+            "Signed-off-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Ilkka Koskinen <ilkka@os.amperecomputing.com>"
+          ]
+        },
+        {
+          "hash": "8979862d3531e617d767511552c78d946875e78a",
+          "author_name": "Yunhui Cui",
+          "author_email": "cuiyunhui@bytedance.com",
+          "date": "2024-09-19 11:46:01 +0800",
+          "subject": "drivers perf: remove unused field pmu_node",
+          "insertions": 0,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Yunhui Cui <cuiyunhui@bytedance.com>"
+          ]
+        },
+        {
+          "hash": "ce128edd96a73810c860506d1167ab2723045ca3",
+          "author_name": "Krishna chaitanya chundru",
+          "author_email": "quic_krichai@quicinc.com",
+          "date": "2024-08-16 20:47:23 +0530",
+          "subject": "perf/dwc_pcie: Add support for QCOM vendor devices",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Krishna chaitanya chundru <quic_krichai@quicinc.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Krishna chaitanya chundru <quic_krichai@quicinc.com>"
+          ]
+        },
+        {
+          "hash": "ee0f97f9c931880b524302b06c8c497a50e6fcfc",
+          "author_name": "Krishna chaitanya chundru",
+          "author_email": "quic_krichai@quicinc.com",
+          "date": "2024-08-16 20:47:22 +0530",
+          "subject": "perf/dwc_pcie: Always register for PCIe bus notifier",
+          "insertions": 0,
+          "deletions": 5,
+          "signatures": [
+            "Signed-off-by: Krishna chaitanya chundru <quic_krichai@quicinc.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Krishna chaitanya chundru <quic_krichai@quicinc.com>"
+          ]
+        },
+        {
+          "hash": "7941bf63fc77e60244d09de40a0330ec2e2ce577",
+          "author_name": "Krishna chaitanya chundru",
+          "author_email": "quic_krichai@quicinc.com",
+          "date": "2024-08-16 20:47:20 +0530",
+          "subject": "perf/dwc_pcie: Fix registration issue in multi PCIe controller instances",
+          "insertions": 8,
+          "deletions": 8,
+          "signatures": [
+            "Signed-off-by: Krishna chaitanya chundru <quic_krichai@quicinc.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Krishna chaitanya chundru <quic_krichai@quicinc.com>"
+          ]
+        },
+        {
+          "hash": "ecab67e511c4dd3159b5b08ccac86795db4e79af",
+          "author_name": "Dawei Li",
+          "author_email": "dawei.li@shingroup.cn",
+          "date": "2024-04-03 23:59:46 +0800",
+          "subject": "perf/dwc_pcie: Avoid placing cpumask on the stack",
+          "insertions": 4,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Dawei Li <dawei.li@shingroup.cn>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Dawei Li <dawei.li@shingroup.cn>"
+          ]
+        },
+        {
+          "hash": "894106ccf7c766aa40ace8d493182992c9d83af8",
+          "author_name": "Mark Rutland",
+          "author_email": "mark.rutland@arm.com",
+          "date": "2026-11-24 21:05:18 +0800",
+          "subject": "cpumask: add cpumask_any_and_but()",
+          "insertions": 23,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Mark Rutland <mark.rutland@arm.com>",
+            "Signed-off-by: Dawei Li <dawei.li@shingroup.cn>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Mark Rutland <mark.rutland@arm.com>"
+          ]
+        },
+        {
+          "hash": "cf485deccf35537d55b708dc27366d0ddeb7ca82",
+          "author_name": "Shuai Xue",
+          "author_email": "xueshuai@linux.alibaba.com",
+          "date": "2023-12-08 10:56:51 +0800",
+          "subject": "drivers/perf: add DesignWare PCIe PMU driver",
+          "insertions": 800,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Shuai Xue <xueshuai@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "22fe9ed2f614df1eb7982fec29d3bf7aa0fd5f92",
+          "author_name": "Shuai Xue",
+          "author_email": "xueshuai@linux.alibaba.com",
+          "date": "2023-12-08 10:56:50 +0800",
+          "subject": "PCI: Move pci_clear_and_set_dword() helper to PCI header",
+          "insertions": 44,
+          "deletions": 35,
+          "signatures": [
+            "Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Shuai Xue <xueshuai@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "652274907e673fd56d7b8f8a10e0e0f01ab79f18",
+          "author_name": "Shuai Xue",
+          "author_email": "xueshuai@linux.alibaba.com",
+          "date": "2023-12-08 10:56:49 +0800",
+          "subject": "PCI: Add Alibaba Vendor ID to linux/pci_ids.h",
+          "insertions": 2,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Shuai Xue <xueshuai@linux.alibaba.com>"
+          ]
+        },
+        {
+          "hash": "521f670a577b8aa4e43974df64e9d65611e92467",
+          "author_name": "Shuai Xue",
+          "author_email": "xueshuai@linux.alibaba.com",
+          "date": "2023-12-08 10:56:48 +0800",
+          "subject": "docs: perf: Add description for Synopsys DesignWare PCIe PMU driver",
+          "insertions": 95,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Shuai Xue <xueshuai@linux.alibaba.com>",
+            "Signed-off-by: Will Deacon <will@kernel.org>",
+            "Signed-off-by: Jing Zhang <renyu.zj@linux.alibaba.com>",
+            "Signed-off-by: Dong Yan <yandong@linux.alibaba.com>",
+            "Shuai Xue <xueshuai@linux.alibaba.com>"
           ]
         },
         {
@@ -56164,10 +56854,10 @@
       "deletions": 64934,
       "commits": [
         {
-          "hash": "3793b685dba9ba173542c2544c34c3daa1eac05c",
+          "hash": "d6b4e5f034017921f3688b80b48a0602608a2da8",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-30 11:17:47 +0800",
+          "date": "2026-11-30 15:37:22 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -56180,10 +56870,10 @@
           ]
         },
         {
-          "hash": "1e6885e1c561e91d527725b45d6fdd95c4b85ad4",
+          "hash": "bd547355e4833b167b74723c89cc728cf48c4739",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-11-30 11:17:47 +0800",
+          "date": "2026-11-30 15:37:21 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -66455,8 +67145,8 @@
       ]
     }
   },
-  "generated_at": "2026-11-30 11:16:49",
+  "generated_at": "2026-11-30 15:36:22",
   "main_branch": "rvck-6.6",
-  "main_commit": "ddd55de2",
+  "main_commit": "4f5e8817",
   "start_tag": "v6.6.161"
 }
