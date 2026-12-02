@@ -1,490 +1,308 @@
 # 阿里达摩院 提交列表（纯文本视图）
-# 共 484 个提交
-# 生成时间: 2026-11-30 15:36:22
+# 共 302 个提交
+# 生成时间: 2026-12-02 22:46:59
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
-33ce9d9a | 2026-11-30 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration
-d6b4e5f0 | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()
-bd547355 | 2026-11-30 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()
-01fe7722 | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable DesignWare PCIe PMU module
-a52671b1 | 2026-11-04 | Dong Yan | perf/dwc_pcie: Clear lane event bitmap before group validation
-09193943 | 2025-09-23 | Ilkka Koskinen | perf/dwc_pcie: Fix use of uninitialized variable
-de650ab0 | 2025-08-28 | Ilkka Koskinen | perf/dwc_pcie: Support counting multiple lane events in parallel
-97f6bca2 | 2025-02-21 | Manivannan Sadhasivam | perf/dwc_pcie: Move common DWC struct definitions to 'pcie-dwc.h'
-22297bae | 2025-02-20 | Yunhui Cui | perf/dwc_pcie: fix duplicate pci_dev devices
-46d52969 | 2025-02-20 | Yunhui Cui | perf/dwc_pcie: fix some unreleased resources
-169e3c82 | 2024-12-09 | Bjorn Helgaas | perf/dwc_pcie: Qualify RAS DES VSEC Capability by Vendor, Revision
-6a5d6e86 | 2024-12-05 | Ilkka Koskinen | perf/dwc_pcie: Fix the event numbers
-7399dd12 | 2024-10-08 | Ilkka Koskinen | perf/dwc_pcie: Fix typos in event names
-8664e781 | 2024-10-08 | Ilkka Koskinen | perf/dwc_pcie: Add support for Ampere SoCs
-df245e9b | 2024-10-16 | Ilkka Koskinen | perf/dwc_pcie: Convert the events with mixed case to lowercase
-8979862d | 2024-09-19 | Yunhui Cui | drivers perf: remove unused field pmu_node
-ce128edd | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Add support for QCOM vendor devices
-ee0f97f9 | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Always register for PCIe bus notifier
-7941bf63 | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Fix registration issue in multi PCIe controller instances
-ecab67e5 | 2024-04-03 | Dawei Li | perf/dwc_pcie: Avoid placing cpumask on the stack
-894106cc | 2026-11-24 | Mark Rutland | cpumask: add cpumask_any_and_but()
-cf485dec | 2023-12-08 | Shuai Xue | drivers/perf: add DesignWare PCIe PMU driver
-22fe9ed2 | 2023-12-08 | Shuai Xue | PCI: Move pci_clear_and_set_dword() helper to PCI header
-65227490 | 2023-12-08 | Shuai Xue | PCI: Add Alibaba Vendor ID to linux/pci_ids.h
-521f670a | 2023-12-08 | Shuai Xue | docs: perf: Add description for Synopsys DesignWare PCIe PMU driver
-faccd135 | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable Xuange PMU modules
-13836dc2 | 2026-11-25 | Dong Yan | docs: perf: document Xuange PCIe BMU PMU
-f9250b91 | 2026-11-25 | Dong Yan | drivers/perf: add Xuange PCIe BMU PMU support
-e5dab520 | 2026-11-25 | Dong Yan | MAINTAINERS: add Xuange CPM and DDR PMU drivers
-7b8d0743 | 2026-11-25 | Dong Yan | drivers/perf: add Xuange DDR PMU support
-5c653cd8 | 2026-11-25 | Dong Yan | docs: perf: document Xuange DDR PMU
-4e8e7a81 | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange DDR PMU
-83810945 | 2026-11-25 | Dong Yan | drivers/perf: add Xuange CPM PMU support
-e4bebde1 | 2026-11-25 | Dong Yan | docs: perf: document Xuange CPM PMU
-2b3893a4 | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange CPM PMU
-84978dfb | 2026-11-25 | Dong Yan | dt-bindings: vendor-prefixes: Add Xuange
-bfd67d54 | 2026-11-24 | Chen Pei | riscv: rvck_defconfig: Enable XUANTIE NTrace driver
-2e43e871 | 2026-11-16 | Chen Pei | perf: Document XUANTIE NTrace
-df0a2e7c | 2026-11-16 | Chen Pei | perf: riscv: Add XUANTIE NTrace recording support
-dff4fea3 | 2026-11-16 | Chen Pei | perf: Add XUANTIE NTrace auxtrace support
-c75850e6 | 2026-11-16 | Chen Pei | perf: xuantie-ntrace: Add program flow decoding and output
-61c6dc33 | 2026-11-16 | Chen Pei | perf: xuantie-ntrace: Add instruction access and history accounting
-96a0b947 | 2026-11-16 | Chen Pei | perf: Add XUANTIE NTrace MSEO/MDO message decoding
-b883e755 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add IOMMU DMA sink buffer
-7b2385c0 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add ACPI enumeration
-491ac87e | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add sysfs session commit trigger
-58d1e2ce | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add PMU and perf AUX integration
-49664c1d | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add instruction filter control
-fb2f7274 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add funnel support
-f8713187 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder configuration
-76b88835 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder optional capability probing
-52d63fda | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder identification
-0a9cae4a | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add RAM sink support
-1045079d | 2026-11-16 | Chen Pei | drivers/hwtracing: Add XUANTIE NTrace component framework
-49fea635 | 2026-11-13 | Chen Pei | dt-bindings: riscv: ntrace: Add XUANTIE NTrace component bindings
-7bde1bc5 | 2024-12-17 | Valentina Fernandez | riscv: export __cpuid_to_hartid_map
-e817230b | 2024-03-11 | Tiezhu Yang | objtool/LoongArch: Implement instruction decoder
-6921ba41 | 2026-08-10 | Chen Pei | perf vendor events riscv: Add XUANTIE C950 JSON file
-4990a7ac | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: separate device tree nodes with empty lines
-bee6abbe | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: fix UART pinctrl on Melon Pi and EVB
-317d88e3 | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: enable second GMAC on Melon Pi
-5da46cbd | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: drop unused sensor VCLK pin configs
-44739e05 | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: add A210 GPIO ranges
-d763269c | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: specify A210 Zicbop block size
-ee22337d | 2026-10-23 | Zhiguo Zhu | pinctrl: zhihe: accept persistent GPIO state on A210
-f5a94429 | 2023-12-15 | Emil Renner Berthing | dt-bindings: gpio: dwapb: allow gpio-ranges
-28ff6932 | 2023-10-29 | Daniel Henrique Barboza | dt-bindings: riscv: Document cbop-block-size
-36fd4df1 | 2026-10-22 | Zhiguo Zhu | riscv: rvck_defconfig: enable ZhiHe A210 USB drivers
-516fb495 | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: add Melon Pi USB power and Type-C support
-fc8e9141 | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 USB support
-3b89a727 | 2026-11-03 | Zhiguo Zhu | usb: dwc3: zhihe: add A210 DWC3 glue driver
-5739c927 | 2026-11-03 | Zhiguo Zhu | dt-bindings: usb: zhihe: add A210 DWC3 wrapper
-6d50d688 | 2026-08-18 | Zhiguo Zhu | usb: dwc2: add ZhiHe A210 support
-e2428e69 | 2026-08-18 | Zhiguo Zhu | dt-bindings: usb: dwc2: add ZhiHe A210
-e3790834 | 2026-08-18 | Zhiguo Zhu | phy: zhihe: add A210 USB 3.1 PHY driver
-764d37f1 | 2026-08-18 | Zhiguo Zhu | phy: zhihe: add A210 USB 2.0 PHY driver
-8743a4b2 | 2026-08-18 | Zhiguo Zhu | dt-bindings: phy: zhihe: add A210 USB PHYs
-e46c0b53 | 2026-11-16 | Zhiguo Zhu | clk: zhihe: expose A210 USB registers through syscon
-d8c386c7 | 2026-07-18 | Pengpeng Hou | RISC-V: KVM: Reject overlapping AIA IMSIC address fields
-a6aa65e0 | 2026-07-28 | Yicong Yang | RISC-V: KVM: Use try_cmpxchg for IMSIC MRIF RMW
-26ea757b | 2026-01-27 | Jiakai Xu | RISC-V: KVM: Skip IMSIC update if vCPU IMSIC state is not initialized
-2e1cbe84 | 2026-02-26 | Jiakai Xu | RISC-V: KVM: Fix null pointer dereference in kvm_riscv_vcpu_aia_rmw_topei()
-c4b739e5 | 2026-03-04 | Jiakai Xu | RISC-V: KVM: Fix potential UAF in kvm_riscv_aia_imsic_has_attr()
-67208bf1 | 2026-03-02 | Jiakai Xu | RISC-V: KVM: Fix use-after-free in kvm_riscv_aia_aplic_has_attr()
-dd4dd97e | 2026-07-13 | Vivian Wang | mm/sparse-vmemmap: flush_cache_vmap() after hotplugging vmemmap
-9a055e39 | 2026-10-09 | ZhenXing Zhu | riscv: mm: Make mark_new_valid_map() stuff depend on 64BIT && MMU
-7b9372d5 | 2026-03-03 | Vivian Wang | riscv: mm: Unconditionally sfence.vma for spurious fault
-550cc989 | 2026-10-09 | ZhenXing Zhu | riscv: mm: Use the bitmap API for new_valid_map_cpus
-e679254b | 2026-10-09 | ZhenXing Zhu | riscv: mm: Rename new_vmalloc into new_valid_map_cpus
-49d947b5 | 2026-03-03 | Vivian Wang | riscv: kfence: Call mark_new_valid_map() for kfence_unprotect()
-786b65b1 | 2026-03-03 | Vivian Wang | riscv: mm: Extract helper mark_new_valid_map()
-a00633da | 2025-01-03 | Clément Léger | riscv: use local label names instead of global ones in assembly
-b75d8412 | 2026-09-17 | ZhenXing Zhu | irqchip: thead-c900-aclint-sswi: Fixup riscv_ipi_set_virq_range() conflict
-e36ace89 | 2024-05-22 | Palmer Dabbelt | irqchip: riscv-imsic: Fixup riscv_ipi_set_virq_range() conflict
-2e1c6f71 | 2024-03-26 | Samuel Holland | riscv: mm: Always use an ASID to flush mm contexts
-28aae774 | 2024-03-26 | Samuel Holland | riscv: mm: Preserve global TLB entries when switching contexts
-ca96592e | 2024-03-26 | Samuel Holland | riscv: mm: Make asid_bits a local variable
-2ad666a8 | 2024-03-26 | Samuel Holland | riscv: mm: Use a fixed layout for the MM context ID
-7d6d9d57 | 2024-03-26 | Samuel Holland | riscv: mm: Introduce cntx2asid/cntx2version helper macros
-054c7c37 | 2024-03-26 | Samuel Holland | riscv: Avoid TLB flush loops when affected by SiFive CIP-1200
-6e235c2b | 2024-03-26 | Samuel Holland | riscv: mm: Combine the SMP and UP TLB flush code
-dfeaac20 | 2024-03-26 | Samuel Holland | riscv: Only send remote fences when some other CPU is online
-fd86b47a | 2024-03-26 | Samuel Holland | riscv: mm: Broadcast kernel TLB flushes only when needed
-76b7f126 | 2024-03-26 | Samuel Holland | riscv: Use IPIs for remote cache/TLB flushes by default
-2dad2ae8 | 2024-03-26 | Samuel Holland | riscv: Factor out page table TLB synchronization
-7d74ad1b | 2024-03-26 | Samuel Holland | riscv: Flush the instruction cache during SMP bringup
-b6c0cd3d | 2026-08-11 | ZhenXing Zhu | riscv: dts: thead: add TH1520 ACLINT SSWI interrupt-controller node
-1d0abe62 | 2026-08-11 | ZhenXing Zhu | Revert "riscv: Add ACLINT SSWI support"
-d927b615 | 2025-10-20 | Vivian Wang | riscv: tests: Make RISCV_KPROBES_KUNIT tristate
-3ff7230d | 2025-05-13 | Nam Cao | riscv: Add kprobes KUnit test
-289866f9 | 2023-11-01 | Charlie Jenkins | riscv: Add tests for riscv module loading
-6f7ab613 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_ITYPE_IMM
-31b6cf1f | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_UTYPE_IMM
-b3ec7273 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_RD_REG
-63b4bb4f | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RVC_EXTRACT_BTYPE_IMM
-18120dbc | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RVC_EXTRACT_C2_RS1_REG
-37e4b111 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RVC_EXTRACT_JTYPE_IMM
-649781ae | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_BTYPE_IMM
-b5862b41 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_RS1_REG
-7b3aae56 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_JTYPE_IMM
-d359f911 | 2025-05-11 | Nam Cao | riscv: kprobes: Move branch_funct3 to insn.h
-13a46fd1 | 2025-05-11 | Nam Cao | riscv: kprobes: Move branch_rs2_idx to insn.h
-d96d7bf1 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: disable unused A210 UARTs by default
-030ed077 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: enable GPIO controllers on A210 boards
-c0a83f96 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 SPI controllers
-96cce2ed | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 I2C controllers
-c591e30f | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 DW APB timers
-71872b79 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 GPIO controllers
-1268a564 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 DMA controllers
-1e452118 | 2026-09-21 | Zhiguo Zhu | dmaengine: dw-axi-dmac: add ZhiHe A210 support
-ebca8f0b | 2026-09-21 | Zhiguo Zhu | dt-bindings: dma: snps,dw-axi-dmac: add ZhiHe A210
-1fce9a6c | 2026-09-30 | Zhiguo Zhu | riscv: dts: zhihe: rename A210 board to Melon Pi
-7b411457 | 2026-09-30 | Zhiguo Zhu | dt-bindings: riscv: zhihe: rename A210 board to Melon Pi
-bbb8af22 | 2026-09-12 | ZhenXing Zhu | firmware: thead: th1520_event: make stubs static inline
-bf0edd71 | 2026-08-31 | Zhiguo Zhu | riscv: rvck_defconfig: enable ZhiHe A210 drivers as modules
-69204386 | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 power domains
-94f97641 | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 AON subsystem
-4f29ba6f | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 pinctrl
-e325def6 | 2026-08-18 | Zhiguo Zhu | pmdomain: zhihe: add A210 power domain support
-50f6baa8 | 2026-08-27 | Zhiguo Zhu | dt-bindings: power: zhihe: add A210 power domains
-6f79297b | 2026-08-27 | Zhiguo Zhu | dt-bindings: clock: zhihe: add A210 CCU
-adb357e3 | 2026-08-18 | Zhiguo Zhu | regulator: zhihe: add A210 AON regulator driver
-dcb12cae | 2026-08-18 | Zhiguo Zhu | firmware: zhihe: add A210 AON subsystem driver
-726af24e | 2026-08-18 | Zhiguo Zhu | mailbox: zhihe: add A210 mailbox controller driver
-87926a69 | 2026-08-27 | Zhiguo Zhu | dt-bindings: regulator: zhihe: add A210 AON regulator
-9e91f432 | 2026-08-27 | Zhiguo Zhu | dt-bindings: mailbox: zhihe: add A210 mailbox controller
-5f78cf4e | 2026-08-27 | Zhiguo Zhu | dt-bindings: firmware: zhihe: add A210 AON subsystem
-3ba7ec45 | 2026-08-18 | Zhiguo Zhu | pinctrl: zhihe: add A210 pinctrl driver
-bd754e86 | 2026-08-18 | Zhiguo Zhu | dt-bindings: pinctrl: zhihe: add A210 pinctrl
-2831b2dc | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 Ethernet controllers
-2b21db32 | 2026-08-18 | Zhiguo Zhu | net: stmmac: add ZhiHe A210 DWMAC glue layer
-4c58d8d3 | 2026-08-18 | Zhiguo Zhu | dt-bindings: net: zhihe: add A210 DWMAC
-2810fa8a | 2026-08-20 | Zhiguo Zhu | dt-bindings: mfd: syscon: add ZhiHe A210 GMAC syscon
-c9ac798d | 2026-08-13 | Zhiguo Zhu | riscv: rvck_defconfig: enable ZhiHe A210 support
-76cc45f6 | 2026-08-13 | Zhiguo Zhu | riscv: dts: add ZhiHe A210 device tree support
-b8bc0116 | 2026-08-13 | Zhiguo Zhu | irqchip/sifive-plic: add ZhiHe A210 PLIC support
-8ff6ccc6 | 2026-08-11 | Zhiguo Zhu | mmc: sdhci-of-dwcmshc: add ZhiHe A210 support
-5d886e9f | 2026-08-13 | Zhiguo Zhu | reset: zhihe: add A210 reset controller driver
-98fe88ed | 2026-08-13 | Zhiguo Zhu | clk: zhihe: add A210 clock controller driver
-7f3f9e97 | 2026-08-13 | Zhiguo Zhu | riscv: add Kconfig option for ZHIHE SoC family
-bbb69719 | 2026-08-13 | Zhiguo Zhu | dt-bindings: interrupt-controller: sifive,plic: add ZhiHe A210
-9635ead5 | 2026-08-11 | Zhiguo Zhu | dt-bindings: mmc: snps,dwcmshc: add ZhiHe A210
-57d73d05 | 2026-08-13 | Zhiguo Zhu | dt-bindings: reset: zhihe: add reset controller for A210
-bb843112 | 2026-08-13 | Zhiguo Zhu | dt-bindings: clock: zhihe: add clock controller for A210
-c47b1c3f | 2026-08-13 | Zhiguo Zhu | dt-bindings: riscv: zhihe: Add A210 evaluation board
-b4b91806 | 2026-08-13 | Zhiguo Zhu | dt-bindings: vendor-prefixes: add ZhiHe
-379a32e0 | 2024-05-10 | Andy Chiu | riscv: vector: adjust minimum Vector requirement to ZVE32X
-41411817 | 2025-09-19 | Han Gao | riscv: dts: thead: add xtheadvector to the th1520 devicetree
-42b082e2 | 2025-11-19 | Sergey Matyukevich | riscv: dts: allwinner: d1: fix vlenb property
-e64d3dea | 2025-10-18 | Paul Walmsley | riscv: cpufeature: avoid uninitialized variable in has_thead_homogeneous_vlenb()
-5b2de94e | 2025-05-23 | Han Gao | riscv: vector: Fix context save/restore with xtheadvector
-addacc34 | 2024-11-13 | Charlie Jenkins | selftests: riscv: Support xtheadvector in vector tests
-bb4f93cc | 2024-11-13 | Charlie Jenkins | selftests: riscv: Fix vector tests
-f7c59066 | 2024-11-13 | Charlie Jenkins | riscv: hwprobe: Document thead vendor extensions and xtheadvector extension
-dd2cfb98 | 2024-11-13 | Charlie Jenkins | riscv: vector: Support xtheadvector save/restore
-31cce2d2 | 2024-11-13 | Charlie Jenkins | riscv: Add xtheadvector instruction definitions
-8dc041b6 | 2024-11-13 | Charlie Jenkins | riscv: csr: Add CSR encodings for CSR_VXRM/CSR_VXSAT
-eecaf43e | 2024-11-13 | Heiko Stuebner | RISC-V: define the elements of the VCSR vector CSR
-d955594c | 2024-11-13 | Charlie Jenkins | riscv: vector: Use vlenb from DT for thead
-07bab969 | 2024-11-13 | Charlie Jenkins | riscv: Add thead and xtheadvector as a vendor extension
-69316daf | 2024-11-13 | Charlie Jenkins | riscv: dts: allwinner: Add xtheadvector to the D1/D1s devicetree
-297a5290 | 2024-11-13 | Charlie Jenkins | dt-bindings: cpus: add a thead vlen register length property
-24987ad4 | 2024-11-13 | Charlie Jenkins | dt-bindings: riscv: Add xtheadvector ISA extension description
-3527bfc8 | 2023-10-09 | Conor Dooley | riscv: dts: allwinner: convert isa detection to new properties
-8e048586 | 2026-07-29 | ZhenXing Zhu | Revert "T-Head C9xx cores implement an older version (0.7.1) of the vector specification."
-73eb58a5 | 2026-07-29 | ZhenXing Zhu | Revert "riscv: xtheadvector: enable vector function"
-602b05a4 | 2026-07-29 | ZhenXing Zhu | Revert "xtheadvector: fix it used as v-ext when hwprobe is used"
-a8899819 | 2026-07-29 | ZhenXing Zhu | Revert "fix: riscv: xtheadvector: fix setup_v_vsize"
-c8885cce | 2024-01-03 | Leonardo Bras | riscv: Introduce set_compat_task() in asm/compat.h
-73662d67 | 2024-01-03 | Leonardo Bras | riscv: Introduce is_compat_thread() into compat.h
-d0ed06b2 | 2024-01-03 | Leonardo Bras | riscv: add compile-time test into is_compat_task()
-4fd6539f | 2024-01-03 | Leonardo Bras | riscv: Replace direct thread flag check with is_compat_task()
-6e2beb28 | 2024-10-16 | Samuel Holland | KVM: riscv: selftests: Add Smnpm and Ssnpm to get-reg-list test
-9764f803 | 2024-10-16 | Samuel Holland | riscv: selftests: Add a pointer masking test
-3e1b7946 | 2024-10-16 | Samuel Holland | riscv: Allow ptrace control of the tagged address ABI
-36ec62d3 | 2024-10-16 | Samuel Holland | riscv: Add support for the tagged address ABI
-ad6faa09 | 2024-10-16 | Samuel Holland | riscv: Add support for userspace pointer masking
-6e1a936e | 2024-10-16 | Samuel Holland | riscv: Add CSR definitions for pointer masking
-bf6376dc | 2026-04-04 | Charlie Jenkins | selftests: riscv: Add license to cfi selftest
-a44ee164 | 2026-04-04 | Paul Walmsley | prctl: cfi: change the branch landing pad prctl()s to be more descriptive
-b43eb2f6 | 2026-04-04 | Zong Li | riscv: cfi: clear CFI lock status in start_thread()
-4f548c93 | 2026-04-04 | Paul Walmsley | riscv: ptrace: cfi: expand "SS" references to "shadow stack" in uapi headers
-8ca4b5b1 | 2026-04-04 | Paul Walmsley | prctl: rename branch landing pad implementation functions to be more explicit
-0008f04f | 2026-04-04 | Paul Walmsley | riscv: ptrace: expand "LP" references to "branch landing pads" in uapi headers
-f41c38b9 | 2026-04-04 | Paul Walmsley | riscv: ptrace: cfi: fix "PRACE" typo in uapi header
-b24ba0f3 | 2026-04-02 | Paul Walmsley | riscv: use _BITUL macro rather than BIT() in ptrace uapi and kselftests
-a832e88e | 2026-01-25 | Deepak Gupta | kselftest/riscv: add kselftest for user mode CFI
-c62fdc19 | 2026-01-25 | Deepak Gupta | riscv: add documentation for shadow stack
-d3d398ac | 2026-01-25 | Deepak Gupta | riscv: add documentation for landing pad / indirect branch tracking
-19e86700 | 2026-01-25 | Deepak Gupta | riscv: create a Kconfig fragment for shadow stack and landing pad support
-1b328e72 | 2026-01-25 | Deepak Gupta | arch/riscv: add dual vdso creation logic and select vdso based on hw
-5b08fd45 | 2026-01-25 | Jim Shu | arch/riscv: compile vdso with landing pad and shadow stack note
-54d77d96 | 2024-10-16 | Alexandre Ghiti | riscv: Check that vdso does not contain any dynamic relocations
-2807467e | 2026-01-25 | Deepak Gupta | riscv: enable kernel access to shadow stack memory via the FWFT SBI call
-c2a44b95 | 2026-01-25 | Deepak Gupta | riscv: add kernel command line option to opt out of user CFI
-ac831700 | 2026-01-25 | Deepak Gupta | riscv/hwprobe: add zicfilp / zicfiss enumeration in hwprobe
-bbb63fe3 | 2026-01-25 | Paul Walmsley | riscv: hwprobe: add support for RISCV_HWPROBE_KEY_IMA_EXT_1
-839d88aa | 2026-01-25 | Deepak Gupta | riscv/ptrace: expose riscv CFI status and state via ptrace and in core files
-a234100c | 2026-01-25 | Deepak Gupta | riscv/kernel: update __show_regs() to print shadow stack register
-32912f04 | 2026-01-25 | Deepak Gupta | riscv/signal: save and restore the shadow stack on a signal
-68c37e0c | 2026-01-25 | Deepak Gupta | riscv/traps: Introduce software check exception and uprobe handling
-c375b6d8 | 2026-01-25 | Deepak Gupta | riscv: Implement indirect branch tracking prctls
-2b040465 | 2026-01-25 | Deepak Gupta | prctl: add arch-agnostic prctl()s for indirect branch tracking
-b6093d8a | 2024-10-01 | Mark Brown | mman: Add map_shadow_stack() flags
-f53e9f59 | 2024-10-01 | Mark Brown | prctl: arch-agnostic prctl for shadow stack
-5bbfe50f | 2026-01-25 | Deepak Gupta | riscv: Implement arch-agnostic shadow stack prctls
-299ef157 | 2026-01-25 | Deepak Gupta | riscv/shstk: If needed allocate a new shadow stack on clone
-4ecc589f | 2026-01-25 | Deepak Gupta | riscv/mm: Implement map_shadow_stack() syscall
-822d7e73 | 2026-01-25 | Deepak Gupta | riscv/mm: update write protect to work on shadow stacks
-4d8215a1 | 2026-01-25 | Deepak Gupta | riscv/mm: teach pte_mkwrite to manufacture shadow stack PTEs
-cf461e59 | 2026-01-25 | Deepak Gupta | riscv/mm: manufacture shadow stack ptes
-385275f6 | 2026-01-25 | Deepak Gupta | riscv/mm: ensure PROT_WRITE leads to VM_READ | VM_WRITE
-86de9132 | 2026-01-25 | Deepak Gupta | riscv: Add usercfi state for task and save/restore of CSR_SSP on trap entry/exit
-3b4a67ce | 2026-01-25 | Deepak Gupta | riscv: add Zicfiss / Zicfilp extension CSR and bit definitions
-8fa5b531 | 2026-01-25 | Deepak Gupta | riscv: zicfiss / zicfilp enumeration
-48849cea | 2026-01-25 | Deepak Gupta | dt-bindings: riscv: document zicfilp and zicfiss in extensions.yaml
-a721a1fc | 2026-01-25 | Deepak Gupta | mm: add VM_SHADOW_STACK definition for riscv
-f24367b2 | 2024-04-27 | Masahiro Yamada | kbuild: use $(obj)/ instead of $(src)/ for common pattern rules
-5be628d8 | 2024-03-13 | Vladimir Isaev | riscv: hwprobe: do not produce frtace relocation
-17334ad9 | 2025-03-20 | Charlie Jenkins | riscv: entry: Split ret_from_fork() into user and kernel
-1bce3b9c | 2025-03-20 | Charlie Jenkins | riscv: entry: Convert ret_from_fork() to C
-7c7438ec | 2025-04-11 | Xi Ruoyao | RISC-V: vDSO: Wire up getrandom() vDSO implementation
-3f3601d6 | 2024-08-22 | Christophe Leroy | random: vDSO: add missing c-getrandom-y in Makefile
-b2d8cd15 | 2025-11-12 | Andy Chiu | riscv: signal: abstract header saving for setup_sigcontext
-b0efd4ec | 2023-09-14 | Sohil Mehta | arch: Reserve map_shadow_stack() syscall number for all architectures
-0cfa1113 | 2026-06-04 | ZhenXing Zhu | soc: thead: adapt AON drivers to new th1520-aon protocol API
-9a3c82d3 | 2026-06-04 | ZhenXing Zhu | drivers/soc/event: Add THEAD TH1520 event driver
-4dd41266 | 2026-06-04 | ZhenXing Zhu | drivers/watchdog: Add THEAD TH1520 pmic watchdog driver
-eeb52343 | 2026-06-03 | ZhenXing Zhu | riscv: dts: th1520: add watchdog nodes for reboot support
-fdf3c69d | 2026-06-03 | ZhenXing Zhu | riscv: th1520: lpi4a: fix fan not spinning
-d11f34d3 | 2026-06-03 | ZhenXing Zhu | riscv: defconfig: th1520: fix DWMAC config symbol for ethernet
-79f52bdb | 2024-04-19 | Robin Murphy | dma-mapping: Simplify arch_setup_dma_ops()
-0fa825f7 | 2024-04-19 | Robin Murphy | iommu/dma: Centralise iommu_setup_dma_ops()
-9ffe6e5e | 2024-04-19 | Robin Murphy | iommu/dma: Make limit checks self-contained
-520cd6d9 | 2024-04-19 | Robin Murphy | dma-mapping: Add helpers for dma_range_map bounds
-65c88671 | 2024-04-19 | Robin Murphy | ACPI/IORT: Handle memory address size limits as limits
-2c62fd42 | 2024-04-19 | Robin Murphy | OF: Simplify DMA range calculations
-4fa6351b | 2024-04-19 | Robin Murphy | OF: Retire dma-ranges mask workaround
-125c8c72 | 2024-01-22 | Haibo Xu | KVM: selftests: Add CONFIG_64BIT definition for the build
-a4f18f52 | 2024-06-03 | Andrew Jones | KVM: selftests: Fix RISC-V compilation
-63568675 | 2026-05-29 | ZhenXing Zhu | KVM: riscv: selftests: Move sbi definitions to its own header file
-c9b87b21 | 2026-05-29 | ZhenXing Zhu | Revert "KVM: riscv: selftests: Move sbi definitions to its own header file"
-2ca2bf8f | 2025-06-26 | Michal Wilczynski | riscv: dts: thead: th1520: Add GPU clkgen reset to AON node
-ad80ceba | 2025-03-03 | Michal Wilczynski | reset: thead: Add TH1520 reset controller driver
-6b347e3d | 2025-03-03 | Michal Wilczynski | dt-bindings: reset: Add T-HEAD TH1520 SoC Reset Controller
-2779f758 | 2026-03-12 | ZhenXing Zhu | Revert "dt-bindings: reset: Document th1520 reset control"
-011fab6c | 2026-03-12 | ZhenXing Zhu | Revert "reset: Add th1520 reset driver support"
-5ce82e9d | 2026-03-12 | ZhenXing Zhu | Revert "reset: th1520: to support npu/fce reset feature"
-42c9d438 | 2026-04-20 | ZhenXing Zhu | riscv: dts: thead: Fix aon node for OpenSBI compatibility
-52468098 | 2026-04-17 | ZhenXing Zhu | clk: Kconfig: Restore thead clock driver Kconfig inclusion
-7fa7a52b | 2026-03-12 | ZhenXing Zhu | Revert "riscv:dts:thead: Add TH1520 event and watchdog device node"
-4a9603cb | 2026-03-12 | ZhenXing Zhu | Revert "i2s: add i2s driver for XuanTie TH1520 SoC"
-9490b2ec | 2026-03-12 | ZhenXing Zhu | Revert "audio: th1520: add tdm driver for XuanTie TH1520 SoC"
-724d8c7e | 2026-03-12 | ZhenXing Zhu | Revert "dts: audio: to support i2s-8ch feature"
-bbcd890a | 2026-03-12 | ZhenXing Zhu | Revert "audio: th1520: to support tdm/spdif feature"
-fe0ffd84 | 2025-02-19 | Michal Wilczynski | riscv: dts: thead: Introduce power domain nodes with aon firmware
-f00c5970 | 2024-02-08 | Krzysztof Kozlowski | pmdomain: core: constify of_phandle_args in xlate
-b894cee1 | 2025-03-11 | Michal Wilczynski | dt-bindings: power: Add TH1520 SoC power domains
-e1b0c756 | 2023-09-11 | Ulf Hansson | pmdomain: Prepare to move Kconfig files into the pmdomain subsystem
-5a71072e | 2025-03-14 | Arnd Bergmann | pmdomain: thead: fix TH1520_AON_PROTOCOL dependency
-636fe297 | 2025-03-11 | Michal Wilczynski | pmdomain: thead: Add power-domain driver for TH1520
-e40eed8b | 2025-03-11 | Michal Wilczynski | firmware: thead: Add AON firmware protocol driver
-d8776ea6 | 2026-03-11 | ZhenXing Zhu | Revert "regdump:add regdump support for lpi4a and light-a && rename some dts name from "thead" to "xuantie""
-5298d117 | 2026-03-11 | ZhenXing Zhu | Revert "drivers/soc/event: Add THEAD TH1520 event driver"
-c1f17a98 | 2026-03-11 | ZhenXing Zhu | Revert "add c906 audio support"
-9f19ba4f | 2026-03-11 | ZhenXing Zhu | Revert "drivers: regulator: add th1520 AON virtual regulator control support."
-fad7b6ed | 2026-03-10 | ZhenXing Zhu | Revert "drivers/watchdog: Add THEAD TH1520 pmic watchdog driver"
-8254e00f | 2026-03-10 | ZhenXing Zhu | Revert "firmware: thead: c910_aon: add th1520 Aon protocol driver"
-663c0d70 | 2026-03-10 | ZhenXing Zhu | Revert "drivers: cpufreq: add cpufreq driver."
-13ba43db | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: to modify rvbook dts"
-96960edd | 2026-03-10 | ZhenXing Zhu | Revert "audio: th1520: add soundcard dts node of th1520-a-val board"
-3c016017 | 2026-03-10 | ZhenXing Zhu | Revert "dts:th1520-a: add th1520-a-val.dts and th1520-a-val-sec.dts"
-120d3e33 | 2026-03-10 | ZhenXing Zhu | Revert "drivers: pmdomain: support th1520 Power domain control."
-98e08ac6 | 2026-03-10 | ZhenXing Zhu | Revert "dts: add GPU device node"
-b4e7a59b | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add cpu thermal node and device thermal node"
-90c6a1bf | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add npu device node"
-570db731 | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: to add npu device node"
-c5b9f5bb | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add th1520-a-val-crash.dts and th1520-lpi4a-product-crash.dts for kdump"
-ee3d8e62 | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add cpu thermal node and device thermal node"
-fe1520eb | 2026-03-10 | ZhenXing Zhu | Revert "dtb:lipi:enable VI module config"
-9a57af18 | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add vdec venc and video mem device node"
-6a3c9a6f | 2026-03-10 | ZhenXing Zhu | Revert "chore: use xuantie instead of thead"
-cfd5ec92 | 2023-09-21 | Yu Chien Peter Lin | riscv: Introduce NAPOT field to PTDUMP
-1fd210c4 | 2023-09-21 | Yu Chien Peter Lin | riscv: Introduce PBMT field to PTDUMP
-a69933ce | 2023-09-21 | Yu Chien Peter Lin | riscv: Improve PTDUMP to show RSW with non-zero value
-ad1d93ff | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add commandline option for SBI PMU test
-70da6bc0 | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add a test for counter overflow
-b8f98dea | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add a test for PMU snapshot functionality
-55232ea3 | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add SBI PMU selftest
-35b99727 | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add SBI PMU extension definitions
-f0e268ca | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add Sscofpmf to get-reg-list test
-5ce5c7cc | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add helper functions for extension checks
-891788a1 | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Move sbi definitions to its own header file
-588b2fda | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Add sstc timer test
-2068a4e8 | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Change vcpu_has_ext to a common function
-377bd016 | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Add guest helper to get vcpu id
-a43adb5b | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Add exception handling support
-40bef847 | 2024-01-22 | Haibo Xu | KVM: arm64: selftests: Split arch_timer test code
-c9a60f15 | 2024-01-22 | Paolo Bonzini | selftests/kvm: Fix issues with $(SPLIT_TESTS)
-db448c6c | 2024-04-20 | Atish Patra | RISC-V: KVM: Improve firmware counter read function
-55b9f75a | 2024-04-20 | Atish Patra | RISC-V: KVM: Support 64 bit firmware counters on RV32
-49d59957 | 2024-04-20 | Atish Patra | RISC-V: KVM: Add perf sampling support for guests
-563eed61 | 2024-04-20 | Atish Patra | RISC-V: KVM: Implement SBI PMU Snapshot feature
-b38537a8 | 2024-04-20 | Atish Patra | RISC-V: KVM: No need to exit to the user space if perf event failed
-8ae0fa22 | 2024-04-20 | Atish Patra | RISC-V: KVM: No need to update the counter value during reset
-3f065af9 | 2024-04-20 | Atish Patra | drivers/perf: riscv: Implement SBI PMU snapshot function
-0c75e50f | 2024-04-20 | Atish Patra | drivers/perf: riscv: Fix counter mask iteration for RV32
-ee6faed1 | 2024-04-20 | Atish Patra | RISC-V: Use the minor version mask while computing sbi version
-eb7e8bbc | 2024-04-20 | Atish Patra | RISC-V: KVM: Rename the SBI_STA_SHMEM_DISABLE to a generic name
-1dea6c99 | 2024-04-20 | Atish Patra | RISC-V: Add SBI PMU snapshot definitions
-ebd5a8ae | 2024-04-20 | Atish Patra | drivers/perf: riscv: Use BIT macro for shifting operations
-b150e995 | 2024-04-20 | Atish Patra | drivers/perf: riscv: Read upper bits of a firmware counter
-d841b53e | 2024-04-20 | Atish Patra | RISC-V: Add FIRMWARE_READ_HI definition
-e4d273c8 | 2024-04-20 | Atish Patra | RISC-V: Fix the typo in Scountovf CSR name
-a29ea96c | 2023-12-20 | Andrew Jones | RISC-V: KVM: selftests: Add get-reg-list test for STA registers
-7c145869 | 2023-12-20 | Andrew Jones | RISC-V: KVM: selftests: Add steal_time test support
-cae81950 | 2023-12-20 | Andrew Jones | RISC-V: KVM: selftests: Add guest_sbi_probe_extension
-0ba9e45b | 2023-12-20 | Andrew Jones | RISC-V: KVM: selftests: Move sbi_ecall to processor.c
-c6dc39ec | 2023-12-20 | Andrew Jones | RISC-V: KVM: Implement SBI STA extension
-907e8886 | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add support for SBI STA registers
-e0bbf4c5 | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add support for SBI extension registers
-c9dc3bd2 | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add SBI STA info to vcpu_arch
-6a046d90 | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add steal-update vcpu request
-94d9492b | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add SBI STA extension skeleton
-c4c858ba | 2023-12-20 | Andrew Jones | RISC-V: paravirt: Implement steal-time support
-79a54f4a | 2023-12-20 | Andrew Jones | RISC-V: Add SBI STA extension definitions
-374c8bf3 | 2023-12-20 | Andrew Jones | RISC-V: paravirt: Add skeleton for pv-time support
-fd45228f | 2023-12-13 | Andrew Jones | KVM: riscv: selftests: Add RISCV_SBI_EXT_REG
-be470cfb | 2023-12-13 | Andrew Jones | RISC-V: KVM: Make SBI uapi consistent with ISA uapi
-88f01730 | 2023-11-28 | Anup Patel | KVM: riscv: selftests: Generate ISA extension reg_list using macros
-809f65d8 | 2023-10-19 | Thomas Huth | KVM: selftests: Use TAP in the steal_time test
-e499d838 | 2023-09-20 | Andrew Jones | KVM: riscv: selftests: get-reg-list print_reg should never fail
-3e8d0e67 | 2023-08-17 | Andrew Jones | KVM: selftests: Add array order helpers to riscv get-reg-list
-95be4472 | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Switch to use macro from csr.h
-8e663349 | 2024-01-22 | Haibo Xu | tools: riscv: Add header file vdso/processor.h
-0c27522b | 2024-01-22 | Haibo Xu | tools: riscv: Add header file csr.h
-f4e9f973 | 2024-11-08 | Charlie Jenkins | riscv: Fix default misaligned access trap
-f1b928a4 | 2025-12-06 | Eric Biggers | lib/crypto: riscv: Depend on RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
-fb66e8d1 | 2025-03-04 | Andrew Jones | Documentation/kernel-parameters: Add riscv unaligned speed parameters
-a7982e94 | 2025-03-04 | Andrew Jones | riscv: Add parameter for skipping access speed tests
-1344dfe9 | 2025-03-04 | Andrew Jones | riscv: Fix set up of vector cpu hotplug callback
-58957838 | 2025-03-04 | Andrew Jones | riscv: Fix set up of cpu hotplug callbacks
-751be7c0 | 2025-03-04 | Andrew Jones | riscv: Change check_unaligned_access_speed_all_cpus to void
-aff7b549 | 2025-03-04 | Andrew Jones | riscv: Fix check_unaligned_access_all_cpus
-9844c618 | 2025-03-04 | Andrew Jones | riscv: Fix riscv_online_cpu_vec
-edc59fce | 2025-03-04 | Andrew Jones | riscv: Annotate unaligned access init functions
-a13e98b0 | 2024-10-17 | Jesse Taube | RISC-V: hwprobe: Document unaligned vector perf key
-7f2c8f07 | 2024-10-17 | Jesse Taube | RISC-V: Report vector unaligned access speed hwprobe
-096dc32f | 2024-10-17 | Jesse Taube | RISC-V: Detect unaligned vector accesses supported
-46bac190 | 2024-10-17 | Jesse Taube | RISC-V: Replace RISCV_MISALIGNED with RISCV_SCALAR_MISALIGNED
-c4f0c400 | 2024-10-17 | Jesse Taube | RISC-V: Scalar unaligned access emulated on hotplug CPUs
-5153997f | 2024-10-17 | Jesse Taube | RISC-V: Check scalar unaligned access on all CPUs
-06c27bb5 | 2024-08-14 | Samuel Holland | riscv: misaligned: Restrict user access to kernel memory
-2de90f00 | 2024-08-09 | Evan Green | RISC-V: hwprobe: Add SCALAR to misaligned perf defines
-276d67ea | 2024-08-09 | Evan Green | RISC-V: hwprobe: Add MISALIGNED_PERF key
-f19ab1a2 | 2024-03-17 | Xingyou Chen | riscv: typo in comment for get_f64_reg
-cb3f9f49 | 2024-03-08 | Charlie Jenkins | riscv: Set unaligned access speed at compile time
-c3b14694 | 2024-03-08 | Charlie Jenkins | riscv: Decouple emulated unaligned accesses from access speed
-801b4f8b | 2024-03-08 | Charlie Jenkins | riscv: Only check online cpus for emulated accesses
-35a04067 | 2024-03-08 | Charlie Jenkins | riscv: lib: Introduce has_fast_unaligned_access()
-4814bdcb | 2024-02-12 | Eric Biggers | crypto: riscv - add vector crypto accelerated AES-CBC-CTS
-f7f7388e | 2024-02-06 | Clément Léger | riscv: misaligned: remove CONFIG_RISCV_M_MODE specific code
-298ee403 | 2024-01-08 | Charlie Jenkins | kunit: Add tests for csum_ipv6_magic and ip_fast_csum
-13a04389 | 2024-01-08 | Charlie Jenkins | riscv: Add checksum library
-563d0db0 | 2024-01-08 | Charlie Jenkins | riscv: Add checksum header
-1d3e9e16 | 2024-01-08 | Charlie Jenkins | riscv: Add static key for misaligned accesses
-9a7c8669 | 2024-01-08 | Charlie Jenkins | asm-generic: Improve csum_fold
-0f15f7c5 | 2023-12-25 | Jisheng Zhang | riscv: select DCACHE_WORD_ACCESS for efficient unaligned access HW
-de3fecfe | 2023-12-25 | Jisheng Zhang | riscv: introduce RISCV_EFFICIENT_UNALIGNED_ACCESS
-cfe4a8ea | 2023-11-23 | Ben Dooks | riscv; fix __user annotation in save_v_state()
-680200b3 | 2023-11-23 | Ben Dooks | riscv: fix __user annotation in traps_misaligned.c
-66be17de | 2023-11-06 | Evan Green | RISC-V: Show accurate per-hart isa in /proc/cpuinfo
-2250e509 | 2026-02-02 | Chen Pei | Revert "riscv:uprobe: fix flush_icache to ensure that instructions are refreshed when switching to user mode"
-6fd8b07d | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated SM4
-e71fefdc | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated SM3
-3accb695 | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated SHA-{512,384}
-35179420 | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated SHA-{256,224}
-829267e9 | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated GHASH
-754a7e98 | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated ChaCha20
-0c7f75e6 | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated AES-{ECB,CBC,CTR,XTS}
-2099f301 | 2024-01-21 | Heiko Stuebner | RISC-V: hook new crypto subdir into build-system
-8b319967 | 2024-01-21 | Eric Biggers | RISC-V: add TOOLCHAIN_HAS_VECTOR_CRYPTO
-719807d0 | 2024-01-21 | Heiko Stuebner | RISC-V: add helper function to read the vector VLEN
-56a712a3 | 2023-10-12 | Ian Rogers | perf pmu: Lazily compute default config
-ccf4a439 | 2023-10-12 | Ian Rogers | perf pmu-events: Remember the perf_events_map for a PMU
-1e3bf280 | 2023-10-12 | Ian Rogers | perf pmu: Const-ify perf_pmu__config_terms
-23610c8b | 2023-10-12 | Ian Rogers | perf pmu: Const-ify file APIs
-64dd924a | 2023-10-12 | Ian Rogers | perf arm-spe: Move PMU initialization from default config code
-737a87e4 | 2023-10-12 | Ian Rogers | perf intel-pt: Move PMU initialization from default config code
-931f14b0 | 2023-10-12 | Ian Rogers | perf pmu: Rename perf_pmu__get_default_config to perf_pmu__arch_init
-5431483e | 2023-09-24 | Ian Rogers | perf pmus: Make PMU alias name loading lazy
-17bb7cf6 | 2023-09-01 | Ian Rogers | perf parse-events: Introduce 'struct parse_events_terms'
-b1310cba | 2023-09-01 | Ian Rogers | perf parse-events: Copy fewer term lists
-b96284f9 | 2023-09-01 | Ian Rogers | perf parse-events: Avoid enum casts
-35727e33 | 2023-09-01 | Ian Rogers | perf parse-events: Tidy up str parameter
-ce655dd5 | 2023-09-01 | Ian Rogers | perf parse-events: Remove unnecessary __maybe_unused
-13d1ae81 | 2024-04-22 | Shenlin Liang | perf kvm/riscv: Port perf kvm stat to RISC-V
-23dbcebc | 2024-04-22 | Shenlin Liang | RISCV: KVM: add tracepoints for entry and exit events
-efa6cbcb | 2024-06-21 | Huaming | defconfig:th1520: enable cma config
-70400a2e | 2024-09-06 | Guo Ren | riscv: mm: Add support for Svinval extension
-6ddd0e42 | 2024-09-04 | Guo Ren | riscv: Add ACLINT SSWI support
-12318968 | 2024-07-29 | forain | drm: Fix HDMI hot-plug problem
-026a8f84 | 2024-07-25 | Hao Li | gpu/drm: hdmi: Add hdmi debounce to enhance hdmi plugin/out stable
-6d7aa7ad | 2024-07-21 | David Li | audio: th1520: fixup compile warning of i2s driver
-5545f027 | 2024-07-12 | David Li | dmaengine: dw-axi-dmac: Add support for Xuantie TH1520 DMA
-cd24cf6f | 2024-07-04 | Chen Pei | arch:rsicv:select ARCH_HAS_DMA_WRITE_COMBINE
-2d9437a2 | 2024-07-01 | Xiangyi Zeng | drivers: pinctrl: correct th1520 audio i2c1 bit mapping table
-e8e09a24 | 2024-06-30 | Huaming | driver:padctrl:correct th1520 gpio_1 24/25 cfg
-322a8e82 | 2024-07-04 | Xiangyi Zeng | dts: th1520: add adc vref-supply regulator
-9bef5562 | 2024-07-04 | Xiangyi Zeng | dts: th1520: add cpu thermal node and device thermal node
-e4f20517 | 2024-07-04 | Xiangyi Zeng | drivers: event: add macro definition to control SW_PANIC event
-76f8f541 | 2024-06-28 | David Li | audio: th1520: enable soundcard feature
-3d3d6ed8 | 2024-06-27 | David Li | audio: th1520: support audiosys pinctrl feature
-cb00f962 | 2024-06-26 | Xiangyi Zeng | dts: th1520: fix interrupt number config error in dts
-3b996522 | 2024-06-24 | forain | DPU: add DPU driver for Lichee-Pi-4A board
-173ea821 | 2024-06-23 | tingming | dts: th1520: add npu device node
-6efaaf64 | 2024-06-21 | David Li | codec: audio: add codec driver for Lichee-Pi-4A board
-eee5bd7f | 2024-06-20 | Chen Pei | riscv: vector: Fix the boot issue compiled using xuantie-toolchain or upstream-toolchain
-3531cdf3 | 2024-06-19 | Esther Z | drivers: cpufreq: add cpufreq driver.
-a6c9526a | 2024-06-18 | Esther Z | riscv: dts: Introduce lichee-pi-4a fixed regulator support.
-2e542bb2 | 2024-06-17 | zhangye | Enable XUANTIE ISA for memcpy performance
-edcb9edb | 2024-03-27 | Chen Pei | riscv: build: Support compiling kernel using Xuantie toolchain
-442725c6 | 2024-06-17 | David Li | i2s: remove debug message
-e47885f8 | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the aon gpio range configuration error
-52510caa | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix spi/qspi1 cs pin duplicate configuration error
-7791afcf | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the gpio range configuration error
-b4ba84f0 | 2024-06-16 | Esther Z | drivers: regulator: add th1520 AON virtual regulator control support.
-8333e86b | 2024-06-16 | Esther Z | dt-bindings: add AON resource id headfile
-ccb4aa58 | 2024-06-16 | Esther Z | drivers: pmdomain: support th1520 Power domain control.
-5aa4bff5 | 2024-06-15 | David Li | i2s: add i2s driver for XuanTie TH1520 SoC
-ea90098b | 2024-06-15 | David Li | configs: xuantie: correct definition of SoC Architecture
-4370b518 | 2024-06-11 | lst | i2c: designware: add support for hcnt/lcnt got from dt
-6ea7c193 | 2024-06-06 | Xiangyi Zeng | riscv:dts:thead: Add TH1520 event and watchdog device node
-fff99582 | 2024-06-06 | Xiangyi Zeng | dt-bindings:wdt: Add Documentation for THEAD TH1520 pmic watchdog
-51a3fdd9 | 2024-06-06 | Xiangyi Zeng | drivers/watchdog: Add THEAD TH1520 pmic watchdog driver
-11e7141a | 2024-06-06 | Xiangyi Zeng | dt-bindings:event: Add Documentation for THEAD TH1520 event driver
-bd0149be | 2024-06-06 | Xiangyi Zeng | drivers/soc/event: Add THEAD TH1520 event driver
-f690f65b | 2024-06-05 | xianbing Zhu | net:stmmac: increase timeout for dma reset
-1c5f00ee | 2024-06-05 | xianbing Zhu | stmmac:dwmac-thead: add support for suspend/resume feature
-68ff26db | 2024-06-04 | xianbing Zhu | net:dwmac-thead: dd ptp clk set and enable
-9dc7efec | 2024-06-05 | Esther Z | configs: Enable th1520 mailbox.
-fc91cd65 | 2021-08-10 | fugang.duan | firmware: thead: c910_aon: add th1520 Aon protocol driver
-0d0d5615 | 2024-06-04 | xianbing Zhu | mmc:sdhci-of-dwcmshc: th1520 add delay line in different mode and sdio rxclk delay
-6e2b76c7 | 2024-06-03 | xianbing Zhu | mmc:sdhci-of-dwcmshc: th1520 larger tuning max loop count to 128
-7d04d396 | 2024-05-31 | xianbing Zhu | dts: th1520: enable sdio1 for wifi card in lichee-pi-4a
-f3f0dd88 | 2024-05-31 | xianbing Zhu | mmc:sdhci-of-dwcmshc: th1520 sdhci add fix io voltage 1v8
-632e0c09 | 2024-05-30 | xianbing Zhu | mmc:sdhci-of-dwcmshc: th1520 resolve accss rpmb error in hs400
-c2ee8431 | 2024-05-30 | Xiangyi Zeng | drivers/dmac: add pm suspend/resume for dma driver
-8885fa99 | 2023-08-21 | David Li | audio: th1520: add dma chan str for dmaengine
-020ca59b | 2024-05-30 | Xiangyi Zeng | riscv: dts: thead: Add THEAD TH1520 dmac1 and dmac2 device node
-545a54e6 | 2023-08-22 | sanyi | STR: fix pca953x resume bug
-260acd90 | 2024-05-28 | Xiangyi Zeng | drivers/iio/adc: add sysfs_remove_file when adc driver removed
-36e4816b | 2024-05-27 | Xiangyi Zeng | drivers/pvt: add mr75203 driver pm feature and correct temperature coefficient
-736997ff | 2024-05-27 | Xiangyi Zeng | riscv: dts: thead: Add THEAD TH1520 SPI/QSPI device node
-f14ed93b | 2024-05-27 | Xiangyi Zeng | dt-bindings: spi/qspi: Add Documentation for THEAD TH1520 SPI/QSPI
-5d5c7da2 | 2024-05-27 | Xiangyi Zeng | drivers/spi: Add THEAD TH1520 QSPI driver
-d9fd01f7 | 2024-05-19 | Wei Fu | riscv: dts: thead: Add XuanTie TH1520 Mailbox device node
-a4da68bd | 2024-05-17 | Fugang Duan | mailbox: add XuanTie TH1520 Mailbox IPC driver
-45febcf5 | 2024-05-19 | Wei Fu | dt-bindings: mailbox: Add a binding file for XuanTie TH1520 Mailbox
-733807e3 | 2024-05-17 | Xiangyi Zeng | dt-bindings: adc: Add Documentation for THEAD TH1520 ADC
-3963eaae | 2024-05-17 | Xiangyi Zeng | riscv: dts: thead: Add THEAD TH1520 ADC device node
-18c4497b | 2024-05-17 | Xiangyi Zeng | drivers/iio/adc: Add THEAD TH1520 ADC driver
-51c329d2 | 2024-06-29 | Chen Pei | riscv: ptrace: Fix ptrace using uninitialized riscv_v_vsize
-ec633acf | 2024-03-18 | Heiko Stuebner | T-Head C9xx cores implement an older version (0.7.1) of the vector specification.
+0698c850 | 2026-12-02 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration
+bc3b186a | 2026-12-02 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()
+9de0f2c3 | 2026-12-02 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()
+a216a86e | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable DesignWare PCIe PMU module
+8960b88b | 2026-11-04 | Dong Yan | perf/dwc_pcie: Clear lane event bitmap before group validation
+5a52db5e | 2025-09-23 | Ilkka Koskinen | perf/dwc_pcie: Fix use of uninitialized variable
+5b694f73 | 2025-08-28 | Ilkka Koskinen | perf/dwc_pcie: Support counting multiple lane events in parallel
+5e920822 | 2025-02-21 | Manivannan Sadhasivam | perf/dwc_pcie: Move common DWC struct definitions to 'pcie-dwc.h'
+9dea734d | 2025-02-20 | Yunhui Cui | perf/dwc_pcie: fix duplicate pci_dev devices
+5b3bbfe1 | 2025-02-20 | Yunhui Cui | perf/dwc_pcie: fix some unreleased resources
+ff1b6104 | 2024-12-09 | Bjorn Helgaas | perf/dwc_pcie: Qualify RAS DES VSEC Capability by Vendor, Revision
+54177bd6 | 2024-12-05 | Ilkka Koskinen | perf/dwc_pcie: Fix the event numbers
+49bc5b69 | 2024-10-08 | Ilkka Koskinen | perf/dwc_pcie: Fix typos in event names
+6b489265 | 2024-10-08 | Ilkka Koskinen | perf/dwc_pcie: Add support for Ampere SoCs
+099fbf98 | 2024-10-16 | Ilkka Koskinen | perf/dwc_pcie: Convert the events with mixed case to lowercase
+58d5b183 | 2024-09-19 | Yunhui Cui | drivers perf: remove unused field pmu_node
+4ffda644 | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Add support for QCOM vendor devices
+04096707 | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Always register for PCIe bus notifier
+a31b986e | 2024-08-16 | Krishna chaitanya chundru | perf/dwc_pcie: Fix registration issue in multi PCIe controller instances
+f21b4b11 | 2024-04-03 | Dawei Li | perf/dwc_pcie: Avoid placing cpumask on the stack
+acceee76 | 2026-11-24 | Mark Rutland | cpumask: add cpumask_any_and_but()
+d36c05e5 | 2023-12-08 | Shuai Xue | drivers/perf: add DesignWare PCIe PMU driver
+54a2f66b | 2023-12-08 | Shuai Xue | PCI: Move pci_clear_and_set_dword() helper to PCI header
+795f6295 | 2023-12-08 | Shuai Xue | PCI: Add Alibaba Vendor ID to linux/pci_ids.h
+2d263e34 | 2023-12-08 | Shuai Xue | docs: perf: Add description for Synopsys DesignWare PCIe PMU driver
+13f5e9f5 | 2026-11-24 | Chen Pei | riscv: rvck_defconfig: Enable XUANTIE NTrace driver
+1443f4e1 | 2026-11-16 | Chen Pei | perf: Document XUANTIE NTrace
+18d26668 | 2026-11-16 | Chen Pei | perf: riscv: Add XUANTIE NTrace recording support
+e7aadd0c | 2026-11-16 | Chen Pei | perf: Add XUANTIE NTrace auxtrace support
+37924fb3 | 2026-11-16 | Chen Pei | perf: xuantie-ntrace: Add program flow decoding and output
+cb8baa4d | 2026-11-16 | Chen Pei | perf: xuantie-ntrace: Add instruction access and history accounting
+77c924f8 | 2026-11-16 | Chen Pei | perf: Add XUANTIE NTrace MSEO/MDO message decoding
+fa53f329 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add IOMMU DMA sink buffer
+6234a8df | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add ACPI enumeration
+f0553ac5 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add sysfs session commit trigger
+780df8fc | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add PMU and perf AUX integration
+e293f808 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add instruction filter control
+b2eba953 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add funnel support
+7c4eea5a | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder configuration
+04fb2f5f | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder optional capability probing
+5d553a9e | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add trace encoder identification
+032c0523 | 2026-11-16 | Chen Pei | drivers/hwtracing: xuantie-ntrace: Add RAM sink support
+4dc61f8a | 2026-11-16 | Chen Pei | drivers/hwtracing: Add XUANTIE NTrace component framework
+69d88fb3 | 2026-11-13 | Chen Pei | dt-bindings: riscv: ntrace: Add XUANTIE NTrace component bindings
+ecdff793 | 2024-12-17 | Valentina Fernandez | riscv: export __cpuid_to_hartid_map
+61098522 | 2024-03-11 | Tiezhu Yang | objtool/LoongArch: Implement instruction decoder
+a5472987 | 2026-08-10 | Chen Pei | perf vendor events riscv: Add XUANTIE C950 JSON file
+e8b6215b | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable Xuange PMU modules
+1f7491f1 | 2026-11-25 | Dong Yan | docs: perf: document Xuange PCIe BMU PMU
+b959ce81 | 2026-11-25 | Dong Yan | drivers/perf: add Xuange PCIe BMU PMU support
+76dc74f7 | 2026-11-25 | Dong Yan | MAINTAINERS: add Xuange CPM and DDR PMU drivers
+423778ee | 2026-11-25 | Dong Yan | drivers/perf: add Xuange DDR PMU support
+d5205ef7 | 2026-11-25 | Dong Yan | docs: perf: document Xuange DDR PMU
+759bfd4f | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange DDR PMU
+23ca886e | 2026-11-25 | Dong Yan | drivers/perf: add Xuange CPM PMU support
+92eb1d21 | 2026-11-25 | Dong Yan | docs: perf: document Xuange CPM PMU
+81bc4004 | 2026-11-25 | Dong Yan | dt-bindings: perf: add Xuange CPM PMU
+35522fbc | 2026-11-25 | Dong Yan | dt-bindings: vendor-prefixes: Add Xuange
+6dc434bb | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: separate device tree nodes with empty lines
+5177cf53 | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: fix UART pinctrl on Melon Pi and EVB
+5bfa6525 | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: enable second GMAC on Melon Pi
+243ab884 | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: drop unused sensor VCLK pin configs
+edfddea5 | 2026-10-29 | Zhiguo Zhu | riscv: dts: zhihe: add A210 GPIO ranges
+dcf1a17e | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: specify A210 Zicbop block size
+a29f51f4 | 2026-10-23 | Zhiguo Zhu | pinctrl: zhihe: accept persistent GPIO state on A210
+f3747d7b | 2023-12-15 | Emil Renner Berthing | dt-bindings: gpio: dwapb: allow gpio-ranges
+e67a4d0d | 2023-10-29 | Daniel Henrique Barboza | dt-bindings: riscv: Document cbop-block-size
+ee8964c4 | 2026-10-22 | Zhiguo Zhu | riscv: rvck_defconfig: enable ZhiHe A210 USB drivers
+8329f4c8 | 2026-10-22 | Zhiguo Zhu | riscv: dts: zhihe: add Melon Pi USB power and Type-C support
+03455006 | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 USB support
+74f44165 | 2026-11-03 | Zhiguo Zhu | usb: dwc3: zhihe: add A210 DWC3 glue driver
+ca68439c | 2026-11-03 | Zhiguo Zhu | dt-bindings: usb: zhihe: add A210 DWC3 wrapper
+5eac11d0 | 2026-08-18 | Zhiguo Zhu | usb: dwc2: add ZhiHe A210 support
+a8bfa0dc | 2026-08-18 | Zhiguo Zhu | dt-bindings: usb: dwc2: add ZhiHe A210
+df6fef0b | 2026-08-18 | Zhiguo Zhu | phy: zhihe: add A210 USB 3.1 PHY driver
+7b18e121 | 2026-08-18 | Zhiguo Zhu | phy: zhihe: add A210 USB 2.0 PHY driver
+336376eb | 2026-08-18 | Zhiguo Zhu | dt-bindings: phy: zhihe: add A210 USB PHYs
+2a55be70 | 2026-11-16 | Zhiguo Zhu | clk: zhihe: expose A210 USB registers through syscon
+0b9b7752 | 2026-07-18 | Pengpeng Hou | RISC-V: KVM: Reject overlapping AIA IMSIC address fields
+1d93fd1d | 2026-07-28 | Yicong Yang | RISC-V: KVM: Use try_cmpxchg for IMSIC MRIF RMW
+580ad5d8 | 2026-01-27 | Jiakai Xu | RISC-V: KVM: Skip IMSIC update if vCPU IMSIC state is not initialized
+44f05f4c | 2026-02-26 | Jiakai Xu | RISC-V: KVM: Fix null pointer dereference in kvm_riscv_vcpu_aia_rmw_topei()
+5e9c9156 | 2026-03-04 | Jiakai Xu | RISC-V: KVM: Fix potential UAF in kvm_riscv_aia_imsic_has_attr()
+3053d85a | 2026-03-02 | Jiakai Xu | RISC-V: KVM: Fix use-after-free in kvm_riscv_aia_aplic_has_attr()
+45276ad0 | 2026-07-13 | Vivian Wang | mm/sparse-vmemmap: flush_cache_vmap() after hotplugging vmemmap
+98b95561 | 2026-10-09 | ZhenXing Zhu | riscv: mm: Make mark_new_valid_map() stuff depend on 64BIT && MMU
+fc897c2b | 2026-03-03 | Vivian Wang | riscv: mm: Unconditionally sfence.vma for spurious fault
+fbf2cce7 | 2026-10-09 | ZhenXing Zhu | riscv: mm: Use the bitmap API for new_valid_map_cpus
+fa9e53b6 | 2026-10-09 | ZhenXing Zhu | riscv: mm: Rename new_vmalloc into new_valid_map_cpus
+f71e4d88 | 2026-03-03 | Vivian Wang | riscv: kfence: Call mark_new_valid_map() for kfence_unprotect()
+58c8546a | 2026-03-03 | Vivian Wang | riscv: mm: Extract helper mark_new_valid_map()
+9eb3358c | 2025-01-03 | Clément Léger | riscv: use local label names instead of global ones in assembly
+5bf78aad | 2026-09-17 | ZhenXing Zhu | irqchip: thead-c900-aclint-sswi: Fixup riscv_ipi_set_virq_range() conflict
+0eda2b04 | 2024-05-22 | Palmer Dabbelt | irqchip: riscv-imsic: Fixup riscv_ipi_set_virq_range() conflict
+70928d2a | 2024-03-26 | Samuel Holland | riscv: mm: Always use an ASID to flush mm contexts
+dcf98aff | 2024-03-26 | Samuel Holland | riscv: mm: Preserve global TLB entries when switching contexts
+40b7a643 | 2024-03-26 | Samuel Holland | riscv: mm: Make asid_bits a local variable
+561cd062 | 2024-03-26 | Samuel Holland | riscv: mm: Use a fixed layout for the MM context ID
+6f330ae8 | 2024-03-26 | Samuel Holland | riscv: mm: Introduce cntx2asid/cntx2version helper macros
+88800f2c | 2024-03-26 | Samuel Holland | riscv: Avoid TLB flush loops when affected by SiFive CIP-1200
+0e612eb6 | 2024-03-26 | Samuel Holland | riscv: mm: Combine the SMP and UP TLB flush code
+63392b9e | 2024-03-26 | Samuel Holland | riscv: Only send remote fences when some other CPU is online
+167b864f | 2024-03-26 | Samuel Holland | riscv: mm: Broadcast kernel TLB flushes only when needed
+97fbbe5f | 2024-03-26 | Samuel Holland | riscv: Use IPIs for remote cache/TLB flushes by default
+e9bb35e8 | 2024-03-26 | Samuel Holland | riscv: Factor out page table TLB synchronization
+a2ad68c3 | 2024-03-26 | Samuel Holland | riscv: Flush the instruction cache during SMP bringup
+38ec2c1a | 2026-08-11 | ZhenXing Zhu | riscv: dts: thead: add TH1520 ACLINT SSWI interrupt-controller node
+c823ea50 | 2026-08-11 | ZhenXing Zhu | Revert "riscv: Add ACLINT SSWI support"
+2d09fa47 | 2025-10-20 | Vivian Wang | riscv: tests: Make RISCV_KPROBES_KUNIT tristate
+c97dbd8d | 2025-05-13 | Nam Cao | riscv: Add kprobes KUnit test
+2dfb8c7a | 2023-11-01 | Charlie Jenkins | riscv: Add tests for riscv module loading
+d2ac5d92 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_ITYPE_IMM
+96f0bfb3 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_UTYPE_IMM
+8dd585d2 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_RD_REG
+26ae1d29 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RVC_EXTRACT_BTYPE_IMM
+22511b68 | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RVC_EXTRACT_C2_RS1_REG
+ec7757cc | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RVC_EXTRACT_JTYPE_IMM
+e54297cc | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_BTYPE_IMM
+998c70df | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_RS1_REG
+7ef134ad | 2025-05-11 | Nam Cao | riscv: kprobes: Remove duplication of RV_EXTRACT_JTYPE_IMM
+cfc76ab6 | 2025-05-11 | Nam Cao | riscv: kprobes: Move branch_funct3 to insn.h
+b15f54d9 | 2025-05-11 | Nam Cao | riscv: kprobes: Move branch_rs2_idx to insn.h
+82ecb66f | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: disable unused A210 UARTs by default
+05e2a043 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: enable GPIO controllers on A210 boards
+8c4cbdc2 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 SPI controllers
+e605946e | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 I2C controllers
+14ad81e9 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 DW APB timers
+266a3f53 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 GPIO controllers
+e4d97b15 | 2026-09-21 | Zhiguo Zhu | riscv: dts: zhihe: add A210 DMA controllers
+d059d0e0 | 2026-09-21 | Zhiguo Zhu | dmaengine: dw-axi-dmac: add ZhiHe A210 support
+31ce457a | 2026-09-21 | Zhiguo Zhu | dt-bindings: dma: snps,dw-axi-dmac: add ZhiHe A210
+b6fb4c31 | 2026-09-30 | Zhiguo Zhu | riscv: dts: zhihe: rename A210 board to Melon Pi
+31edbee5 | 2026-09-30 | Zhiguo Zhu | dt-bindings: riscv: zhihe: rename A210 board to Melon Pi
+69fe232c | 2026-09-12 | ZhenXing Zhu | firmware: thead: th1520_event: make stubs static inline
+6df58817 | 2026-08-31 | Zhiguo Zhu | riscv: rvck_defconfig: enable ZhiHe A210 drivers as modules
+80605b8a | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 power domains
+31fa9d35 | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 AON subsystem
+5c9656be | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 pinctrl
+d8373195 | 2026-08-18 | Zhiguo Zhu | pmdomain: zhihe: add A210 power domain support
+34cf5c63 | 2026-08-27 | Zhiguo Zhu | dt-bindings: power: zhihe: add A210 power domains
+646ac694 | 2026-08-27 | Zhiguo Zhu | dt-bindings: clock: zhihe: add A210 CCU
+50eb8192 | 2026-08-18 | Zhiguo Zhu | regulator: zhihe: add A210 AON regulator driver
+6a901160 | 2026-08-18 | Zhiguo Zhu | firmware: zhihe: add A210 AON subsystem driver
+2343f214 | 2026-08-18 | Zhiguo Zhu | mailbox: zhihe: add A210 mailbox controller driver
+97cb408f | 2026-08-27 | Zhiguo Zhu | dt-bindings: regulator: zhihe: add A210 AON regulator
+eade21d4 | 2026-08-27 | Zhiguo Zhu | dt-bindings: mailbox: zhihe: add A210 mailbox controller
+5ed4e0f6 | 2026-08-27 | Zhiguo Zhu | dt-bindings: firmware: zhihe: add A210 AON subsystem
+bd129e83 | 2026-08-18 | Zhiguo Zhu | pinctrl: zhihe: add A210 pinctrl driver
+25bae8cf | 2026-08-18 | Zhiguo Zhu | dt-bindings: pinctrl: zhihe: add A210 pinctrl
+c6511836 | 2026-08-18 | Zhiguo Zhu | riscv: dts: zhihe: add A210 Ethernet controllers
+60c2c00d | 2026-08-18 | Zhiguo Zhu | net: stmmac: add ZhiHe A210 DWMAC glue layer
+65bd6159 | 2026-08-18 | Zhiguo Zhu | dt-bindings: net: zhihe: add A210 DWMAC
+6fa81b88 | 2026-08-20 | Zhiguo Zhu | dt-bindings: mfd: syscon: add ZhiHe A210 GMAC syscon
+f32ee81a | 2026-08-13 | Zhiguo Zhu | riscv: rvck_defconfig: enable ZhiHe A210 support
+04ad3e5d | 2026-08-13 | Zhiguo Zhu | riscv: dts: add ZhiHe A210 device tree support
+fd94f967 | 2026-08-13 | Zhiguo Zhu | irqchip/sifive-plic: add ZhiHe A210 PLIC support
+2fc469f5 | 2026-08-11 | Zhiguo Zhu | mmc: sdhci-of-dwcmshc: add ZhiHe A210 support
+01e79abb | 2026-08-13 | Zhiguo Zhu | reset: zhihe: add A210 reset controller driver
+d05d5c95 | 2026-08-13 | Zhiguo Zhu | clk: zhihe: add A210 clock controller driver
+37537cde | 2026-08-13 | Zhiguo Zhu | riscv: add Kconfig option for ZHIHE SoC family
+0b23de9a | 2026-08-13 | Zhiguo Zhu | dt-bindings: interrupt-controller: sifive,plic: add ZhiHe A210
+5203952b | 2026-08-11 | Zhiguo Zhu | dt-bindings: mmc: snps,dwcmshc: add ZhiHe A210
+0be961ea | 2026-08-13 | Zhiguo Zhu | dt-bindings: reset: zhihe: add reset controller for A210
+ae4b093c | 2026-08-13 | Zhiguo Zhu | dt-bindings: clock: zhihe: add clock controller for A210
+11a4272f | 2026-08-13 | Zhiguo Zhu | dt-bindings: riscv: zhihe: Add A210 evaluation board
+fe166a97 | 2026-08-13 | Zhiguo Zhu | dt-bindings: vendor-prefixes: add ZhiHe
+55499ac6 | 2024-05-10 | Andy Chiu | riscv: vector: adjust minimum Vector requirement to ZVE32X
+b3909b0c | 2025-09-19 | Han Gao | riscv: dts: thead: add xtheadvector to the th1520 devicetree
+d286601d | 2025-11-19 | Sergey Matyukevich | riscv: dts: allwinner: d1: fix vlenb property
+d7e940d0 | 2025-10-18 | Paul Walmsley | riscv: cpufeature: avoid uninitialized variable in has_thead_homogeneous_vlenb()
+ad6be760 | 2025-05-23 | Han Gao | riscv: vector: Fix context save/restore with xtheadvector
+b3f15cd4 | 2024-11-13 | Charlie Jenkins | selftests: riscv: Support xtheadvector in vector tests
+1fe2946e | 2024-11-13 | Charlie Jenkins | selftests: riscv: Fix vector tests
+dc3c0fd2 | 2024-11-13 | Charlie Jenkins | riscv: hwprobe: Document thead vendor extensions and xtheadvector extension
+8bc92dc6 | 2024-11-13 | Charlie Jenkins | riscv: vector: Support xtheadvector save/restore
+baef2461 | 2024-11-13 | Charlie Jenkins | riscv: Add xtheadvector instruction definitions
+9baab9f7 | 2024-11-13 | Charlie Jenkins | riscv: csr: Add CSR encodings for CSR_VXRM/CSR_VXSAT
+776e4aab | 2024-11-13 | Heiko Stuebner | RISC-V: define the elements of the VCSR vector CSR
+2eb2755b | 2024-11-13 | Charlie Jenkins | riscv: vector: Use vlenb from DT for thead
+bcf3a791 | 2024-11-13 | Charlie Jenkins | riscv: Add thead and xtheadvector as a vendor extension
+198b6745 | 2024-11-13 | Charlie Jenkins | riscv: dts: allwinner: Add xtheadvector to the D1/D1s devicetree
+5f91392b | 2024-11-13 | Charlie Jenkins | dt-bindings: cpus: add a thead vlen register length property
+0ad15a46 | 2024-11-13 | Charlie Jenkins | dt-bindings: riscv: Add xtheadvector ISA extension description
+4d1cb9f4 | 2023-10-09 | Conor Dooley | riscv: dts: allwinner: convert isa detection to new properties
+367a5c88 | 2026-07-29 | ZhenXing Zhu | Revert "T-Head C9xx cores implement an older version (0.7.1) of the vector specification."
+1cd6edab | 2026-07-29 | ZhenXing Zhu | Revert "riscv: xtheadvector: enable vector function"
+830b9ec2 | 2026-07-29 | ZhenXing Zhu | Revert "xtheadvector: fix it used as v-ext when hwprobe is used"
+cb25bc8c | 2026-07-29 | ZhenXing Zhu | Revert "fix: riscv: xtheadvector: fix setup_v_vsize"
+0a595264 | 2024-01-03 | Leonardo Bras | riscv: Introduce set_compat_task() in asm/compat.h
+88fcaef8 | 2024-01-03 | Leonardo Bras | riscv: Introduce is_compat_thread() into compat.h
+e6f66193 | 2024-01-03 | Leonardo Bras | riscv: add compile-time test into is_compat_task()
+58f92141 | 2024-01-03 | Leonardo Bras | riscv: Replace direct thread flag check with is_compat_task()
+1a960215 | 2024-10-16 | Samuel Holland | KVM: riscv: selftests: Add Smnpm and Ssnpm to get-reg-list test
+b3ae108e | 2024-10-16 | Samuel Holland | riscv: selftests: Add a pointer masking test
+29174653 | 2024-10-16 | Samuel Holland | riscv: Allow ptrace control of the tagged address ABI
+74d4b12b | 2024-10-16 | Samuel Holland | riscv: Add support for the tagged address ABI
+0f1931a6 | 2024-10-16 | Samuel Holland | riscv: Add support for userspace pointer masking
+f8bdc0d6 | 2024-10-16 | Samuel Holland | riscv: Add CSR definitions for pointer masking
+7afc36d5 | 2026-04-04 | Charlie Jenkins | selftests: riscv: Add license to cfi selftest
+6934337a | 2026-04-04 | Paul Walmsley | prctl: cfi: change the branch landing pad prctl()s to be more descriptive
+579c7c2f | 2026-04-04 | Zong Li | riscv: cfi: clear CFI lock status in start_thread()
+c2aeaa9b | 2026-04-04 | Paul Walmsley | riscv: ptrace: cfi: expand "SS" references to "shadow stack" in uapi headers
+0476f614 | 2026-04-04 | Paul Walmsley | prctl: rename branch landing pad implementation functions to be more explicit
+d16507bb | 2026-04-04 | Paul Walmsley | riscv: ptrace: expand "LP" references to "branch landing pads" in uapi headers
+592c4c9d | 2026-04-04 | Paul Walmsley | riscv: ptrace: cfi: fix "PRACE" typo in uapi header
+66187136 | 2026-04-02 | Paul Walmsley | riscv: use _BITUL macro rather than BIT() in ptrace uapi and kselftests
+693a7a01 | 2026-01-25 | Deepak Gupta | kselftest/riscv: add kselftest for user mode CFI
+4f04aeb8 | 2026-01-25 | Deepak Gupta | riscv: add documentation for shadow stack
+e4320149 | 2026-01-25 | Deepak Gupta | riscv: add documentation for landing pad / indirect branch tracking
+a22a9616 | 2026-01-25 | Deepak Gupta | riscv: create a Kconfig fragment for shadow stack and landing pad support
+c717e4bb | 2026-01-25 | Deepak Gupta | arch/riscv: add dual vdso creation logic and select vdso based on hw
+9ea9ddc9 | 2026-01-25 | Jim Shu | arch/riscv: compile vdso with landing pad and shadow stack note
+540cbe2b | 2024-10-16 | Alexandre Ghiti | riscv: Check that vdso does not contain any dynamic relocations
+ccc39ebf | 2026-01-25 | Deepak Gupta | riscv: enable kernel access to shadow stack memory via the FWFT SBI call
+d1132ffd | 2026-01-25 | Deepak Gupta | riscv: add kernel command line option to opt out of user CFI
+4dc5060d | 2026-01-25 | Deepak Gupta | riscv/hwprobe: add zicfilp / zicfiss enumeration in hwprobe
+5bd6e453 | 2026-01-25 | Paul Walmsley | riscv: hwprobe: add support for RISCV_HWPROBE_KEY_IMA_EXT_1
+e4afbeca | 2026-01-25 | Deepak Gupta | riscv/ptrace: expose riscv CFI status and state via ptrace and in core files
+04a59e1c | 2026-01-25 | Deepak Gupta | riscv/kernel: update __show_regs() to print shadow stack register
+7d49832d | 2026-01-25 | Deepak Gupta | riscv/signal: save and restore the shadow stack on a signal
+a08ff4f0 | 2026-01-25 | Deepak Gupta | riscv/traps: Introduce software check exception and uprobe handling
+ecde40bc | 2026-01-25 | Deepak Gupta | riscv: Implement indirect branch tracking prctls
+a439d0fa | 2026-01-25 | Deepak Gupta | prctl: add arch-agnostic prctl()s for indirect branch tracking
+466adc32 | 2024-10-01 | Mark Brown | mman: Add map_shadow_stack() flags
+a9648e96 | 2024-10-01 | Mark Brown | prctl: arch-agnostic prctl for shadow stack
+21dbcfbb | 2026-01-25 | Deepak Gupta | riscv: Implement arch-agnostic shadow stack prctls
+9980b2b4 | 2026-01-25 | Deepak Gupta | riscv/shstk: If needed allocate a new shadow stack on clone
+28b39063 | 2026-01-25 | Deepak Gupta | riscv/mm: Implement map_shadow_stack() syscall
+87bc8fc0 | 2026-01-25 | Deepak Gupta | riscv/mm: update write protect to work on shadow stacks
+2bdb9bd8 | 2026-01-25 | Deepak Gupta | riscv/mm: teach pte_mkwrite to manufacture shadow stack PTEs
+99bd4ef4 | 2026-01-25 | Deepak Gupta | riscv/mm: manufacture shadow stack ptes
+7ff10c9c | 2026-01-25 | Deepak Gupta | riscv/mm: ensure PROT_WRITE leads to VM_READ | VM_WRITE
+39144b46 | 2026-01-25 | Deepak Gupta | riscv: Add usercfi state for task and save/restore of CSR_SSP on trap entry/exit
+e56eb756 | 2026-01-25 | Deepak Gupta | riscv: add Zicfiss / Zicfilp extension CSR and bit definitions
+d884b18d | 2026-01-25 | Deepak Gupta | riscv: zicfiss / zicfilp enumeration
+75c790ab | 2026-01-25 | Deepak Gupta | dt-bindings: riscv: document zicfilp and zicfiss in extensions.yaml
+7e0bbf05 | 2026-01-25 | Deepak Gupta | mm: add VM_SHADOW_STACK definition for riscv
+7c1c03a4 | 2024-04-27 | Masahiro Yamada | kbuild: use $(obj)/ instead of $(src)/ for common pattern rules
+69d9e2a0 | 2024-03-13 | Vladimir Isaev | riscv: hwprobe: do not produce frtace relocation
+6bcb086c | 2025-03-20 | Charlie Jenkins | riscv: entry: Split ret_from_fork() into user and kernel
+4e3d9c34 | 2025-03-20 | Charlie Jenkins | riscv: entry: Convert ret_from_fork() to C
+fa327c03 | 2025-04-11 | Xi Ruoyao | RISC-V: vDSO: Wire up getrandom() vDSO implementation
+679061bf | 2024-08-22 | Christophe Leroy | random: vDSO: add missing c-getrandom-y in Makefile
+48149ed3 | 2025-11-12 | Andy Chiu | riscv: signal: abstract header saving for setup_sigcontext
+98a79578 | 2023-09-14 | Sohil Mehta | arch: Reserve map_shadow_stack() syscall number for all architectures
+8f6a457c | 2026-06-04 | ZhenXing Zhu | soc: thead: adapt AON drivers to new th1520-aon protocol API
+9fc60aa9 | 2026-06-04 | ZhenXing Zhu | drivers/soc/event: Add THEAD TH1520 event driver
+0985cb3e | 2026-06-04 | ZhenXing Zhu | drivers/watchdog: Add THEAD TH1520 pmic watchdog driver
+115c9fd7 | 2026-06-03 | ZhenXing Zhu | riscv: dts: th1520: add watchdog nodes for reboot support
+5c36b54a | 2026-06-03 | ZhenXing Zhu | riscv: th1520: lpi4a: fix fan not spinning
+ca2cd947 | 2026-06-03 | ZhenXing Zhu | riscv: defconfig: th1520: fix DWMAC config symbol for ethernet
+4adf4ef8 | 2024-04-19 | Robin Murphy | dma-mapping: Simplify arch_setup_dma_ops()
+4fa63bcc | 2024-04-19 | Robin Murphy | iommu/dma: Centralise iommu_setup_dma_ops()
+4503aed3 | 2024-04-19 | Robin Murphy | iommu/dma: Make limit checks self-contained
+385b028a | 2024-04-19 | Robin Murphy | dma-mapping: Add helpers for dma_range_map bounds
+5bb7fc0f | 2024-04-19 | Robin Murphy | ACPI/IORT: Handle memory address size limits as limits
+d8eb7e51 | 2024-04-19 | Robin Murphy | OF: Simplify DMA range calculations
+402256be | 2024-04-19 | Robin Murphy | OF: Retire dma-ranges mask workaround
+b07cf009 | 2024-01-22 | Haibo Xu | KVM: selftests: Add CONFIG_64BIT definition for the build
+84a68791 | 2024-06-03 | Andrew Jones | KVM: selftests: Fix RISC-V compilation
+937e6f15 | 2026-05-29 | ZhenXing Zhu | KVM: riscv: selftests: Move sbi definitions to its own header file
+27bdd5e8 | 2026-05-29 | ZhenXing Zhu | Revert "KVM: riscv: selftests: Move sbi definitions to its own header file"
+492ed818 | 2025-06-26 | Michal Wilczynski | riscv: dts: thead: th1520: Add GPU clkgen reset to AON node
+155f48a1 | 2025-03-03 | Michal Wilczynski | reset: thead: Add TH1520 reset controller driver
+ff58558c | 2025-03-03 | Michal Wilczynski | dt-bindings: reset: Add T-HEAD TH1520 SoC Reset Controller
+bda6c388 | 2026-03-12 | ZhenXing Zhu | Revert "dt-bindings: reset: Document th1520 reset control"
+3a677c4d | 2026-03-12 | ZhenXing Zhu | Revert "reset: Add th1520 reset driver support"
+93b066e9 | 2026-03-12 | ZhenXing Zhu | Revert "reset: th1520: to support npu/fce reset feature"
+0e204b8a | 2026-04-20 | ZhenXing Zhu | riscv: dts: thead: Fix aon node for OpenSBI compatibility
+1b1a0948 | 2026-04-17 | ZhenXing Zhu | clk: Kconfig: Restore thead clock driver Kconfig inclusion
+a6d2e569 | 2026-03-12 | ZhenXing Zhu | Revert "riscv:dts:thead: Add TH1520 event and watchdog device node"
+06fd6c51 | 2026-03-12 | ZhenXing Zhu | Revert "i2s: add i2s driver for XuanTie TH1520 SoC"
+89ba0e82 | 2026-03-12 | ZhenXing Zhu | Revert "audio: th1520: add tdm driver for XuanTie TH1520 SoC"
+8c5fe6d9 | 2026-03-12 | ZhenXing Zhu | Revert "dts: audio: to support i2s-8ch feature"
+259b32a1 | 2026-03-12 | ZhenXing Zhu | Revert "audio: th1520: to support tdm/spdif feature"
+ef6833e0 | 2025-02-19 | Michal Wilczynski | riscv: dts: thead: Introduce power domain nodes with aon firmware
+bfcca18d | 2024-02-08 | Krzysztof Kozlowski | pmdomain: core: constify of_phandle_args in xlate
+aeae0e57 | 2025-03-11 | Michal Wilczynski | dt-bindings: power: Add TH1520 SoC power domains
+5257aa17 | 2023-09-11 | Ulf Hansson | pmdomain: Prepare to move Kconfig files into the pmdomain subsystem
+fcc37349 | 2025-03-14 | Arnd Bergmann | pmdomain: thead: fix TH1520_AON_PROTOCOL dependency
+4acf42f8 | 2025-03-11 | Michal Wilczynski | pmdomain: thead: Add power-domain driver for TH1520
+7630da16 | 2025-03-11 | Michal Wilczynski | firmware: thead: Add AON firmware protocol driver
+8b0d0dc4 | 2026-03-11 | ZhenXing Zhu | Revert "regdump:add regdump support for lpi4a and light-a && rename some dts name from "thead" to "xuantie""
+fd99d586 | 2026-03-11 | ZhenXing Zhu | Revert "drivers/soc/event: Add THEAD TH1520 event driver"
+1b6172ed | 2026-03-11 | ZhenXing Zhu | Revert "add c906 audio support"
+68aeef23 | 2026-03-11 | ZhenXing Zhu | Revert "drivers: regulator: add th1520 AON virtual regulator control support."
+6754811b | 2026-03-10 | ZhenXing Zhu | Revert "drivers/watchdog: Add THEAD TH1520 pmic watchdog driver"
+84c2db95 | 2026-03-10 | ZhenXing Zhu | Revert "firmware: thead: c910_aon: add th1520 Aon protocol driver"
+976b09fc | 2026-03-10 | ZhenXing Zhu | Revert "drivers: cpufreq: add cpufreq driver."
+a2abd852 | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: to modify rvbook dts"
+c445a7c0 | 2026-03-10 | ZhenXing Zhu | Revert "audio: th1520: add soundcard dts node of th1520-a-val board"
+7acf416b | 2026-03-10 | ZhenXing Zhu | Revert "dts:th1520-a: add th1520-a-val.dts and th1520-a-val-sec.dts"
+dfe303da | 2026-03-10 | ZhenXing Zhu | Revert "drivers: pmdomain: support th1520 Power domain control."
+052dca39 | 2026-03-10 | ZhenXing Zhu | Revert "dts: add GPU device node"
+8be1fac6 | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add cpu thermal node and device thermal node"
+d298823e | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add npu device node"
+fa877cbc | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: to add npu device node"
+e4858ce5 | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add th1520-a-val-crash.dts and th1520-lpi4a-product-crash.dts for kdump"
+63825650 | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add cpu thermal node and device thermal node"
+9e2d5f5e | 2026-03-10 | ZhenXing Zhu | Revert "dtb:lipi:enable VI module config"
+e48861d4 | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add vdec venc and video mem device node"
+8b0d0913 | 2026-03-10 | ZhenXing Zhu | Revert "chore: use xuantie instead of thead"
