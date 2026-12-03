@@ -1,94 +1,94 @@
 # 算能 提交列表（纯文本视图）
 # 共 88 个提交
-# 生成时间: 2026-11-30 15:36:22
+# 生成时间: 2026-12-03 09:28:47
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
-5925f852 | 2025-01-08 | Jingyu Li | drivers: Add ACPI support for thead-c900-aclint-sswi
-f5944531 | 2024-10-31 | Inochi Amaoto | irqchip: Add T-HEAD C900 ACLINT SSWI driver
-85663516 | 2024-10-31 | Inochi Amaoto | dt-bindings: interrupt-controller: Add T-HEAD C900 ACLINT SSWI device
-b6a0c074 | 2024-02-14 | Michal Wajdeczko | lib/string_choices: Add str_plural() helper
-5abce834 | 2024-01-18 | Sunil V L | ACPI: Enable ACPI_PROCESSOR for RISC-V
-63c1fd22 | 2024-01-18 | Sunil V L | ACPI: RISC-V: Add LPI driver
-84e17c04 | 2025-04-22 | haijiao.liu | drivers: spi: Add ACPI support for Sophgo SPI Controller
-aec3ccc8 | 2025-04-22 | haijiao.liu | drivers: i2c: Add ACPI support for Sophgo I2C Controller
-d79ff4ba | 2025-05-07 | haijiao.liu | irqchip: Add Sophgo SG2044 MSI controller driver
-0e75fcbc | 2025-04-16 | haijiao.liu | serial/8250_dw: Add ACPI ID for SG2044 UART
-f7a0972a | 2023-10-18 | Sunil V L | RISC-V: cacheflush: Initialize CBO variables on ACPI systems
-7bf5f89a | 2023-10-18 | Sunil V L | RISC-V: ACPI: RHCT: Add function to get CBO block sizes
-c3be5d1e | 2023-10-18 | Sunil V L | RISC-V: ACPI: Update the return value of acpi_get_rhct()
-d733296a | 2023-10-18 | Sunil V L | RISC-V: ACPI: Enhance acpi_os_ioremap with MMIO remapping
-efd3167c | 2023-09-27 | Sunil V L | clocksource/timer-riscv: ACPI: Add timer_cannot_wakeup_cpu
-d5f817b5 | 2024-10-14 | Sunil V L | irqchip/riscv-intc: Fix SMP=n boot with ACPI
-2054c641 | 2024-08-27 | Sunil V L | irqchip/sifive-plic: Add ACPI support
-72d54a20 | 2024-08-12 | Sunil V L | irqchip/riscv-aplic: Add ACPI support
-f0e433ab | 2024-08-12 | Sunil V L | irqchip/riscv-imsic: Add ACPI support
-f15cc9e7 | 2024-08-12 | Sunil V L | irqchip/riscv-imsic-state: Create separate function for DT
-18cc568a | 2024-08-12 | Sunil V L | irqchip/riscv-intc: Add ACPI support for AIA
-8007a704 | 2024-08-12 | Sunil V L | ACPI: RISC-V: Implement function to add implicit dependencies
-251ea941 | 2024-08-12 | Sunil V L | ACPI: RISC-V: Initialize GSI mapping structures
-0c671b5a | 2024-08-12 | Sunil V L | ACPI: RISC-V: Implement function to reorder irqchip probe entries
-97eba193 | 2024-08-12 | Sunil V L | ACPI: RISC-V: Implement PCI related functionality
-38eda5db | 2024-08-12 | Sunil V L | ACPI: pci_link: Clear the dependencies after probe
-52a3d3a3 | 2024-08-12 | Sunil V L | ACPI: bus: Add RINTC IRQ model for RISC-V
-1b26a543 | 2024-08-12 | Sunil V L | ACPI: scan: Define weak function to populate dependencies
-addd0cfd | 2024-08-12 | Sunil V L | ACPI: scan: Add RISC-V interrupt controllers to honor list
-85df1292 | 2024-08-12 | Sunil V L | ACPI: scan: Refactor dependency creation
-c177a009 | 2023-12-08 | Rafael J. Wysocki | ACPI: utils: Fix white space in struct acpi_handle_list definition
-fbe59501 | 2023-12-08 | Rafael J. Wysocki | ACPI: utils: Refine acpi_handle_list_equal() slightly
-0720d3cb | 2023-12-08 | Rafael J. Wysocki | ACPI: utils: Return bool from acpi_evaluate_reference()
-57475567 | 2023-12-08 | Rafael J. Wysocki | ACPI: utils: Rearrange in acpi_evaluate_reference()
-25ad0701 | 2023-12-07 | Rafael J. Wysocki | ACPI: utils: Fix error path in acpi_evaluate_reference()
-f5ce4b36 | 2023-09-27 | Rafael J. Wysocki | ACPI: utils: Dynamically determine acpi_handle_list size
-83a23300 | 2023-11-06 | Rafael J. Wysocki | ACPI: scan: Extract CSI-2 connection graph from _CRS
-a0b175d8 | 2024-08-12 | Sunil V L | ACPI: bus: Add acpi_riscv_init() function
-166c3aa8 | 2024-08-12 | Sunil V L | ACPI: scan: Add a weak arch_sort_irqchip_probe() to order the IRQCHIP probe
-7850e196 | 2024-08-12 | Sunil V L | arm64: PCI: Migrate ACPI related functions to pci-acpi.c
-a13f6353 | 2024-08-20 | Anup Patel | irqchip/sifive-plic: Probe plic driver early for Allwinner D1 platform
-619e7d73 | 2024-05-29 | Samuel Holland | irqchip/sifive-plic: Chain to parent IRQ after handlers are ready
-4f675bcc | 2024-04-16 | Dawei Li | irqchip/sifive-plic: Avoid explicit cpumask allocation on stack
-2f0e270c | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Improve locking safety by using irqsave/irqrestore
-a13584c2 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Parse number of interrupts and contexts early in plic_probe()
-5c3a4e43 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Cleanup PLIC contexts upon irqdomain creation failure
-a79ede60 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Use riscv_get_intc_hwnode() to get parent fwnode
-a283ee66 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Use devm_xyz() for managed allocation
-bec57de5 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Use dev_xyz() in-place of pr_xyz()
-283f6e09 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Convert PLIC driver into a platform driver
-15803783 | 2024-12-29 | Xiaoguang Xing | Fix compile error
-43927d35 | 2024-11-16 | fengchun.li | drivers:pci: SC11 support msi-x
-a07c5765 | 2024-08-30 | zhencheng.zhang | driver: spifmc: fix spif bug when bs of dd exceed 64k
-f6db57d7 | 2024-10-25 | Xiaoguang Xing | riscv:mm: Use old __set_pte_at() because highmem is in use
-a620286d | 2024-08-17 | lin peng | add null event check logic in riscv_pmu_sbi.c
-ee746a72 | 2024-07-25 | chunzhi.lin | riscv:dts:add i2c4 node for multi chips
-3badb9c5 | 2024-05-23 | chunzhi.lin | riscv:dts:capricorn:add i2c-rtc device
-23780b6d | 2024-05-20 | chunzhi.lin | dts:sophgo:x4evb:Apply top interrupt instead of msi on x16 slot
-f5bf2cca | 2024-05-09 | Jingyu Li | drivers: rtc: disable BMC RTC device
-65734aa0 | 2024-04-23 | chunzhi.lin | dts:sophgo:add i2c-rtc ds1307 device node for single chip
-9130e544 | 2024-03-28 | chunzhi.lin | riscv:dts:modify dw gpio clock name
-0f40855f | 2024-03-26 | Xiaoguang Xing | riscv: defconfig: Add openeuler defconfig
-261d5460 | 2024-03-23 | fengchun.li | drivers:pci:remove the err log of parsing pci
-cd34065f | 2023-07-12 | Xiaoguang Xing | riscv: configs: Add sophgo sg2042 soc defconfig
-9bd16b5e | 2024-03-21 | Xiaoguang Xing | driver: ipmi: support KVM and IPMI SI for BMC
-1cb41749 | 2023-07-31 | Chao Wei | driver: radeon: deinit device during kexec
-b44b1b0d | 2023-08-29 | Xiaoguang Xing | kernel: schedule: Fix set_task_cpu() bug
-09f50320 | 2023-10-17 | Xiaoguang Xing | mm: Modify __find_max_addr for memory hole
-fff4f994 | 2023-11-16 | haijiao.liu | kernel: tick: filter unnecessary printing
-0167d89d | 2023-10-21 | haijiao.liu | kernel: Adjust the log level of the tick_switch_to_oneshot function
-ec01a8e1 | 2024-03-21 | Xiaoguang Xing | driver: clk: Modify the timer clock is turned off defaultly
-228eb7f0 | 2024-03-21 | Xiaoguang Xing | drivers: clock: Add sophgo sg2042 multi-chip clock synchronous support
-d904f809 | 2024-01-26 | Xiaoguang Xing | mango pci hack:broadcast when no MSI source known
-cbb91f2d | 2023-07-12 | Xiaoguang Xing | driver: soc: Add sophgo sg2042 soc support
-1afdfadc | 2024-03-21 | Xiaoguang Xing | drivers: pcie: sophgo: Create msi-x whitelist,turn on msi-x for top intr
-12d2944b | 2024-03-21 | Xiaoguang Xing | driver: pcie: Add sophgo sg2042 soc support
-f8ac57ab | 2023-07-12 | Xiaoguang Xing | driver: net: Add sophgo sg2042 soc support
-0123c0fb | 2024-03-06 | Xiaoguang Xing | driver: mtd: Add sophgo sg2042 soc support
-7d1d558b | 2024-03-21 | Xiaoguang Xing | driver: mmc: Add sophgo sg2042 soc support
-9e02c1c3 | 2023-07-12 | Xiaoguang Xing | driver: reset: Add sophgo sg2042 soc support
-6449d72a | 2023-07-12 | Xiaoguang Xing | driver: pinctrl: Add sophgo sg2042 soc support
-840af191 | 2023-07-12 | Xiaoguang Xing | driver: clk: Add sophgo sg2042 soc support
-301d8912 | 2023-10-21 | haijiao.liu | riscv: spinlock: Fix deadlock issue
-cdb09d16 | 2024-01-29 | Xiaoguang Xing | riscv: add ioremap_wc for gpu
-fe6a9edc | 2023-10-19 | Xiaoguang Xing | riscv: errata: thead: Make cache clean to flush
-13f49012 | 2024-01-22 | Xiaoguang Xing | riscv: errata: Replace thead cache clean with flush
-da256276 | 2023-07-20 | Xiaoguang Xing | riscv: Kconfig: Set vector as default no
-e2c1d7c5 | 2024-03-06 | Xiaoguang Xing | riscv: Add sophgo sg2042 soc support
+9d1d62c8 | 2025-01-08 | Jingyu Li | drivers: Add ACPI support for thead-c900-aclint-sswi
+ee371324 | 2024-10-31 | Inochi Amaoto | irqchip: Add T-HEAD C900 ACLINT SSWI driver
+a1b0e8dd | 2024-10-31 | Inochi Amaoto | dt-bindings: interrupt-controller: Add T-HEAD C900 ACLINT SSWI device
+48d0ac03 | 2024-02-14 | Michal Wajdeczko | lib/string_choices: Add str_plural() helper
+2468c5f2 | 2024-01-18 | Sunil V L | ACPI: Enable ACPI_PROCESSOR for RISC-V
+f8d78927 | 2024-01-18 | Sunil V L | ACPI: RISC-V: Add LPI driver
+a71a504f | 2025-04-22 | haijiao.liu | drivers: spi: Add ACPI support for Sophgo SPI Controller
+3503d651 | 2025-04-22 | haijiao.liu | drivers: i2c: Add ACPI support for Sophgo I2C Controller
+bdb5a805 | 2025-05-07 | haijiao.liu | irqchip: Add Sophgo SG2044 MSI controller driver
+d9ed52a5 | 2025-04-16 | haijiao.liu | serial/8250_dw: Add ACPI ID for SG2044 UART
+3c6ec489 | 2023-10-18 | Sunil V L | RISC-V: cacheflush: Initialize CBO variables on ACPI systems
+0d7e3977 | 2023-10-18 | Sunil V L | RISC-V: ACPI: RHCT: Add function to get CBO block sizes
+ef24b840 | 2023-10-18 | Sunil V L | RISC-V: ACPI: Update the return value of acpi_get_rhct()
+8cba6da7 | 2023-10-18 | Sunil V L | RISC-V: ACPI: Enhance acpi_os_ioremap with MMIO remapping
+94593811 | 2023-09-27 | Sunil V L | clocksource/timer-riscv: ACPI: Add timer_cannot_wakeup_cpu
+3e8032bf | 2024-10-14 | Sunil V L | irqchip/riscv-intc: Fix SMP=n boot with ACPI
+56630e64 | 2024-08-27 | Sunil V L | irqchip/sifive-plic: Add ACPI support
+044fef4c | 2024-08-12 | Sunil V L | irqchip/riscv-aplic: Add ACPI support
+c802b6df | 2024-08-12 | Sunil V L | irqchip/riscv-imsic: Add ACPI support
+a0008597 | 2024-08-12 | Sunil V L | irqchip/riscv-imsic-state: Create separate function for DT
+f9ac9195 | 2024-08-12 | Sunil V L | irqchip/riscv-intc: Add ACPI support for AIA
+fdf89f68 | 2024-08-12 | Sunil V L | ACPI: RISC-V: Implement function to add implicit dependencies
+952925f4 | 2024-08-12 | Sunil V L | ACPI: RISC-V: Initialize GSI mapping structures
+36a992c2 | 2024-08-12 | Sunil V L | ACPI: RISC-V: Implement function to reorder irqchip probe entries
+5f62d1f6 | 2024-08-12 | Sunil V L | ACPI: RISC-V: Implement PCI related functionality
+d85a923c | 2024-08-12 | Sunil V L | ACPI: pci_link: Clear the dependencies after probe
+44b8956b | 2024-08-12 | Sunil V L | ACPI: bus: Add RINTC IRQ model for RISC-V
+b35cf9e1 | 2024-08-12 | Sunil V L | ACPI: scan: Define weak function to populate dependencies
+4cdfbbdc | 2024-08-12 | Sunil V L | ACPI: scan: Add RISC-V interrupt controllers to honor list
+63bf473b | 2024-08-12 | Sunil V L | ACPI: scan: Refactor dependency creation
+9bd63cbb | 2023-12-08 | Rafael J. Wysocki | ACPI: utils: Fix white space in struct acpi_handle_list definition
+899d0b32 | 2023-12-08 | Rafael J. Wysocki | ACPI: utils: Refine acpi_handle_list_equal() slightly
+9830d6a7 | 2023-12-08 | Rafael J. Wysocki | ACPI: utils: Return bool from acpi_evaluate_reference()
+bf751766 | 2023-12-08 | Rafael J. Wysocki | ACPI: utils: Rearrange in acpi_evaluate_reference()
+bada59d9 | 2023-12-07 | Rafael J. Wysocki | ACPI: utils: Fix error path in acpi_evaluate_reference()
+286b2f51 | 2023-09-27 | Rafael J. Wysocki | ACPI: utils: Dynamically determine acpi_handle_list size
+680eca40 | 2023-11-06 | Rafael J. Wysocki | ACPI: scan: Extract CSI-2 connection graph from _CRS
+084130bf | 2024-08-12 | Sunil V L | ACPI: bus: Add acpi_riscv_init() function
+9bc38041 | 2024-08-12 | Sunil V L | ACPI: scan: Add a weak arch_sort_irqchip_probe() to order the IRQCHIP probe
+19848035 | 2024-08-12 | Sunil V L | arm64: PCI: Migrate ACPI related functions to pci-acpi.c
+cb019826 | 2024-08-20 | Anup Patel | irqchip/sifive-plic: Probe plic driver early for Allwinner D1 platform
+4cd8ce0a | 2024-05-29 | Samuel Holland | irqchip/sifive-plic: Chain to parent IRQ after handlers are ready
+ae3a5739 | 2024-04-16 | Dawei Li | irqchip/sifive-plic: Avoid explicit cpumask allocation on stack
+c4f2ddce | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Improve locking safety by using irqsave/irqrestore
+629cbe2f | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Parse number of interrupts and contexts early in plic_probe()
+6446db79 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Cleanup PLIC contexts upon irqdomain creation failure
+a9ec6084 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Use riscv_get_intc_hwnode() to get parent fwnode
+9e520d1a | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Use devm_xyz() for managed allocation
+a7b24289 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Use dev_xyz() in-place of pr_xyz()
+4b694203 | 2024-02-22 | Anup Patel | irqchip/sifive-plic: Convert PLIC driver into a platform driver
+54bcd273 | 2024-12-29 | Xiaoguang Xing | Fix compile error
+39a5b405 | 2024-11-16 | fengchun.li | drivers:pci: SC11 support msi-x
+967faa71 | 2024-08-30 | zhencheng.zhang | driver: spifmc: fix spif bug when bs of dd exceed 64k
+d43fbc04 | 2024-10-25 | Xiaoguang Xing | riscv:mm: Use old __set_pte_at() because highmem is in use
+402f319d | 2024-08-17 | lin peng | add null event check logic in riscv_pmu_sbi.c
+7c4c9678 | 2024-07-25 | chunzhi.lin | riscv:dts:add i2c4 node for multi chips
+34265b94 | 2024-05-23 | chunzhi.lin | riscv:dts:capricorn:add i2c-rtc device
+9996ac40 | 2024-05-20 | chunzhi.lin | dts:sophgo:x4evb:Apply top interrupt instead of msi on x16 slot
+43efc788 | 2024-05-09 | Jingyu Li | drivers: rtc: disable BMC RTC device
+cca8eed4 | 2024-04-23 | chunzhi.lin | dts:sophgo:add i2c-rtc ds1307 device node for single chip
+17a0f755 | 2024-03-28 | chunzhi.lin | riscv:dts:modify dw gpio clock name
+c1937143 | 2024-03-26 | Xiaoguang Xing | riscv: defconfig: Add openeuler defconfig
+3766e639 | 2024-03-23 | fengchun.li | drivers:pci:remove the err log of parsing pci
+62a9de28 | 2023-07-12 | Xiaoguang Xing | riscv: configs: Add sophgo sg2042 soc defconfig
+847d2e15 | 2024-03-21 | Xiaoguang Xing | driver: ipmi: support KVM and IPMI SI for BMC
+42109fd9 | 2023-07-31 | Chao Wei | driver: radeon: deinit device during kexec
+204f0181 | 2023-08-29 | Xiaoguang Xing | kernel: schedule: Fix set_task_cpu() bug
+7f6945b9 | 2023-10-17 | Xiaoguang Xing | mm: Modify __find_max_addr for memory hole
+2bb6b99f | 2023-11-16 | haijiao.liu | kernel: tick: filter unnecessary printing
+bde0d75d | 2023-10-21 | haijiao.liu | kernel: Adjust the log level of the tick_switch_to_oneshot function
+dc975451 | 2024-03-21 | Xiaoguang Xing | driver: clk: Modify the timer clock is turned off defaultly
+c506af25 | 2024-03-21 | Xiaoguang Xing | drivers: clock: Add sophgo sg2042 multi-chip clock synchronous support
+eabc5d22 | 2024-01-26 | Xiaoguang Xing | mango pci hack:broadcast when no MSI source known
+eb553385 | 2023-07-12 | Xiaoguang Xing | driver: soc: Add sophgo sg2042 soc support
+cef94d2c | 2024-03-21 | Xiaoguang Xing | drivers: pcie: sophgo: Create msi-x whitelist,turn on msi-x for top intr
+bf719b2a | 2024-03-21 | Xiaoguang Xing | driver: pcie: Add sophgo sg2042 soc support
+34e2d113 | 2023-07-12 | Xiaoguang Xing | driver: net: Add sophgo sg2042 soc support
+9214abc5 | 2024-03-06 | Xiaoguang Xing | driver: mtd: Add sophgo sg2042 soc support
+94580b1b | 2024-03-21 | Xiaoguang Xing | driver: mmc: Add sophgo sg2042 soc support
+59412a88 | 2023-07-12 | Xiaoguang Xing | driver: reset: Add sophgo sg2042 soc support
+685f00b0 | 2023-07-12 | Xiaoguang Xing | driver: pinctrl: Add sophgo sg2042 soc support
+ab93cb7e | 2023-07-12 | Xiaoguang Xing | driver: clk: Add sophgo sg2042 soc support
+b6cb0034 | 2023-10-21 | haijiao.liu | riscv: spinlock: Fix deadlock issue
+39d6f4a2 | 2024-01-29 | Xiaoguang Xing | riscv: add ioremap_wc for gpu
+8aecd6fb | 2023-10-19 | Xiaoguang Xing | riscv: errata: thead: Make cache clean to flush
+bed84c5c | 2024-01-22 | Xiaoguang Xing | riscv: errata: Replace thead cache clean with flush
+b9145fec | 2023-07-20 | Xiaoguang Xing | riscv: Kconfig: Set vector as default no
+2908d2e1 | 2024-03-06 | Xiaoguang Xing | riscv: Add sophgo sg2042 soc support

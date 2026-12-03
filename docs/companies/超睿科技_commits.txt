@@ -1,6 +1,6 @@
 # 超睿科技 提交列表（纯文本视图）
-# 共 12 个提交
-# 生成时间: 2026-12-02 22:46:59
+# 共 96 个提交
+# 生成时间: 2026-12-03 09:28:47
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
@@ -16,3 +16,87 @@ def890be | 2024-01-06 | Sun Haiyong | perf tools: Fix calloc() arguments to addr
 f3ca01fa | 2023-12-04 | Sun Haiyong | perf top: Remove needless malloc(0) call that triggers -Walloc-size
 a9be936e | 2024-07-19 | Eric Lin | perf arch events: Fix duplicate RISC-V SBI firmware event name
 f1ff230b | 2023-09-12 | Benjamin Gray | perf tools: Address python 3.6 DeprecationWarning for string scapes
+4d99306b | 2026-01-13 | Jia Wang | dt-bindings: hwmon: ultrarisc,dp1000-pvt.yaml: add Add a blank line at the end of the file.
+97d1be04 | 2026-01-08 | Jia Wang | riscv: dts: ultrarisc: remove 'bootargs' property in 'chosen'
+c6a3050b | 2026-01-06 | Jia Wang | riscv: dts: ultrarisc: Update pcie and gmac compatible strings
+5dc678c8 | 2025-12-29 | Jia Wang | PCI: dwc: ultrarisc: Update compatible string for DP1000 SoC
+07f05de6 | 2026-01-08 | Jia Wang | riscv: dts: ultrarisc: Add model and compatible properties
+b6a587b2 | 2026-01-08 | Jia Wang | riscv: dts: dp1000-titan-v1: add phy leds support
+2b3c9a58 | 2024-09-27 | Hui Wang | net: phy: realtek: Check the index value in led_hw_control_get
+19be6cf5 | 2024-06-12 | Lee Jones | leds: core: Omit set_brightness error message for a LED supporting hw trigger only
+b9fe22b7 | 2024-08-21 | Sava Jakovljev | net: phy: realtek: Fix setting of PHY LEDs Mode B bit on RTL8211F
+1a3dd54f | 2024-06-25 | Marek Vasut | net: phy: realtek: Add support for PHY LEDs on RTL8211F
+45541dab | 2024-01-31 | Heiner Kallweit | leds: triggers: Add helper led_match_default_trigger
+6215d113 | 2024-01-31 | Heiner Kallweit | leds: trigger: Stop exporting trigger_list
+6216d513 | 2023-12-09 | Heiner Kallweit | leds: trigger: panic: Simplify led_trigger_set_panic
+7994ce72 | 2025-03-17 | Craig McQueen | leds: led-triggers: Improvements for default trigger
+975338ef | 2024-12-16 | Marek Vasut | leds: trigger: netdev: Check offload ability on interface up
+9a8fce38 | 2024-01-11 | Christian Marangi | docs: ABI: sysfs-class-led-trigger-netdev: Document now hidable link_*
+4df20ace | 2024-01-11 | Christian Marangi | leds: trigger: netdev: Display only supported link speed attribute
+8179a45a | 2023-11-28 | Daniel Golle | docs: ABI: sysfs-class-led-trigger-netdev: Add new modes and entry
+a135788d | 2023-11-28 | Daniel Golle | leds: trigger: netdev: Extend speeds up to 10G
+3f45bb13 | 2023-12-22 | Heiner Kallweit | leds: class: If no default trigger is given, make hw_control trigger the default trigger
+0903998c | 2023-12-21 | Heiner Kallweit | leds: trigger: netdev: Add module alias ledtrig:netdev
+b7d8d2bd | 2023-12-21 | Heiner Kallweit | leds: trigger: netdev: Skip setting baseline state in activate if hw-controlled
+a44f6e96 | 2023-12-21 | Heiner Kallweit | leds: trigger: Load trigger modules on-demand if used as default trigger
+03fb3c00 | 2025-12-23 | Jia Wang | riscv: defconfig: Enable FW_LOADER_COMPRESS_ZSTD DRM_AMD_ACP and DRM_AMD_SECURE_DISPLAY
+a009879e | 2025-12-22 | Jia Wang | dt-bindings: pinctrl: Rename pinctrl header ur-dp1000-pinctrl.h to ultrarisc,dp1000-pinctrl.h
+423f8c50 | 2025-12-22 | Jia Wang | riscv: dts: ultrarisc: Fix naming inconsistencies in dp1000 files
+a6f62be4 | 2025-12-18 | Jia Wang | riscv: defconfig: Enable COREPVT_ULTRARISC and GPIO_KEY
+fa77646d | 2025-09-16 | Jia Wang | dt-bindings: hwmon: Add UltraRISC DP1000 Core PVT sensor binding
+3495b09b | 2025-12-18 | Jia Wang | hwmon: corepvt-ultrarisc: Add UltraRISC Core PVT sensor driver
+b7729072 | 2025-12-18 | Jia Wang | riscv: dts: ultrarisc: Update DP1000 series device tree files
+b5cb6f4f | 2025-11-03 | Charles Mirabile | irqchip/sifive-plic: Fix call to __plic_toggle() in M-Mode code path
+d27f53f6 | 2025-10-24 | Charles Mirabile | dt-bindings: interrupt-controller: Add UltraRISC DP1000 PLIC
+585d6efa | 2025-10-24 | Charles Mirabile | irqchip/sifive-plic: Add support for UltraRISC DP1000 PLIC
+fe6d551c | 2025-10-24 | Charles Mirabile | irqchip/sifive-plic: Cache the interrupt enable state
+7c86a318 | 2025-08-11 | Fushuai Wang | irqchip/sifive-plic: Use for_each_present_cpu() instead of for_each_cpu()
+713cc21a | 2024-09-03 | Charlie Jenkins | irqchip/sifive-plic: Return error code on failure
+4d1d4aff | 2025-12-19 | Jia Wang | Revert "riscv: dp1000: bindings: Add UltraRISC DP1000 PLIC in interrupr-controller"
+e0694ebb | 2025-12-19 | Jia Wang | Revert "riscv: dp1000: plic: fix plic claim register hardware bug"
+0316de5f | 2024-07-23 | Marek Vasut | PCI: xilinx: Silence set affinity failed warning
+b8431e32 | 2024-07-23 | Marek Vasut | PCI: xilinx-nwl: Silence set affinity failed warning
+799b9f1b | 2024-07-23 | Marek Vasut | PCI: vmd: Silence set affinity failed warning
+6eed9b10 | 2024-07-23 | Marek Vasut | PCI: tegra: Silence set affinity failed warning
+c2669bea | 2024-07-23 | Marek Vasut | PCI: rcar-host: Silence set affinity failed warning
+589b4014 | 2024-07-23 | Marek Vasut | PCI: mobiveil: Silence set affinity failed warning
+22a7155a | 2024-07-23 | Marek Vasut | PCI: mediatek: Silence set affinity failed warning
+9a4af6ee | 2024-07-23 | Marek Vasut | PCI: mediatek-gen3: Silence set affinity failed warning
+80a24060 | 2024-07-23 | Marek Vasut | PCI: dwc: Silence set affinity failed warning
+6b22c0fd | 2024-07-23 | Marek Vasut | PCI: brcmstb: Silence set affinity failed warning
+c441aaf4 | 2024-07-23 | Marek Vasut | PCI: altera-msi: Silence set affinity failed warning
+2d20f9e7 | 2024-07-23 | Marek Vasut | PCI: aardvark: Silence set affinity failed warning
+befcf238 | 2024-07-23 | Marek Vasut | genirq/msi: Silence set affinity failed warning
+6503f0c7 | 2025-12-02 | Jia Wang | Revert "riscv: dp1000: pci: support dw pcie rc interrupt affinity settings"
+a2490713 | 2025-11-18 | Jia Wang | riscv: dts: dp1000: add dts/dtsi for Milk-V Titan board based on UltraRISC DP1000 SoC
+68b531de | 2025-11-12 | Jia Wang | riscv: pinctrl: ultrarisc: Implement pin configuration support
+c426292d | 2025-11-11 | Jia Wang | dts: riscv: ultrarisc: Refactor DP1000 device tree files
+a3013d97 | 2025-11-10 | Jia Wang | riscv: dp1000: dts: Move chosen node from common to board-specific DTS
+d4945e30 | 2025-10-27 | Xincheng Zhang | pcie: ultrarisc: Add suspend/resume support
+ba391fbe | 2025-09-22 | Jia Wang | riscv: defconfig: update UltraRISC platform configurations
+20e24113 | 2025-09-18 | Jia Wang | riscv: dp1000: plic: add plic early init supports
+0dfb71a4 | 2025-09-18 | Jia Wang | riscv: pci: msi: fix compile error when disable PCIE_CADENCE_SOPHGO
+a87c24ea | 2025-09-16 | Jia Wang | drivers: pci/mmc: Fix build errors when ARCH_SOPHGO is disabled
+317ca72f | 2025-09-15 | Jia Wang | riscv: drm: img-rogue: Convert structure initializations to designated initializers
+c200b9c4 | 2025-09-09 | Jia Wang | riscv: dp1000: dts: Move mmc0 node from SoC to board DTS
+25d28b6d | 2025-09-04 | Jia Wang | riscv: dp1000: dts: add the dts of UltraRISC dp1000-mo-v1 board
+14904c31 | 2025-08-05 | Xincheng Zhang | riscv: dp1000: pci: Add custom PCI host ops
+a0fe1250 | 2025-09-05 | Jia Wang | Revert "riscv: dp1000: pci: dwc: Update dw_pcie_ops for 32-bit cfg access"
+6a46a51a | 2025-07-25 | Zhang Xincheng | riscv: dp1000: pci: dwc: Add support for 16-lane PCIe link width
+6c65707f | 2025-07-24 | Jia Wang | riscv: pci: Restrict check_vendor_id invocation to Sophgo platform via CONFIG_ARCH_SOPHGO
+bc9a5c64 | 2025-06-18 | Jia Wang | riscv: dp1000: add dp1000_defconfig
+e16312cd | 2025-06-16 | Jia Wang | riscv: dp1000: dts: add pinctrl dtsi/dts for UltraRISC DP1000
+8a7e6e29 | 2025-06-06 | Jia Wang | riscv: dp1000: bindings: pinctrl: add pincltrl binding file of DP1000
+f2b7f4c5 | 2025-01-17 | Jia Wang | riscv: dp1000: pinctrl: add pinctrl dirver of UltraRISC DP1000
+5505f219 | 2025-01-13 | wangjiahao | riscv: dp1000: stmmac: add gmac driver for UltraRISC DP1000
+c0d5c676 | 2025-06-13 | Zhang Xincheng | riscv: dp1000: pci: Update the number of pci outbound and inbound
+000bc867 | 2025-02-05 | Zhang Xincheng | riscv: dp1000: pci: update the outbound mapping process
+4cb69fa4 | 2025-02-26 | Zhang Xincheng | riscv: dp1000: pci: dwc: Update dw_pcie_ops for 32-bit cfg access
+879ba024 | 2025-01-16 | Zhang Xincheng | riscv: dp1000: pci: support dw pcie rc interrupt affinity settings
+8eb5965a | 2024-05-28 | Zhang Xincheng | riscv: dp1000: pci: support UltraRISC pcie rc
+369624ed | 2025-04-09 | Jia Wang | riscv: dp1000: arch: add UltraRISC DP1000 SoC support
+58d5ac64 | 2025-05-16 | Jia Wang | riscv: dp1000: dts: add dp1000.dts for UltraRISC DP1000 SoC
+38b9236d | 2025-07-23 | Jia Wang | riscv: dp1000: bindings: Add UltraRISC DP1000 PLIC in interrupr-controller
+8f4b23f6 | 2024-08-30 | Zhang Xincheng | riscv: dp1000: plic: fix plic claim register hardware bug
+d6fe1f8d | 2025-07-23 | Jia Wang | riscv: dp1000: bindings: update bindings of ultrarisc dp1000 uart
+7ab03e71 | 2024-05-28 | Zhang Xincheng | riscv: dp1000: 8250_dw: support ultrarisc dp1000 uart

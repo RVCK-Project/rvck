@@ -1,6 +1,6 @@
 # 进迭时空 提交列表（纯文本视图）
-# 共 34 个提交
-# 生成时间: 2026-12-02 22:46:59
+# 共 168 个提交
+# 生成时间: 2026-12-03 09:28:47
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
@@ -38,3 +38,137 @@ c87f5aa2 | 2026-07-03 | Yongchao Jia | phy: spacemit: add K3 USB3 combo PHY driv
 5cdf740d | 2025-10-17 | Ze Huang | phy: spacemit: support K1 USB2.0 PHY controller
 2a6d7c2e | 2025-09-13 | Ze Huang | usb: dwc3: add generic driver to support flattened
 6da78314 | 2025-04-14 | Bjorn Andersson | usb: dwc3: core: Expose core driver as library
+4e0cd5fc | 2026-02-04 | Zhang Meng | driver: clk: k3: keep some system based clock always on
+3378d765 | 2026-01-21 | Zhang Meng | riscv: k3: config: enable some modules for spacemit k3
+9fe9cce9 | 2026-01-21 | Zhang Meng | riscv: defconfig: make CONFIG_REGULATOR_FIXED_VOLTAGE builtin
+c85323e2 | 2026-01-21 | Zhang Meng | riscv: dts: k3: enable sdhci support
+b151b90e | 2026-01-21 | Zhang Meng | mmc: k1: update driver for spacemit k3 supporting
+a995b544 | 2026-01-21 | Zhang Meng | riscv: dts: k3: enable ethernet for spacemit k3
+f548bdff | 2026-01-21 | Zhang Meng | net: k3: support emac controller in spacemit k3 soc
+dad7b5db | 2026-01-21 | Zhang Meng | riscv: dts: k3: add pmic and power tree support
+702af3b0 | 2026-01-21 | Zhang Meng | riscv: dts: k3: add board Com260-Kit of spacemit support
+e7ee9892 | 2026-01-21 | Zhang Meng | riscv: dts: k3: add i2cs description for spacemit k3
+b3d8dead | 2026-01-21 | Zhang Meng | riscv: dts: k3: add gpio description for spacemit k3
+1cdcf0c1 | 2026-01-21 | Zhang Meng | gpio: k3: add k3 gpio support
+a0b194cf | 2026-01-21 | Zhang Meng | riscv: dts: k3: add pinctrl description
+e5de6e11 | 2026-01-21 | Zhang Meng | pinctrl: k3: add k3 pinctrl support
+6d9b4bc0 | 2026-01-21 | Zhang Meng | driver: reset: fix issues in the k3 reset
+567711b7 | 2026-01-21 | Zhang Meng | riscv: dts: k3: fix issues in clock defines
+13c58c22 | 2026-01-21 | Zhang Meng | driver: clk: fix issues in the clock driver
+a4b6d08b | 2026-01-21 | Zhang Meng | dt-bindings: soc: spacemit: fix errors in clocks define
+23c0647b | 2026-01-19 | zhangmeng | riscv: dts: Fix the clock missing issue
+32902862 | 2026-01-19 | zhangmeng | mmc: k1: fix the bug that mmc driver is mismatched with clk driver
+0684873e | 2026-01-19 | zhangmeng | i2c: k1: fix clk driver mismatch issue
+933d9dc2 | 2026-01-19 | zhangmeng | gpio: k1: fix clk driver mismatch issue
+22a126a2 | 2026-01-19 | zhangmeng | pinctrl: k1: fix clk driver mismatch issue
+2d0c56bf | 2025-11-28 | Zhang Meng | riscv: defconfig: enable spacemit k3 soc
+8af535aa | 2025-11-26 | Zhang Meng | riscv: dts: enable uart0 for spacemit k3
+c998a769 | 2025-11-26 | Zhang Meng | riscv: dts: add clock tree related representations
+ba434cf9 | 2025-11-26 | Zhang Meng | riscv: k3: config: enable clock and reset for spacemit k3
+78b7602a | 2025-11-26 | Zhang Meng | reset: spacemit: add support for SpacemiT K3 CCU resets
+7c0aeaee | 2025-11-26 | Zhang Meng | driver: clk: add spacemit k3 clk driver support
+ed5e7428 | 2025-11-25 | Zhang Meng | riscv: k3: add spacemit k3 soc support
+fe270e8b | 2025-11-26 | Zhang Meng | driver: clk: use the mainline clock and reset driver for spacemit k1
+4572166d | 2025-07-02 | Alex Elder | reset: spacemit: add support for SpacemiT CCU resets
+d0846e72 | 2025-09-11 | Troy Mitchell | clk: spacemit: fix i2s clock
+4f653c64 | 2025-09-11 | Troy Mitchell | dt-bindings: clock: spacemit: introduce i2s pre-clock to fix i2s clock
+6a44eb7b | 2025-08-11 | Brian Masney | clk: spacemit: ccu_pll: convert from round_rate() to determine_rate()
+53035d0f | 2025-08-11 | Brian Masney | clk: spacemit: ccu_mix: convert from round_rate() to determine_rate()
+5fb165c6 | 2025-08-11 | Brian Masney | clk: spacemit: ccu_ddn: convert from round_rate() to determine_rate()
+59f98dd6 | 2025-08-11 | Troy Mitchell | clk: spacemit: fix sspax_clk
+032fe096 | 2025-08-11 | Troy Mitchell | dt-bindings: clock: spacemit: CLK_SSPA_I2S_BCLK for SSPA
+0a349a08 | 2025-07-23 | Akhilesh Patil | clk: spacemit: ccu_pll: fix error return value in recalc_rate callback
+1d77f3bd | 2025-06-12 | Alex Elder | clk: spacemit: mark K1 pll1_d8 as critical
+c3cb258a | 2025-07-02 | Alex Elder | clk: spacemit: define three reset-only CCUs
+dc5842bd | 2025-07-02 | Alex Elder | clk: spacemit: set up reset auxiliary devices
+4a979346 | 2025-07-02 | Alex Elder | soc: spacemit: create a header for clock/reset registers
+88d04626 | 2025-07-02 | Alex Elder | dt-bindings: soc: spacemit: define spacemit,k1-ccu resets
+0d25159b | 2025-04-16 | Haylen Chu | clk: spacemit: k1: Add TWSI8 bus and function clocks
+30c4aec8 | 2025-04-16 | Haylen Chu | clk: spacemit: Add clock support for SpacemiT K1 SoC
+4152bfdc | 2025-04-16 | Haylen Chu | dt-bindings: clock: spacemit: Add spacemit,k1-pll
+fd9afb78 | 2025-04-16 | Haylen Chu | dt-bindings: soc: spacemit: Add spacemit,k1-syscon
+602667d1 | 2025-11-24 | Zhang Meng | driver: clk: remove the obsolete clk driver of spacemit k1
+21e8792c | 2025-11-24 | Zhang Meng | riscv: defconfig: enable CONFIG_RISCV_ISA_ZICBOM for support non-coherent dma
+4cf76db3 | 2025-11-24 | Zhang Meng | riscv: defconfig: unified naming for k1 chip
+207f79a6 | 2025-11-24 | Zhang Meng | riscv: kconfig: unified naming for k1 chip
+d4d997a3 | 2025-11-22 | Zhang Meng | riscv: kconfig.socs: delete the unused k1x definition
+32e5d4e8 | 2025-11-23 | Zhang Meng | riscv: dts: unified naming for k1 chip
+d590f9ba | 2025-11-23 | Zhang Meng | driver: ethernet: unified naming for k1 chip
+684f1aa3 | 2025-11-23 | Zhang Meng | driver: dma: unified naming for k1 chip
+0b34604d | 2025-11-23 | Zhang Meng | driver: i2c: unified naming for k1 chip
+9ddee3b8 | 2025-11-23 | Zhang Meng | driver: spi: unified naming for k1 chip
+c0740242 | 2025-11-22 | Zhang Meng | driver: gpio: Unified naming for k1 chip
+8e657f15 | 2025-11-22 | Zhang Meng | driver: pinctrl: Unified naming for k1 chip
+7b885b1f | 2025-11-22 | Zhang Meng | driver: reset: Unified naming for k1 chip
+100d148a | 2025-11-22 | Zhang Meng | driver: clk: Unified naming for k1 chip
+76e3cfc9 | 2025-11-22 | Zhang Meng | riscv: k1: dts: change uart driver to 8250_of with compaible 'intel,xscale-uart'
+4cae99e8 | 2025-11-22 | Zhang Meng | serial: k1: remove k1 uart driver
+166fac47 | 2025-04-11 | Alex Elder | serial: 8250_of: manage bus clock in suspend/resume
+6b5a7e90 | 2025-04-09 | Alex Elder | serial: 8250_of: add support for an optional bus clock
+82820a4d | 2025-01-24 | Andy Shevchenko | serial: 8250_of: Remove unneeded ->iotype assignment
+6ed88cf9 | 2024-04-05 | Bastien Curutchet | serial: 8250_of: Add clock_notifier
+4af5488a | 2024-03-04 | Andy Shevchenko | serial: 8250_of: Switch to use uart_read_port_properties()
+4e7729d2 | 2024-02-15 | Andy Shevchenko | serial: 8250_of: Drop quirk fot NPCM from 8250_port
+00ea57e3 | 2023-09-19 | Andy Shevchenko | serial: 8250_of: Use devm_clk_get_enabled()
+3887fe81 | 2023-09-12 | Andy Shevchenko | serial: 8250_of: Use dev_err_probe() instead of dev_warn()
+bfdacb49 | 2025-08-26 | zhangmeng | riscv: k1: dts: enable eth0/eth1 for bananapi f3 board
+851cf1c5 | 2025-08-26 | zhangmeng | riscv: config: enable emac driver for spacemit k1
+a775441f | 2025-08-26 | zhangmeng | riscv: k1: dts: add emacs controllers support for spacemit k1
+136fcd1d | 2025-08-26 | zhangmeng | net: k1: support emac controller in spacemit k1 soc
+4de2ea3d | 2025-08-25 | zhangmeng | riscv: k1: dts: enable sdhci-0/1/2 for bananapi f3 board
+6c1e6f82 | 2025-08-25 | zhangmeng | riscv: config: enable sdhci driver for spacemit k1
+297e4c5c | 2025-08-25 | zhangmeng | riscv: k1: dts: add sdhci controller support for spacemit k1
+9adc0808 | 2025-08-25 | zhangmeng | mmc: sdhci-of-k1: add support for SpacemiT K1 SoC
+56c12e49 | 2025-08-25 | zhangmeng | dt-bindings: mmc: spacemit,sdhci: add support for K1 SoC
+cb0e76db | 2025-08-24 | zhangmeng | driver: k1/spi: Fixed compilation errors reported when enable CONFIG_PM_SLEEP
+8519211a | 2025-05-28 | zhangmeng | riscv: config: enable CONFIG_RISCV_ISA_ZICBOM for spacemit k1
+ae1ddc0f | 2025-05-20 | zhangmeng | riscv: config: enable spacemit p1 driver for spacemit k1
+e9ed67c2 | 2025-05-21 | zhangmeng | riscv: dts: add spacemit p1 pmic support for bananapi f3
+5a15deee | 2025-05-20 | zhangmeng | driver: iio/adc: add spacemit p1 adc driver support
+2dbd7fdb | 2025-05-20 | zhangmeng | driver: rtc: add spacemit p1 rtc driver support
+0366cea2 | 2025-05-19 | zhangmeng | driver: pinctrl: add spacemit p1 pinctrl driver support
+204961f3 | 2025-05-19 | zhangmeng | driver: input: add spacemit p1 key driver support
+c0d126f9 | 2025-05-19 | zhangmeng | driver: regulator: add spacemit p1 regulator driver support
+6ad159ce | 2025-05-19 | zhangmeng | driver: mfd: add spacemit p1 mfd driver support
+1d7d24df | 2025-05-21 | zhangmeng | riscv: k1: dts: enable pwm for bananapi f3 board
+b0469d0c | 2025-05-20 | zhangmeng | riscv: config: enable pxa-pwm driver for spacemit k1
+702b677d | 2025-05-19 | zhangmeng | riscv: k1: dts: add pwm support for spacemit k1
+cf90878f | 2025-05-19 | zhangmeng | driver: pwm: update pwm-pxa for support spacemit k1
+375c88dc | 2025-05-21 | zhangmeng | riscv: k1: dts: enable qspi for bananapi f3 board
+13fa3055 | 2025-05-20 | zhangmeng | riscv: config: enable qspi driver for spacemit k1
+2b7710ec | 2025-05-19 | zhangmeng | riscv: k1: dts: add qspi support for spacemit k1
+a0fc59f5 | 2025-05-19 | zhangmeng | driver: k1: add qspi driver support for spacemit k1
+8dc12023 | 2025-05-21 | zhangmeng | riscv: k1: dts: enable spi-3 for bananapi f3 board
+6315ee7d | 2025-05-20 | zhangmeng | riscv: config: enable spi driver for spacemit k1
+a0471cb0 | 2025-05-19 | zhangmeng | riscv: k1: dts: add spi support for spacemit k1
+c878e67e | 2025-05-19 | zhangmeng | driver: k1: add spi driver support for spacemit k1
+91f9f998 | 2025-05-21 | zhangmeng | riscv: k1: dts: enable i2c2 and i2c8 for bananapi f3 board
+2bc663ed | 2025-05-20 | zhangmeng | riscv: config: enable i2c driver for spacemit k1
+7a604e34 | 2025-05-19 | zhangmeng | riscv: k1: dts: add i2c support for spacemit k1
+4e07a6a3 | 2025-05-19 | zhangmeng | driver: k1: add i2c driver support for spacemit k1
+4f71cb91 | 2025-05-20 | zhangmeng | riscv: config: enable dma driver for spacemit k1
+4fc0e0f0 | 2025-05-19 | zhangmeng | riscv: k1: dts: add dma support for spacemit k1
+f508febb | 2025-05-17 | zhangmeng | driver: k1: add dma driver support for spacemit k1
+196f8a2d | 2025-05-19 | zhangmeng | riscv: k1: dt-bindings: support dma binding for spacemit k1 soc
+3d25a87c | 2025-05-20 | zhangmeng | riscv: config: enable memory range driver for spacemit k1
+1d31ba33 | 2025-05-17 | zhangmeng | riscv: k1: dts: add memory ranges define
+8d2ad892 | 2025-05-17 | zhangmeng | driver: k1: add an interconnect process driver
+042f1b02 | 2025-03-01 | zhangmeng | riscv: config: enable serial driver for spacemit k1
+33e28339 | 2025-02-20 | zhangmeng | riscv: k1x: dts: add uart support for spacemit k1x soc
+870f3232 | 2025-02-20 | zhangmeng | driver: k1x: add uart serial driver support for spacemit k1x
+5cda23a6 | 2025-02-25 | zhangmeng | riscv: k1x: config: enable gpio driver for spacemit k1
+9f16f905 | 2025-02-20 | zhangmeng | riscv: k1x: dts: add gpio support spacemit k1x soc
+4d7acbc9 | 2025-02-20 | zhangmeng | driver: k1x: add gpio driver for spacemit k1
+1873d080 | 2025-02-25 | zhangmeng | riscv: k1x: config: enable pinctrl driver for spacemit k1
+756dab24 | 2025-02-20 | zhangmeng | riscv: k1x: dts: add pinctrl support for spacemit k1x soc
+42a4d99a | 2025-02-20 | zhangmeng | driver: k1x: add pinctrl driver for spacemit k1x
+5add2498 | 2025-02-20 | zhangmeng | riscv: k1x: dt-bindings: support pinctrl binding for spacemit k1x soc
+dacec020 | 2025-02-25 | zhangmeng | riscv: k1x: config: enable reset driver for spacemit k1
+2583558f | 2025-02-19 | zhangmeng | riscv: k1x: dts: add reset support for spacemit k1
+4360409b | 2025-02-19 | zhangmeng | driver: k1x: add reset driver for spacemit k1
+f831039f | 2025-02-19 | zhangmeng | riscv: k1x: dt-bindings: add reset dt-bindings for spacemit k1
+8bbe2b4c | 2025-02-25 | zhangmeng | riscv: k1x: config: enable clock driver for spacemit k1
+f36448a7 | 2025-02-19 | zhangmeng | riscv: k1x: dts: add clock support for spacemit k1
+3e7eaebe | 2025-02-19 | zhangmeng | driver: k1x: clk: add clock driver for spacemit k1
+321dd398 | 2025-02-19 | zhangmeng | riscv: k1x: dt-bindings: add clock dt-bindings for spacemit k1
+04d67b22 | 2025-02-18 | zhangmeng | riscv: k1x: add spacemit k1 soc support

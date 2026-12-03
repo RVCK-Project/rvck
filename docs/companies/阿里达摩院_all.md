@@ -3,10 +3,10 @@
 <div style="background-color: #F4433620; padding: 15px; border-radius: 8px; border-left: 5px solid #F44336;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 302</li>
-<li><strong>统计时间</strong>: 2026-12-02 22:46:59</li>
+<li><strong>贡献提交数</strong>: 484</li>
+<li><strong>统计时间</strong>: 2026-12-03 09:28:47</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
-<li><strong>起始标签</strong>: 最近1000个提交</li>
+<li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
 </div>
 
@@ -18,9 +18,9 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [0698c850](https://github.com/RVCK-Project/rvck/commit/0698c8509ec1447e82134483912ded34f881589c) | 2026-12-02 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration |
-| [bc3b186a](https://github.com/RVCK-Project/rvck/commit/bc3b186a7b6c7916ebadfac448794d3450d8cda2) | 2026-12-02 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_a... |
-| [9de0f2c3](https://github.com/RVCK-Project/rvck/commit/9de0f2c38151884334b658444b08a903451c9ff1) | 2026-12-02 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_at... |
+| [3d8807fd](https://github.com/RVCK-Project/rvck/commit/3d8807fdf8d3e40da0ae1c1a3dec5980621f175f) | 2026-12-03 | Xie Bo | [DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration |
+| [56b57863](https://github.com/RVCK-Project/rvck/commit/56b5786327188ca7eb5e21317d3b3bde56fa7fc1) | 2026-12-03 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_a... |
+| [8f16da6e](https://github.com/RVCK-Project/rvck/commit/8f16da6efbedc8032159ee01b84eb4a5070f8d5c) | 2026-12-03 | Jiakai Xu | [DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_at... |
 | [a216a86e](https://github.com/RVCK-Project/rvck/commit/a216a86ea62fda9e3ec82f669ee59088cdc967b4) | 2026-11-26 | Dong Yan | riscv: rvck_defconfig: enable DesignWare PCIe PMU module |
 | [8960b88b](https://github.com/RVCK-Project/rvck/commit/8960b88b5ab4dcb099ea033901bd43f7991c95a0) | 2026-11-04 | Dong Yan | perf/dwc_pcie: Clear lane event bitmap before group validation |
 | [5a52db5e](https://github.com/RVCK-Project/rvck/commit/5a52db5e435d3837320170390c257248458832fe) | 2025-09-23 | Ilkka Koskinen | perf/dwc_pcie: Fix use of uninitialized variable |
@@ -320,9 +320,191 @@
 | [9e2d5f5e](https://github.com/RVCK-Project/rvck/commit/9e2d5f5ef659a9e0c561866d4b4f32ad536a251a) | 2026-03-10 | ZhenXing Zhu | Revert "dtb:lipi:enable VI module config" |
 | [e48861d4](https://github.com/RVCK-Project/rvck/commit/e48861d4c03d5b9b8a82666f49963c2e06e89e34) | 2026-03-10 | ZhenXing Zhu | Revert "dts: th1520: add vdec venc and video mem device node" |
 | [8b0d0913](https://github.com/RVCK-Project/rvck/commit/8b0d09133cb0715f59adfbc84c2e8b1ca25bacd8) | 2026-03-10 | ZhenXing Zhu | Revert "chore: use xuantie instead of thead" |
+| [f477c97f](https://github.com/RVCK-Project/rvck/commit/f477c97fc1533f808d292e32f2b7283a4d45b0d9) | 2023-09-21 | Yu Chien Peter Lin | riscv: Introduce NAPOT field to PTDUMP |
+| [6341e12f](https://github.com/RVCK-Project/rvck/commit/6341e12f94604d0efbd4c4290ba47a115e583957) | 2023-09-21 | Yu Chien Peter Lin | riscv: Introduce PBMT field to PTDUMP |
+| [5e684010](https://github.com/RVCK-Project/rvck/commit/5e68401003b1e9331c33c90188e01975ac94b18e) | 2023-09-21 | Yu Chien Peter Lin | riscv: Improve PTDUMP to show RSW with non-zero value |
+| [fe2b061d](https://github.com/RVCK-Project/rvck/commit/fe2b061d08493d286bfc85776476738056b6c47e) | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add commandline option for SBI PMU test |
+| [665e48f5](https://github.com/RVCK-Project/rvck/commit/665e48f5c895e72268848a2dda34716cd8ba2c4a) | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add a test for counter overflow |
+| [0333a4b6](https://github.com/RVCK-Project/rvck/commit/0333a4b699d68222d87823739018685dd192916d) | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add a test for PMU snapshot functionality |
+| [c755dbe3](https://github.com/RVCK-Project/rvck/commit/c755dbe317ef8dd135e9fd77eb8d1c4a87a4f46e) | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add SBI PMU selftest |
+| [228500aa](https://github.com/RVCK-Project/rvck/commit/228500aa3304ec12f05a9b9ab362d9db501e323c) | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add SBI PMU extension definitions |
+| [437d8c01](https://github.com/RVCK-Project/rvck/commit/437d8c01da94f273ae146a532ebc189934ca3391) | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add Sscofpmf to get-reg-list test |
+| [8a832934](https://github.com/RVCK-Project/rvck/commit/8a832934d834ce9beb02a27766ad063f9a6da65d) | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Add helper functions for extension checks |
+| [964d0302](https://github.com/RVCK-Project/rvck/commit/964d0302bfa11320b30bf9d13ba90d1d63fe0678) | 2024-04-20 | Atish Patra | KVM: riscv: selftests: Move sbi definitions to its own header file |
+| [eeeab06e](https://github.com/RVCK-Project/rvck/commit/eeeab06ec995e7036762b07c510b44340c1ad9b7) | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Add sstc timer test |
+| [0db91027](https://github.com/RVCK-Project/rvck/commit/0db91027f096d383fafa65dd452d7e5c74a20bc0) | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Change vcpu_has_ext to a common function |
+| [7eb3910c](https://github.com/RVCK-Project/rvck/commit/7eb3910cd4c450dd5c13076786027d5f24f669e7) | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Add guest helper to get vcpu id |
+| [facf7a9a](https://github.com/RVCK-Project/rvck/commit/facf7a9aadcf895580c22aef15186c5b5a82a5f4) | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Add exception handling support |
+| [4b82bc1f](https://github.com/RVCK-Project/rvck/commit/4b82bc1fca40c1763bed67a186a496755bd5135a) | 2024-01-22 | Haibo Xu | KVM: arm64: selftests: Split arch_timer test code |
+| [3b3c1202](https://github.com/RVCK-Project/rvck/commit/3b3c12028d8a7154ce52b576f429d643f906b797) | 2024-01-22 | Paolo Bonzini | selftests/kvm: Fix issues with $(SPLIT_TESTS) |
+| [f8df84b8](https://github.com/RVCK-Project/rvck/commit/f8df84b8f278d26dd93ff372efcec64036aca5bb) | 2024-04-20 | Atish Patra | RISC-V: KVM: Improve firmware counter read function |
+| [b8c175ed](https://github.com/RVCK-Project/rvck/commit/b8c175ed3ad9d244e76bbe843867beb9abb4965b) | 2024-04-20 | Atish Patra | RISC-V: KVM: Support 64 bit firmware counters on RV32 |
+| [42a3e5f7](https://github.com/RVCK-Project/rvck/commit/42a3e5f7c4f7a9879c47bff31d3812aef1d9d290) | 2024-04-20 | Atish Patra | RISC-V: KVM: Add perf sampling support for guests |
+| [ba887e85](https://github.com/RVCK-Project/rvck/commit/ba887e8536da51c8e47f32ae7901813a737ae5e5) | 2024-04-20 | Atish Patra | RISC-V: KVM: Implement SBI PMU Snapshot feature |
+| [7007e7d3](https://github.com/RVCK-Project/rvck/commit/7007e7d360abe42a88fad93cb177ef7a8a4923f5) | 2024-04-20 | Atish Patra | RISC-V: KVM: No need to exit to the user space if perf event failed |
+| [0c531e4c](https://github.com/RVCK-Project/rvck/commit/0c531e4c6127c9d7ad850d1832929c1cd7e82cd7) | 2024-04-20 | Atish Patra | RISC-V: KVM: No need to update the counter value during reset |
+| [b6f87d55](https://github.com/RVCK-Project/rvck/commit/b6f87d55f97012da0c29f8fc738ed8d2c751ae0b) | 2024-04-20 | Atish Patra | drivers/perf: riscv: Implement SBI PMU snapshot function |
+| [92fb3953](https://github.com/RVCK-Project/rvck/commit/92fb39530b4f7a5f6908b905f6fa28ee51dac5c9) | 2024-04-20 | Atish Patra | drivers/perf: riscv: Fix counter mask iteration for RV32 |
+| [62ea6b82](https://github.com/RVCK-Project/rvck/commit/62ea6b82846ec6e9a8383041c15ea04a56e71362) | 2024-04-20 | Atish Patra | RISC-V: Use the minor version mask while computing sbi version |
+| [ee720db7](https://github.com/RVCK-Project/rvck/commit/ee720db73c7c2bd7c710cfdcd78d670a9b42710b) | 2024-04-20 | Atish Patra | RISC-V: KVM: Rename the SBI_STA_SHMEM_DISABLE to a generic name |
+| [7006eb77](https://github.com/RVCK-Project/rvck/commit/7006eb7729dd8c9d5bf4a0727ed1e681d1f18493) | 2024-04-20 | Atish Patra | RISC-V: Add SBI PMU snapshot definitions |
+| [91543986](https://github.com/RVCK-Project/rvck/commit/91543986460577db4cdbfd63df6af0802cb54483) | 2024-04-20 | Atish Patra | drivers/perf: riscv: Use BIT macro for shifting operations |
+| [fc5ae2e9](https://github.com/RVCK-Project/rvck/commit/fc5ae2e906f637aa4f85e4893de1271d9e05e43e) | 2024-04-20 | Atish Patra | drivers/perf: riscv: Read upper bits of a firmware counter |
+| [d4b21b3d](https://github.com/RVCK-Project/rvck/commit/d4b21b3d8128f2ef965ce0fac4efb8bd1de4a97b) | 2024-04-20 | Atish Patra | RISC-V: Add FIRMWARE_READ_HI definition |
+| [7a7f9208](https://github.com/RVCK-Project/rvck/commit/7a7f9208ebbd61ad7e1eb10d24490120b058c31d) | 2024-04-20 | Atish Patra | RISC-V: Fix the typo in Scountovf CSR name |
+| [307c32a4](https://github.com/RVCK-Project/rvck/commit/307c32a46b49ccada002abe089e7f87f2a216cba) | 2023-12-20 | Andrew Jones | RISC-V: KVM: selftests: Add get-reg-list test for STA registers |
+| [e9a0a88f](https://github.com/RVCK-Project/rvck/commit/e9a0a88f234d8b3011c916b80f3f1b8a1ad9b742) | 2023-12-20 | Andrew Jones | RISC-V: KVM: selftests: Add steal_time test support |
+| [2276d407](https://github.com/RVCK-Project/rvck/commit/2276d407ee3650042bc45457fbcdf77c6aa1afb3) | 2023-12-20 | Andrew Jones | RISC-V: KVM: selftests: Add guest_sbi_probe_extension |
+| [d347cea5](https://github.com/RVCK-Project/rvck/commit/d347cea59accec2a41c4c51ae58e2696c5e13586) | 2023-12-20 | Andrew Jones | RISC-V: KVM: selftests: Move sbi_ecall to processor.c |
+| [32b27c1d](https://github.com/RVCK-Project/rvck/commit/32b27c1dc600a5bf19be766e747e0b1a3c31bdf3) | 2023-12-20 | Andrew Jones | RISC-V: KVM: Implement SBI STA extension |
+| [31d9fa0c](https://github.com/RVCK-Project/rvck/commit/31d9fa0ce58d47945b7554af2af6bc0476bc242e) | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add support for SBI STA registers |
+| [395c7c0e](https://github.com/RVCK-Project/rvck/commit/395c7c0e2cceb0e8569ada10cb86ea6b0e512e70) | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add support for SBI extension registers |
+| [c2d43db0](https://github.com/RVCK-Project/rvck/commit/c2d43db0ccb19ad8d2b410eeb7f0b86b4336597b) | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add SBI STA info to vcpu_arch |
+| [adb9f889](https://github.com/RVCK-Project/rvck/commit/adb9f8890dc1dcdb7cbc1c9d84de0c5934476d83) | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add steal-update vcpu request |
+| [b80f1605](https://github.com/RVCK-Project/rvck/commit/b80f1605be6fb22919c0ea5e26deecd2b872cb36) | 2023-12-20 | Andrew Jones | RISC-V: KVM: Add SBI STA extension skeleton |
+| [70610d1d](https://github.com/RVCK-Project/rvck/commit/70610d1d78a9aec3660573fa38bd64520fa42b31) | 2023-12-20 | Andrew Jones | RISC-V: paravirt: Implement steal-time support |
+| [361e58d7](https://github.com/RVCK-Project/rvck/commit/361e58d7b200f6265581c025105cb83e1960ac20) | 2023-12-20 | Andrew Jones | RISC-V: Add SBI STA extension definitions |
+| [04942f83](https://github.com/RVCK-Project/rvck/commit/04942f83af78dfea2312ff1d9a8503ca769cf67b) | 2023-12-20 | Andrew Jones | RISC-V: paravirt: Add skeleton for pv-time support |
+| [5bbbf73c](https://github.com/RVCK-Project/rvck/commit/5bbbf73cbdfe31b31ca9504cbd3efd23cdc1d534) | 2023-12-13 | Andrew Jones | KVM: riscv: selftests: Add RISCV_SBI_EXT_REG |
+| [e2bbcc0f](https://github.com/RVCK-Project/rvck/commit/e2bbcc0f82f1b417f7d7f3949a95cdb27467f1c4) | 2023-12-13 | Andrew Jones | RISC-V: KVM: Make SBI uapi consistent with ISA uapi |
+| [e97b59b2](https://github.com/RVCK-Project/rvck/commit/e97b59b206f12270872622e2407ac14a61f55508) | 2023-11-28 | Anup Patel | KVM: riscv: selftests: Generate ISA extension reg_list using macros |
+| [87c70217](https://github.com/RVCK-Project/rvck/commit/87c7021765a2831f90279159f89764e44469a105) | 2023-10-19 | Thomas Huth | KVM: selftests: Use TAP in the steal_time test |
+| [70058c71](https://github.com/RVCK-Project/rvck/commit/70058c7100c30f3fa897c34c1b738e92439a87a8) | 2023-09-20 | Andrew Jones | KVM: riscv: selftests: get-reg-list print_reg should never fail |
+| [4bc5ab01](https://github.com/RVCK-Project/rvck/commit/4bc5ab019428b87af6af82987f3bcb42b8ccdeac) | 2023-08-17 | Andrew Jones | KVM: selftests: Add array order helpers to riscv get-reg-list |
+| [717baacf](https://github.com/RVCK-Project/rvck/commit/717baacf9c205b811233a9242054628cdda7514c) | 2024-01-22 | Haibo Xu | KVM: riscv: selftests: Switch to use macro from csr.h |
+| [8c4ef64d](https://github.com/RVCK-Project/rvck/commit/8c4ef64d38d1f76667a5f5010057a6a751974663) | 2024-01-22 | Haibo Xu | tools: riscv: Add header file vdso/processor.h |
+| [a8cb017b](https://github.com/RVCK-Project/rvck/commit/a8cb017b3a0d30dfa2fece467bb87ae67f015ea9) | 2024-01-22 | Haibo Xu | tools: riscv: Add header file csr.h |
+| [2d62d2aa](https://github.com/RVCK-Project/rvck/commit/2d62d2aa1726e89fa42ef9881a356be030a56180) | 2024-11-08 | Charlie Jenkins | riscv: Fix default misaligned access trap |
+| [6d59b7a1](https://github.com/RVCK-Project/rvck/commit/6d59b7a132d2656997b25303258aea07398c8b26) | 2025-12-06 | Eric Biggers | lib/crypto: riscv: Depend on RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS |
+| [af965c8e](https://github.com/RVCK-Project/rvck/commit/af965c8e6ff2fa7bc822a547bfc55c958c8ab85c) | 2025-03-04 | Andrew Jones | Documentation/kernel-parameters: Add riscv unaligned speed parameters |
+| [ec4ac147](https://github.com/RVCK-Project/rvck/commit/ec4ac147b3b27cf9d40e4967a517cf65bfb39500) | 2025-03-04 | Andrew Jones | riscv: Add parameter for skipping access speed tests |
+| [dbf8fa40](https://github.com/RVCK-Project/rvck/commit/dbf8fa408c5ef167acb438371693636dcc8809d9) | 2025-03-04 | Andrew Jones | riscv: Fix set up of vector cpu hotplug callback |
+| [566449f7](https://github.com/RVCK-Project/rvck/commit/566449f7849bee3336c8bdddc2feae6b6232110e) | 2025-03-04 | Andrew Jones | riscv: Fix set up of cpu hotplug callbacks |
+| [5e7409d7](https://github.com/RVCK-Project/rvck/commit/5e7409d7caa7b4a44ed462f4623192053865352d) | 2025-03-04 | Andrew Jones | riscv: Change check_unaligned_access_speed_all_cpus to void |
+| [f9fd18c3](https://github.com/RVCK-Project/rvck/commit/f9fd18c37c460ad2230007ebf31a3f3d1affd170) | 2025-03-04 | Andrew Jones | riscv: Fix check_unaligned_access_all_cpus |
+| [67cba207](https://github.com/RVCK-Project/rvck/commit/67cba207bc22e1aa4c0785b6083bfd6a1cefece9) | 2025-03-04 | Andrew Jones | riscv: Fix riscv_online_cpu_vec |
+| [668bd506](https://github.com/RVCK-Project/rvck/commit/668bd5067fe509247a339a451484b2da63da0334) | 2025-03-04 | Andrew Jones | riscv: Annotate unaligned access init functions |
+| [9d63062a](https://github.com/RVCK-Project/rvck/commit/9d63062ac871ca1793a6545691d53f99e46dbcb2) | 2024-10-17 | Jesse Taube | RISC-V: hwprobe: Document unaligned vector perf key |
+| [65f8e109](https://github.com/RVCK-Project/rvck/commit/65f8e109cf5c60ce4887379f2867a1ba9832549f) | 2024-10-17 | Jesse Taube | RISC-V: Report vector unaligned access speed hwprobe |
+| [1cfbc638](https://github.com/RVCK-Project/rvck/commit/1cfbc6385df85aef4be9f0b892371a487fad0d02) | 2024-10-17 | Jesse Taube | RISC-V: Detect unaligned vector accesses supported |
+| [cb654358](https://github.com/RVCK-Project/rvck/commit/cb654358422d14aae9a47cbc09edf38ca6bce248) | 2024-10-17 | Jesse Taube | RISC-V: Replace RISCV_MISALIGNED with RISCV_SCALAR_MISALIGNED |
+| [1cf9371d](https://github.com/RVCK-Project/rvck/commit/1cf9371d7526b4248ad392f4bfb07468eb165eb6) | 2024-10-17 | Jesse Taube | RISC-V: Scalar unaligned access emulated on hotplug CPUs |
+| [d8807f52](https://github.com/RVCK-Project/rvck/commit/d8807f52bab4d51e732b20a824c5dcd2cb5c426c) | 2024-10-17 | Jesse Taube | RISC-V: Check scalar unaligned access on all CPUs |
+| [759c9353](https://github.com/RVCK-Project/rvck/commit/759c935342c81a46f096a308cf22044adba17e10) | 2024-08-14 | Samuel Holland | riscv: misaligned: Restrict user access to kernel memory |
+| [cb435155](https://github.com/RVCK-Project/rvck/commit/cb435155115ffb1074642e94fa885b7d2792357b) | 2024-08-09 | Evan Green | RISC-V: hwprobe: Add SCALAR to misaligned perf defines |
+| [bc07795a](https://github.com/RVCK-Project/rvck/commit/bc07795aa9fa9ba3c3b227bf4a8b60db549bbf4e) | 2024-08-09 | Evan Green | RISC-V: hwprobe: Add MISALIGNED_PERF key |
+| [360eb6e7](https://github.com/RVCK-Project/rvck/commit/360eb6e7b19c78344e8d7ad83d808d23a0826b6a) | 2024-03-17 | Xingyou Chen | riscv: typo in comment for get_f64_reg |
+| [54df9234](https://github.com/RVCK-Project/rvck/commit/54df92348954aeaa216d2b7940c632853626f60b) | 2024-03-08 | Charlie Jenkins | riscv: Set unaligned access speed at compile time |
+| [0ee62605](https://github.com/RVCK-Project/rvck/commit/0ee62605834781ed3fd0e912e71a3e840858b9a4) | 2024-03-08 | Charlie Jenkins | riscv: Decouple emulated unaligned accesses from access speed |
+| [1835d287](https://github.com/RVCK-Project/rvck/commit/1835d287e6f2c9721967fd38549fb81b24084398) | 2024-03-08 | Charlie Jenkins | riscv: Only check online cpus for emulated accesses |
+| [3b4c29aa](https://github.com/RVCK-Project/rvck/commit/3b4c29aaa4b275dd524e34c2d7fac25f5f60b463) | 2024-03-08 | Charlie Jenkins | riscv: lib: Introduce has_fast_unaligned_access() |
+| [21932137](https://github.com/RVCK-Project/rvck/commit/219321378a884b36a00b703ffd86e6a4a916af38) | 2024-02-12 | Eric Biggers | crypto: riscv - add vector crypto accelerated AES-CBC-CTS |
+| [ecfab8aa](https://github.com/RVCK-Project/rvck/commit/ecfab8aacb6d325fcb84c3ba1c625bb518348a3c) | 2024-02-06 | Clément Léger | riscv: misaligned: remove CONFIG_RISCV_M_MODE specific code |
+| [b2f47c15](https://github.com/RVCK-Project/rvck/commit/b2f47c151f7bb569050611c4feaec526ac5ad411) | 2024-01-08 | Charlie Jenkins | kunit: Add tests for csum_ipv6_magic and ip_fast_csum |
+| [d4a6b925](https://github.com/RVCK-Project/rvck/commit/d4a6b925e3c196c4aaeed071e564dc056951b5bd) | 2024-01-08 | Charlie Jenkins | riscv: Add checksum library |
+| [8fd2adc5](https://github.com/RVCK-Project/rvck/commit/8fd2adc53d2675bfb334b9f3f242684e20a865c5) | 2024-01-08 | Charlie Jenkins | riscv: Add checksum header |
+| [b2d58ebf](https://github.com/RVCK-Project/rvck/commit/b2d58ebf40aa7046d827b072e1ac28fcc37a3b35) | 2024-01-08 | Charlie Jenkins | riscv: Add static key for misaligned accesses |
+| [f5275ad7](https://github.com/RVCK-Project/rvck/commit/f5275ad791773840395d5b0c3fd7600e313af761) | 2024-01-08 | Charlie Jenkins | asm-generic: Improve csum_fold |
+| [116e6e8f](https://github.com/RVCK-Project/rvck/commit/116e6e8f24394e2c5d1625a6927d4445a2476b58) | 2023-12-25 | Jisheng Zhang | riscv: select DCACHE_WORD_ACCESS for efficient unaligned access HW |
+| [81708fad](https://github.com/RVCK-Project/rvck/commit/81708fadb427a8af3ced56d4025f99bd385b48e0) | 2023-12-25 | Jisheng Zhang | riscv: introduce RISCV_EFFICIENT_UNALIGNED_ACCESS |
+| [bcdd3e63](https://github.com/RVCK-Project/rvck/commit/bcdd3e6391cdd216cffb04cc30c886ae64371e83) | 2023-11-23 | Ben Dooks | riscv; fix __user annotation in save_v_state() |
+| [edc91d33](https://github.com/RVCK-Project/rvck/commit/edc91d335410702d89ae600c591ea3e357392d70) | 2023-11-23 | Ben Dooks | riscv: fix __user annotation in traps_misaligned.c |
+| [f2e12eea](https://github.com/RVCK-Project/rvck/commit/f2e12eea688d2c7dc6fd11f86e2791580a70083e) | 2023-11-06 | Evan Green | RISC-V: Show accurate per-hart isa in /proc/cpuinfo |
+| [b9f5272a](https://github.com/RVCK-Project/rvck/commit/b9f5272a86492745ab07ae4957e57864f7f20b0f) | 2026-02-02 | Chen Pei | Revert "riscv:uprobe: fix flush_icache to ensure that instructions are refreshed... |
+| [7f182250](https://github.com/RVCK-Project/rvck/commit/7f182250471799f4681dde77acd594dddedf31e5) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated SM4 |
+| [8c9d718f](https://github.com/RVCK-Project/rvck/commit/8c9d718fe838c79d20ad04312121f5c4ccb6e08c) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated SM3 |
+| [5a1099c9](https://github.com/RVCK-Project/rvck/commit/5a1099c95fe0c42cb9b60e968c1db4e749997636) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated SHA-{512,384} |
+| [5dca2281](https://github.com/RVCK-Project/rvck/commit/5dca2281b0fa178530362c0f39bac5d237c7835f) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated SHA-{256,224} |
+| [e181f6c7](https://github.com/RVCK-Project/rvck/commit/e181f6c7f197e10d0f984770ef955ea056068f11) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated GHASH |
+| [f873a4f3](https://github.com/RVCK-Project/rvck/commit/f873a4f3aa047bf54d5cece2b727f662336b69cf) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated ChaCha20 |
+| [9755d634](https://github.com/RVCK-Project/rvck/commit/9755d6342b8b6ff8d0a711197748385fd73f2ab9) | 2024-01-21 | Jerry Shih | crypto: riscv - add vector crypto accelerated AES-{ECB,CBC,CTR,XTS} |
+| [4f63b78e](https://github.com/RVCK-Project/rvck/commit/4f63b78eaef5a6b071630e249b36e7726930c06e) | 2024-01-21 | Heiko Stuebner | RISC-V: hook new crypto subdir into build-system |
+| [fce0814e](https://github.com/RVCK-Project/rvck/commit/fce0814e6433eebac204582a784dcb1ff1254094) | 2024-01-21 | Eric Biggers | RISC-V: add TOOLCHAIN_HAS_VECTOR_CRYPTO |
+| [e03c11a8](https://github.com/RVCK-Project/rvck/commit/e03c11a86910b16884af06efee6d04bef76b20ba) | 2024-01-21 | Heiko Stuebner | RISC-V: add helper function to read the vector VLEN |
+| [28729d25](https://github.com/RVCK-Project/rvck/commit/28729d2573490fd980ffe04759b5b3e0544e78e5) | 2023-10-12 | Ian Rogers | perf pmu: Lazily compute default config |
+| [062d0cf7](https://github.com/RVCK-Project/rvck/commit/062d0cf75217e6c27d3198fd4dc91a3a1a1c459a) | 2023-10-12 | Ian Rogers | perf pmu-events: Remember the perf_events_map for a PMU |
+| [1007e9a5](https://github.com/RVCK-Project/rvck/commit/1007e9a5293d1cd2bf2216b7967b6c3e4f237e51) | 2023-10-12 | Ian Rogers | perf pmu: Const-ify perf_pmu__config_terms |
+| [4e31dd39](https://github.com/RVCK-Project/rvck/commit/4e31dd396ce3503f75ff51f33824800a91b69c5e) | 2023-10-12 | Ian Rogers | perf pmu: Const-ify file APIs |
+| [8ded172c](https://github.com/RVCK-Project/rvck/commit/8ded172c14e77ed9e58340b5747763806096b7b5) | 2023-10-12 | Ian Rogers | perf arm-spe: Move PMU initialization from default config code |
+| [88daf4b7](https://github.com/RVCK-Project/rvck/commit/88daf4b770c40a90c79a2c6a057f1a85da40b16a) | 2023-10-12 | Ian Rogers | perf intel-pt: Move PMU initialization from default config code |
+| [22d727bd](https://github.com/RVCK-Project/rvck/commit/22d727bd24f72382d19fffcafcb7f3ebd8ee4c88) | 2023-10-12 | Ian Rogers | perf pmu: Rename perf_pmu__get_default_config to perf_pmu__arch_init |
+| [b8b21226](https://github.com/RVCK-Project/rvck/commit/b8b21226401ec81b09e40d007f7de5738747ef4d) | 2023-09-24 | Ian Rogers | perf pmus: Make PMU alias name loading lazy |
+| [2c6c2e4d](https://github.com/RVCK-Project/rvck/commit/2c6c2e4d945e595acd20cf60e7256885620f5507) | 2023-09-01 | Ian Rogers | perf parse-events: Introduce 'struct parse_events_terms' |
+| [0a60fae9](https://github.com/RVCK-Project/rvck/commit/0a60fae9d47dee97ed78f708fab2aa0000e779f7) | 2023-09-01 | Ian Rogers | perf parse-events: Copy fewer term lists |
+| [55eda245](https://github.com/RVCK-Project/rvck/commit/55eda2455c0f0e5a2357a35fa2fc0c18957a0376) | 2023-09-01 | Ian Rogers | perf parse-events: Avoid enum casts |
+| [aed576f0](https://github.com/RVCK-Project/rvck/commit/aed576f094f52c047fa7d15a7f047c28c369da06) | 2023-09-01 | Ian Rogers | perf parse-events: Tidy up str parameter |
+| [ed60b56e](https://github.com/RVCK-Project/rvck/commit/ed60b56eab46742c47c5a3df7a56c3ea08c8d870) | 2023-09-01 | Ian Rogers | perf parse-events: Remove unnecessary __maybe_unused |
+| [49bb2314](https://github.com/RVCK-Project/rvck/commit/49bb2314ad8c7aa75c01367f84ebe9b72efb460d) | 2024-04-22 | Shenlin Liang | perf kvm/riscv: Port perf kvm stat to RISC-V |
+| [03d133f3](https://github.com/RVCK-Project/rvck/commit/03d133f3210d092c61c306aefa054e31c9bbb600) | 2024-04-22 | Shenlin Liang | RISCV: KVM: add tracepoints for entry and exit events |
+| [39c06b63](https://github.com/RVCK-Project/rvck/commit/39c06b63bb687805f709bede7f6ff23447f35fdb) | 2024-06-21 | Huaming | defconfig:th1520: enable cma config |
+| [42150937](https://github.com/RVCK-Project/rvck/commit/42150937d3146b386eda7ffa8b29e2011d2394dd) | 2024-09-06 | Guo Ren | riscv: mm: Add support for Svinval extension |
+| [f6c81e23](https://github.com/RVCK-Project/rvck/commit/f6c81e233c471fb9f724ba13751a6de7e75f98a0) | 2024-09-04 | Guo Ren | riscv: Add ACLINT SSWI support |
+| [581df8c6](https://github.com/RVCK-Project/rvck/commit/581df8c60f32d36e67bf63faf09ed01ad92be54b) | 2024-07-29 | forain | drm: Fix HDMI hot-plug problem |
+| [eadc0982](https://github.com/RVCK-Project/rvck/commit/eadc09821f6f11411b2b28a6f58321c81d9a3bda) | 2024-07-25 | Hao Li | gpu/drm: hdmi: Add hdmi debounce to enhance hdmi plugin/out stable |
+| [4e645d82](https://github.com/RVCK-Project/rvck/commit/4e645d82846a1a968dde854be2ee16b68f2304f2) | 2024-07-21 | David Li | audio: th1520: fixup compile warning of i2s driver |
+| [1c8753ca](https://github.com/RVCK-Project/rvck/commit/1c8753ca97ecdd724b4abdbecf90baaedef6cc42) | 2024-07-12 | David Li | dmaengine: dw-axi-dmac: Add support for Xuantie TH1520 DMA |
+| [f30a376a](https://github.com/RVCK-Project/rvck/commit/f30a376abd88275539fc70a9446c4d1faf80a276) | 2024-07-04 | Chen Pei | arch:rsicv:select ARCH_HAS_DMA_WRITE_COMBINE |
+| [a337857c](https://github.com/RVCK-Project/rvck/commit/a337857c68850fc4a1b3c83327a5a990e26e021d) | 2024-07-01 | Xiangyi Zeng | drivers: pinctrl: correct th1520 audio i2c1 bit mapping table |
+| [478dc43f](https://github.com/RVCK-Project/rvck/commit/478dc43fa2d22814b3ea76a65c94782f850d4916) | 2024-06-30 | Huaming | driver:padctrl:correct th1520 gpio_1 24/25 cfg |
+| [cc22fc09](https://github.com/RVCK-Project/rvck/commit/cc22fc09e495b9db881a235cf97c6c1b6206ddd1) | 2024-07-04 | Xiangyi Zeng | dts: th1520: add adc vref-supply regulator |
+| [8bd1e1c2](https://github.com/RVCK-Project/rvck/commit/8bd1e1c20acd7c5101ec67a3f621ce5ca25b2159) | 2024-07-04 | Xiangyi Zeng | dts: th1520: add cpu thermal node and device thermal node |
+| [f0902570](https://github.com/RVCK-Project/rvck/commit/f090257056217119c81cf180b1197290f0babf03) | 2024-07-04 | Xiangyi Zeng | drivers: event: add macro definition to control SW_PANIC event |
+| [4a2f29fe](https://github.com/RVCK-Project/rvck/commit/4a2f29fea85d2c37fdf7efc0da24df70aecdb803) | 2024-06-28 | David Li | audio: th1520: enable soundcard feature |
+| [6cecca39](https://github.com/RVCK-Project/rvck/commit/6cecca398daa35a0c0565ffd69f51f9679cc8851) | 2024-06-27 | David Li | audio: th1520: support audiosys pinctrl feature |
+| [ff26f6ff](https://github.com/RVCK-Project/rvck/commit/ff26f6ff258695d74a79e980c7ebe28164b19643) | 2024-06-26 | Xiangyi Zeng | dts: th1520: fix interrupt number config error in dts |
+| [def1f3ba](https://github.com/RVCK-Project/rvck/commit/def1f3ba69f5679d4f427700cb3be88babecde1c) | 2024-06-24 | forain | DPU: add DPU driver for Lichee-Pi-4A board |
+| [c026e29b](https://github.com/RVCK-Project/rvck/commit/c026e29b74364484f3a9314a7da7d4ee0e2037a9) | 2024-06-23 | tingming | dts: th1520: add npu device node |
+| [e10fd38b](https://github.com/RVCK-Project/rvck/commit/e10fd38b16ca672cdfaf4dcb6519f8124a5fa13c) | 2024-06-21 | David Li | codec: audio: add codec driver for Lichee-Pi-4A board |
+| [090d9082](https://github.com/RVCK-Project/rvck/commit/090d9082af374cdcb2ba05578e2c50a2a0e0c0cf) | 2024-06-20 | Chen Pei | riscv: vector: Fix the boot issue compiled using xuantie-toolchain or upstream-t... |
+| [c7179c87](https://github.com/RVCK-Project/rvck/commit/c7179c879096c94e2d16530bbff749b403493057) | 2024-06-19 | Esther Z | drivers: cpufreq: add cpufreq driver. |
+| [e4fd3f11](https://github.com/RVCK-Project/rvck/commit/e4fd3f11215b52af891e452569b2d5757a0c8e15) | 2024-06-18 | Esther Z | riscv: dts: Introduce lichee-pi-4a fixed regulator support. |
+| [040fe81f](https://github.com/RVCK-Project/rvck/commit/040fe81f604be374b1b554c9fd47a619d5eaf6cf) | 2024-06-17 | zhangye | Enable XUANTIE ISA for memcpy performance |
+| [5a9cfb32](https://github.com/RVCK-Project/rvck/commit/5a9cfb32f2184fbad442b598a4b330fed428db2e) | 2024-03-27 | Chen Pei | riscv: build: Support compiling kernel using Xuantie toolchain |
+| [3bb27957](https://github.com/RVCK-Project/rvck/commit/3bb2795702ba70a0ea1fb7674b1bb4ae2cea9c40) | 2024-06-17 | David Li | i2s: remove debug message |
+| [010b5cff](https://github.com/RVCK-Project/rvck/commit/010b5cff9b5068605d94c6b48c5e5068d5ac5a3a) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the aon gpio range configuration error |
+| [e1a93fbe](https://github.com/RVCK-Project/rvck/commit/e1a93fbe1a74a381d304c74dffa20255e0809203) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix spi/qspi1 cs pin duplicate configuration error |
+| [09498883](https://github.com/RVCK-Project/rvck/commit/09498883f3ca494f657085eca1f62f581ee28a9f) | 2024-06-17 | Xiangyi Zeng | riscv:dts: fix the gpio range configuration error |
+| [af30f6c4](https://github.com/RVCK-Project/rvck/commit/af30f6c4095030d785eecd4b0af79ad3ddb13033) | 2024-06-16 | Esther Z | drivers: regulator: add th1520 AON virtual regulator control support. |
+| [46be1efe](https://github.com/RVCK-Project/rvck/commit/46be1efe28f0f44279cacaf2be78a30c63fc7060) | 2024-06-16 | Esther Z | dt-bindings: add AON resource id headfile |
+| [509ae88b](https://github.com/RVCK-Project/rvck/commit/509ae88b27d42d10d3c327ae209ec4952d0b2d0d) | 2024-06-16 | Esther Z | drivers: pmdomain: support th1520 Power domain control. |
+| [1bf3f7cb](https://github.com/RVCK-Project/rvck/commit/1bf3f7cb23a8dadfcb75daf4dce0dc5a074d9090) | 2024-06-15 | David Li | i2s: add i2s driver for XuanTie TH1520 SoC |
+| [0bc95d6c](https://github.com/RVCK-Project/rvck/commit/0bc95d6c5dbfcf687d0d2caa6f2fd51e9c49b4a6) | 2024-06-15 | David Li | configs: xuantie: correct definition of SoC Architecture |
+| [ab15b353](https://github.com/RVCK-Project/rvck/commit/ab15b3530e035fdbd7c854afbeaf1e5d142b203e) | 2024-06-11 | lst | i2c: designware: add support for hcnt/lcnt got from dt |
+| [8593e462](https://github.com/RVCK-Project/rvck/commit/8593e462fef79b767346abbfa3516fc6ea725c60) | 2024-06-06 | Xiangyi Zeng | riscv:dts:thead: Add TH1520 event and watchdog device node |
+| [7d50392e](https://github.com/RVCK-Project/rvck/commit/7d50392ec524eac70d0e770f82b6f0632d5ae865) | 2024-06-06 | Xiangyi Zeng | dt-bindings:wdt: Add Documentation for THEAD TH1520 pmic watchdog |
+| [3ae63b6f](https://github.com/RVCK-Project/rvck/commit/3ae63b6f08ea368cb918c1324c3a4f6880c0f5ea) | 2024-06-06 | Xiangyi Zeng | drivers/watchdog: Add THEAD TH1520 pmic watchdog driver |
+| [ccc2f5b5](https://github.com/RVCK-Project/rvck/commit/ccc2f5b590d6f16f7cfb7a1b5ca0b194d15a0f21) | 2024-06-06 | Xiangyi Zeng | dt-bindings:event: Add Documentation for THEAD TH1520 event driver |
+| [29ab779e](https://github.com/RVCK-Project/rvck/commit/29ab779ef2f87738e8dbe054f13dfaeb0afe3026) | 2024-06-06 | Xiangyi Zeng | drivers/soc/event: Add THEAD TH1520 event driver |
+| [95bae821](https://github.com/RVCK-Project/rvck/commit/95bae821c511062247338c5c66ba27342761362c) | 2024-06-05 | xianbing Zhu | net:stmmac: increase timeout for dma reset |
+| [70121d17](https://github.com/RVCK-Project/rvck/commit/70121d17af3bd7661be3ee71610415746e0c60c1) | 2024-06-05 | xianbing Zhu | stmmac:dwmac-thead: add support for suspend/resume feature |
+| [9d4948d5](https://github.com/RVCK-Project/rvck/commit/9d4948d50f100da178aabe6aae4a522746f17b5c) | 2024-06-04 | xianbing Zhu | net:dwmac-thead: dd ptp clk set and enable |
+| [36b4f9c8](https://github.com/RVCK-Project/rvck/commit/36b4f9c87d8200e6c60faac6b8738da61414237f) | 2024-06-05 | Esther Z | configs: Enable th1520 mailbox. |
+| [9b2547d9](https://github.com/RVCK-Project/rvck/commit/9b2547d954d34aecfd786ea6da49a2711253724c) | 2021-08-10 | fugang.duan | firmware: thead: c910_aon: add th1520 Aon protocol driver |
+| [f2ff58e4](https://github.com/RVCK-Project/rvck/commit/f2ff58e40a49f9a4ccabb1199a296eda030af216) | 2024-06-04 | xianbing Zhu | mmc:sdhci-of-dwcmshc: th1520 add delay line in different mode and sdio rxclk del... |
+| [0b3b602c](https://github.com/RVCK-Project/rvck/commit/0b3b602c772868d2c6731b1509c9a00f575073ab) | 2024-06-03 | xianbing Zhu | mmc:sdhci-of-dwcmshc: th1520 larger tuning max loop count to 128 |
+| [2e574e9b](https://github.com/RVCK-Project/rvck/commit/2e574e9b590d1f2f777ade13b868c555e5af97b7) | 2024-05-31 | xianbing Zhu | dts: th1520: enable sdio1 for wifi card in lichee-pi-4a |
+| [41ece9cb](https://github.com/RVCK-Project/rvck/commit/41ece9cbbaee0ec71ebd74fc21c974c63210e055) | 2024-05-31 | xianbing Zhu | mmc:sdhci-of-dwcmshc: th1520 sdhci add fix io voltage 1v8 |
+| [781a4d9c](https://github.com/RVCK-Project/rvck/commit/781a4d9caa949d2ed3c6205de9c1273217c5c392) | 2024-05-30 | xianbing Zhu | mmc:sdhci-of-dwcmshc: th1520 resolve accss rpmb error in hs400 |
+| [7c4c48b0](https://github.com/RVCK-Project/rvck/commit/7c4c48b0c23148636f5df82398ab18f0f88d32e6) | 2024-05-30 | Xiangyi Zeng | drivers/dmac: add pm suspend/resume for dma driver |
+| [e9af0238](https://github.com/RVCK-Project/rvck/commit/e9af0238d547c74cb647405aaca8cdc410c0b36e) | 2023-08-21 | David Li | audio: th1520: add dma chan str for dmaengine |
+| [356ef792](https://github.com/RVCK-Project/rvck/commit/356ef792409f8f947bf253344ccf93b814189ff3) | 2024-05-30 | Xiangyi Zeng | riscv: dts: thead: Add THEAD TH1520 dmac1 and dmac2 device node |
+| [cb6a3ef4](https://github.com/RVCK-Project/rvck/commit/cb6a3ef4b96dcde84b5aae5b2a2a58d6b7cbe805) | 2023-08-22 | sanyi | STR: fix pca953x resume bug |
+| [0b9d11f0](https://github.com/RVCK-Project/rvck/commit/0b9d11f09ef5be0aee8b0319c15b33e05f532c1c) | 2024-05-28 | Xiangyi Zeng | drivers/iio/adc: add sysfs_remove_file when adc driver removed |
+| [2138f7f7](https://github.com/RVCK-Project/rvck/commit/2138f7f7d18d5ec8a4436be3f1bd190f3c1ceeef) | 2024-05-27 | Xiangyi Zeng | drivers/pvt: add mr75203 driver pm feature and correct temperature coefficient |
+| [b8438dbe](https://github.com/RVCK-Project/rvck/commit/b8438dbed0cde7d8d4df17d6ff45baf3cb5b405a) | 2024-05-27 | Xiangyi Zeng | riscv: dts: thead: Add THEAD TH1520 SPI/QSPI device node |
+| [b8a8facc](https://github.com/RVCK-Project/rvck/commit/b8a8facc3414b5b46dd4e5ac932900b2a586bac6) | 2024-05-27 | Xiangyi Zeng | dt-bindings: spi/qspi: Add Documentation for THEAD TH1520 SPI/QSPI |
+| [e2cd35bb](https://github.com/RVCK-Project/rvck/commit/e2cd35bb02eb5a000ee05d3bc67cbeb5149ac753) | 2024-05-27 | Xiangyi Zeng | drivers/spi: Add THEAD TH1520 QSPI driver |
+| [7635eff1](https://github.com/RVCK-Project/rvck/commit/7635eff1d0d53e4e945ed3cc35e3e1ba77a06efb) | 2024-05-19 | Wei Fu | riscv: dts: thead: Add XuanTie TH1520 Mailbox device node |
+| [de2c0a8c](https://github.com/RVCK-Project/rvck/commit/de2c0a8c6baae036485a5436b9d771b723815fb4) | 2024-05-17 | Fugang Duan | mailbox: add XuanTie TH1520 Mailbox IPC driver |
+| [dfccf72d](https://github.com/RVCK-Project/rvck/commit/dfccf72d9b6fa838344d3e71528f8c77fa7983b6) | 2024-05-19 | Wei Fu | dt-bindings: mailbox: Add a binding file for XuanTie TH1520 Mailbox |
+| [c4ee1a81](https://github.com/RVCK-Project/rvck/commit/c4ee1a8130b9b2a66af09611ce0f799c5001528e) | 2024-05-17 | Xiangyi Zeng | dt-bindings: adc: Add Documentation for THEAD TH1520 ADC |
+| [128bfcbb](https://github.com/RVCK-Project/rvck/commit/128bfcbb5aefc36302ca5078ba435c1bd113eabe) | 2024-05-17 | Xiangyi Zeng | riscv: dts: thead: Add THEAD TH1520 ADC device node |
+| [197da342](https://github.com/RVCK-Project/rvck/commit/197da3423c1f4b3e58a2b056000eea5fa7ecad55) | 2024-05-17 | Xiangyi Zeng | drivers/iio/adc: Add THEAD TH1520 ADC driver |
+| [2e29bc2c](https://github.com/RVCK-Project/rvck/commit/2e29bc2c58d194b571b99e19ee2455f2a9883816) | 2024-06-29 | Chen Pei | riscv: ptrace: Fix ptrace using uninitialized riscv_v_vsize |
+| [45467339](https://github.com/RVCK-Project/rvck/commit/45467339bc5e850af5a8c8686037f142c8b88d3b) | 2024-03-18 | Heiko Stuebner | T-Head C9xx cores implement an older version (0.7.1) of the vector specification... |
 ---
 
-**共 302 条提交（显示全部）**
+**共 484 条提交（显示全部）**
 
 [分页显示](阿里达摩院.md) | [纯文本视图](阿里达摩院_commits.txt)
 ## 🔙 返回
@@ -331,5 +513,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-02 22:46:59*
+*本页面最后更新于 2026-12-03 09:28:47*
 *数据来源: 主分支 rvck-6.6@a216a86e*

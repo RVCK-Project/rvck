@@ -3,10 +3,10 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 301</li>
-<li><strong>统计时间</strong>: 2026-12-02 22:46:59</li>
+<li><strong>贡献提交数</strong>: 633</li>
+<li><strong>统计时间</strong>: 2026-12-03 09:28:47</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
-<li><strong>起始标签</strong>: 最近1000个提交</li>
+<li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
 </div>
 
@@ -120,11 +120,110 @@
 | [9a1b16e2](https://github.com/RVCK-Project/rvck/commit/9a1b16e2297bedd26ff1ba1f1d2319c536e88909) | 2026-03-30 | jichuan Feng | riscv: k1: add Milk-V Jupiter device tree |
 | [296428ea](https://github.com/RVCK-Project/rvck/commit/296428ea7d7720cfbbd9c00c4ac27efeee5fdbab) | 2026-03-30 | jichuan Feng | riscv: k1: add MUSE Pi device tree |
 | [cc5e5a78](https://github.com/RVCK-Project/rvck/commit/cc5e5a784c522749622c5efb2dfb9ca9a94c9453) | 2026-03-24 | jichuan Feng | riscv: k1: add MUSE Pi Pro device tree |
+| [1f01730e](https://github.com/RVCK-Project/rvck/commit/1f01730e195d12cbbe6f3d9ba89e8e1760ded839) | 2025-12-11 | Mingzheng Xing | th1520-i2s: Fix kernel panic when reading sysfs registers |
+| [1e3abb22](https://github.com/RVCK-Project/rvck/commit/1e3abb22efacc83668f6142af72c9b873853e5b8) | 2025-02-26 | Yunhui Cui | RISC-V: hwprobe: Expose Zicbom extension and its block size |
+| [07239068](https://github.com/RVCK-Project/rvck/commit/07239068739ca704e56d7bc00bcf4f78107d3b1e) | 2024-09-13 | Miquel Sabaté Solà | riscv: hwprobe: export Zicntr and Zihpm extensions |
+| [d6344ed4](https://github.com/RVCK-Project/rvck/commit/d6344ed465cb00069c1cc3dab8bd868444fe881d) | 2023-10-12 | Björn Töpel | riscv, qemu_fw_cfg: Add support for RISC-V architecture |
+| [84c976cf](https://github.com/RVCK-Project/rvck/commit/84c976cf0007d108041867aaceffd98e621766a2) | 2025-08-19 | Yafen Fang | xuantie: nna: select SYNC_FILE |
+| [2218d89d](https://github.com/RVCK-Project/rvck/commit/2218d89d02dfe8025f79b4b697a10c4dfc4c726b) | 2024-02-22 | Yu Chien Peter Lin | riscv: errata: Rename defines for Andes |
+| [3c4887aa](https://github.com/RVCK-Project/rvck/commit/3c4887aa785d45ce225b1712bd8241363559a184) | 2024-11-03 | Alexandre Ghiti | riscv: Move cpufeature.h macros into their own header |
+| [1a05523e](https://github.com/RVCK-Project/rvck/commit/1a05523e554605ed3a34ebc8ce8a2144327bebb6) | 2024-07-19 | Charlie Jenkins | riscv: cpufeature: Extract common elements from extension checking |
+| [8667297b](https://github.com/RVCK-Project/rvck/commit/8667297b4e5ff90069d642ad187bef80a4a5bfad) | 2024-07-19 | Charlie Jenkins | riscv: Introduce vendor variants of extension helpers |
+| [281e41c2](https://github.com/RVCK-Project/rvck/commit/281e41c2ca778a43318aa2f044ce6d4e4ce2b437) | 2024-07-17 | Conor Dooley | RISC-V: hwprobe: sort EXT_KEY()s in hwprobe_isa_ext0() alphabetically |
+| [2742b27b](https://github.com/RVCK-Project/rvck/commit/2742b27b77ed05c4d40613deac601b6e52eed563) | 2024-10-16 | Samuel Holland | riscv: hwprobe: Export the Supm ISA extension |
+| [5d888d12](https://github.com/RVCK-Project/rvck/commit/5d888d12d3ad79bfc0ec212dd421394ad86f79ca) | 2024-07-02 | Palmer Dabbelt | RISC-V: Provide the frequency of time CSR via hwprobe |
+| [9b8cdb35](https://github.com/RVCK-Project/rvck/commit/9b8cdb3564bfcf72ce0eddfaedcc4855157bcde9) | 2024-04-26 | Andrew Jones | riscv: hwprobe: export Zawrs ISA extension |
+| [12d2a562](https://github.com/RVCK-Project/rvck/commit/12d2a5624b1c251616239402a981cdd93c818f63) | 2024-04-10 | Clément Léger | riscv: hwprobe: export highest virtual userspace address |
+| [45b4619e](https://github.com/RVCK-Project/rvck/commit/45b4619ea5d12fd5ebce0adee61eb97e14ed1a23) | 2024-06-19 | Clément Léger | riscv: hwprobe: export Zcmop ISA extension |
+| [3ecf2617](https://github.com/RVCK-Project/rvck/commit/3ecf2617f6733e5264a6b33b17311199242213dc) | 2024-06-19 | Clément Léger | riscv: hwprobe: export Zca, Zcf, Zcd and Zcb ISA extensions |
+| [e8650325](https://github.com/RVCK-Project/rvck/commit/e8650325cb4e438d2495c466522e5fef612a7616) | 2024-06-19 | Clément Léger | riscv: hwprobe: export Zimop ISA extension |
+| [537d56b5](https://github.com/RVCK-Project/rvck/commit/537d56b509bd34837234307ff1610f268dffb30c) | 2024-05-10 | Andy Chiu | riscv: hwprobe: add zve Vector subextensions into hwprobe interface |
+| [303c2697](https://github.com/RVCK-Project/rvck/commit/303c2697e9c243c2fe162a5d9184b26d30845263) | 2024-02-21 | Clément Léger | riscv: hwprobe: export Zihintpause ISA extension |
+| [6701ae88](https://github.com/RVCK-Project/rvck/commit/6701ae88a96b418e7ed903fb56f586a25a24610c) | 2023-11-22 | Andrew Jones | RISC-V: Move the hwprobe syscall to its own file |
+| [e6894791](https://github.com/RVCK-Project/rvck/commit/e6894791bc5605dfa73a1f7a1031d3ece4e2d7d1) | 2024-04-09 | Clément Léger | riscv: hwprobe: fix invalid sign extension for RISCV_HWPROBE_EXT_ZVFHMIN |
+| [7a53a19b](https://github.com/RVCK-Project/rvck/commit/7a53a19b40fd714db501061287ef44ab02ce0e66) | 2023-12-20 | Clément Léger | riscv: hwprobe: export Zicond extension |
+| [6c977123](https://github.com/RVCK-Project/rvck/commit/6c977123d1867208ba805292a44452adf672f282) | 2023-12-20 | Clément Léger | riscv: hwprobe: export Zacas ISA extension |
+| [d394c2c7](https://github.com/RVCK-Project/rvck/commit/d394c2c7fa3f415a03b66b549ad0b7b7ef6adbd5) | 2023-12-20 | Clément Léger | riscv: hwprobe: export Ztso ISA extension |
+| [05b8b3a5](https://github.com/RVCK-Project/rvck/commit/05b8b3a51f1539e63cb96791640c08057bb0bfb1) | 2023-11-22 | Andrew Jones | RISC-V: hwprobe: Introduce which-cpus flag |
+| [0c04212e](https://github.com/RVCK-Project/rvck/commit/0c04212e5a8ca5bce41f2e4292d194cfb1961ee8) | 2023-11-22 | Andrew Jones | RISC-V: hwprobe: Clarify cpus size parameter |
+| [d4b20435](https://github.com/RVCK-Project/rvck/commit/d4b204351f9e94fe7c0af0d1c1445ecad56e6f38) | 2023-09-18 | Andrew Jones | RISC-V: selftests: Add CBO tests |
+| [54dec71a](https://github.com/RVCK-Project/rvck/commit/54dec71a9d6d3e9ef111beba4c40b3d032f80394) | 2023-09-18 | Andrew Jones | RISC-V: selftests: Convert hwprobe test to kselftest API |
+| [55d0da59](https://github.com/RVCK-Project/rvck/commit/55d0da591c75384458179017fa33013242df4011) | 2023-09-18 | Andrew Jones | RISC-V: selftests: Statically link hwprobe test |
+| [faae1018](https://github.com/RVCK-Project/rvck/commit/faae1018c39f7ca6b2be588d73676740afff3b13) | 2023-11-14 | Clément Léger | riscv: hwprobe: export Zfa ISA extension |
+| [0450e171](https://github.com/RVCK-Project/rvck/commit/0450e17151eccef13db235f8f5b03b055d88dd5e) | 2023-11-14 | Clément Léger | riscv: hwprobe: export Zvfh[min] ISA extensions |
+| [9ddd5932](https://github.com/RVCK-Project/rvck/commit/9ddd5932e5ada7fb49f41e85dae4448cd1c33c10) | 2023-11-14 | Clément Léger | riscv: hwprobe: export Zhintntl ISA extension |
+| [04e0686d](https://github.com/RVCK-Project/rvck/commit/04e0686d25dc21b604517cbdb1d622a266cd5c4b) | 2023-11-14 | Clément Léger | riscv: hwprobe: export Zfh[min] ISA extensions |
+| [9fd1c34b](https://github.com/RVCK-Project/rvck/commit/9fd1c34b0a1ab48f0a7a8fa6c8aae1568e519444) | 2023-11-14 | Clément Léger | riscv: hwprobe: export vector crypto ISA extensions |
+| [102712b0](https://github.com/RVCK-Project/rvck/commit/102712b073f6474375257a46ca4f32b2307e5f21) | 2023-11-14 | Clément Léger | riscv: hwprobe: add support for scalar crypto ISA extensions |
+| [bafc80f2](https://github.com/RVCK-Project/rvck/commit/bafc80f2da632585c3c5ec2de86b6cb92df0f4d5) | 2023-11-14 | Clément Léger | riscv: hwprobe: export missing Zbc ISA extension |
+| [64618933](https://github.com/RVCK-Project/rvck/commit/64618933c0a291b46e4e3a919fa0abfa7bd869ba) | 2023-09-30 | Costa Shulyupin | docs: move riscv under arch |
+| [78b3fbba](https://github.com/RVCK-Project/rvck/commit/78b3fbba558bdae2572e36b2671fa2c5a6caba84) | 2023-09-18 | Andrew Jones | RISC-V: hwprobe: Expose Zicboz extension and its block size |
+| [b31d84c9](https://github.com/RVCK-Project/rvck/commit/b31d84c9abf4bf400118d59c137f5d924a4644ef) | 2024-07-26 | Yong-Xuan Wang | RISC-V: Add Svade and Svadu Extensions Support |
+| [ccdf671d](https://github.com/RVCK-Project/rvck/commit/ccdf671db1e021f6b6d4f4eec0d4b5b311f9babe) | 2024-11-03 | Alexandre Ghiti | riscv: Add ISA extension parsing for Ziccrse |
+| [b25b1350](https://github.com/RVCK-Project/rvck/commit/b25b135050bb656486ba6822e6c8a370bc8773a2) | 2024-11-03 | Alexandre Ghiti | riscv: Implement cmpxchg8/16() using Zabha |
+| [013b4b92](https://github.com/RVCK-Project/rvck/commit/013b4b92712c5a6868641d5b0f15051f8ae599e7) | 2024-11-03 | Alexandre Ghiti | riscv: Implement cmpxchg32/64() using Zacas |
+| [f14ae84d](https://github.com/RVCK-Project/rvck/commit/f14ae84d04069a4f572c77d0fc92104d78476c04) | 2024-11-03 | Alexandre Ghiti | riscv: Do not fail to build on byte/halfword operations with Zawrs |
+| [5d348b99](https://github.com/RVCK-Project/rvck/commit/5d348b99bae05ce3e65767bd7abc93311ea7ac82) | 2024-10-16 | Samuel Holland | riscv: Add ISA extension parsing for pointer masking |
+| [86534d23](https://github.com/RVCK-Project/rvck/commit/86534d23fc6d0a1f8221134ba36d83827aaeb8cb) | 2024-08-14 | Samuel Holland | riscv: Call riscv_user_isa_enable() only on the boot hart |
+| [9eaebdcb](https://github.com/RVCK-Project/rvck/commit/9eaebdcbe2cf6a84020f1cb2936cc2874ddcaf86) | 2024-08-14 | Samuel Holland | riscv: Enable cbo.zero only when all harts support Zicboz |
+| [7c348ac9](https://github.com/RVCK-Project/rvck/commit/7c348ac91e72f3d8e9977553962ab39cb0d3025b) | 2024-03-12 | Samuel Holland | riscv: Do not save the scratch CSR during suspend |
+| [f5e33cf1](https://github.com/RVCK-Project/rvck/commit/f5e33cf13ddb1b9ad8a96adad19a950af36296eb) | 2024-01-18 | Sunil V L | cpuidle: RISC-V: Move few functions to arch/riscv |
+| [20a1718c](https://github.com/RVCK-Project/rvck/commit/20a1718cfc5ef5c1bde526652839e19d591c2773) | 2024-02-27 | Samuel Holland | riscv: Save/restore envcfg CSR during CPU suspend |
+| [a9548c5d](https://github.com/RVCK-Project/rvck/commit/a9548c5dcc5cd4f9468291c1eafead931a266855) | 2024-07-17 | Alexandre Ghiti | riscv: Add ISA extension parsing for Svvptc |
+| [bd5a23c6](https://github.com/RVCK-Project/rvck/commit/bd5a23c6f44f34c4bc24ac7b6096bd3c98e61cad) | 2024-07-18 | Samuel Holland | riscv: cpufeature: Do not drop Linux-internal extensions |
+| [b7d2e6b2](https://github.com/RVCK-Project/rvck/commit/b7d2e6b2510d9e1ccb704f2d7df5f2e181dca0a1) | 2024-07-19 | Charlie Jenkins | riscv: Extend cpufeature.c to detect vendor extensions |
+| [04b348b0](https://github.com/RVCK-Project/rvck/commit/04b348b0fd7bca4fffe964aa51f312d9adddf4d4) | 2024-04-26 | Andrew Jones | riscv: Provide a definition for 'pause' |
+| [759ca4d3](https://github.com/RVCK-Project/rvck/commit/759ca4d3caafadca96e5521e54bcdc756815406f) | 2024-04-26 | Christoph Müllner | riscv: Add Zawrs support for spinlocks |
+| [87cff315](https://github.com/RVCK-Project/rvck/commit/87cff31596c18376b4b477352657957893776bb9) | 2024-05-30 | Alexandre Ghiti | riscv: Fix fully ordered LR/SC xchg[8\|16]() implementations |
+| [0126f14a](https://github.com/RVCK-Project/rvck/commit/0126f14ae3d6b13d61a801fe292299974c1cf908) | 2024-03-25 | Jisheng Zhang | riscv: cmpxchg: implement arch_cmpxchg64_{relaxed\|acquire\|release} |
+| [d3111ba9](https://github.com/RVCK-Project/rvck/commit/d3111ba973e6cdc599152d2e0b49e1535c0513fc) | 2024-01-03 | Leonardo Bras | riscv/cmpxchg: Implement xchg for variables of size 1 and 2 |
+| [a421e951](https://github.com/RVCK-Project/rvck/commit/a421e9512db98a05191a9b933785058ffdb6e528) | 2024-01-03 | Leonardo Bras | riscv/cmpxchg: Implement cmpxchg for variables of size 1 and 2 |
+| [4348374b](https://github.com/RVCK-Project/rvck/commit/4348374b8a52cc7eec55638e02a52686a96660d3) | 2024-01-03 | Leonardo Bras | riscv/cmpxchg: Deduplicate cmpxchg() asm and macros |
+| [91f5d343](https://github.com/RVCK-Project/rvck/commit/91f5d343d7f4d77fa0fc3badbf3365e4e398f82c) | 2024-01-03 | Leonardo Bras | riscv/cmpxchg: Deduplicate xchg() asm functions |
+| [944d5e71](https://github.com/RVCK-Project/rvck/commit/944d5e71bc3ceba229bb7abee45b00bc09aa6602) | 2024-02-17 | Eric Chan | riscv/barrier: Consolidate fence definitions |
+| [09132c4d](https://github.com/RVCK-Project/rvck/commit/09132c4d56991ba7d66be9bb26fe9b86179de212) | 2024-02-17 | Eric Chan | riscv/barrier: Define RISCV_FULL_BARRIER |
+| [43e08ef8](https://github.com/RVCK-Project/rvck/commit/43e08ef83927ca9a9aba049967386bb414bab262) | 2024-06-19 | Clément Léger | riscv: add ISA extension parsing for Zcmop |
+| [9908c0f2](https://github.com/RVCK-Project/rvck/commit/9908c0f244d7096390064283eec17f35967af558) | 2024-06-19 | Clément Léger | riscv: add ISA parsing for Zca, Zcf, Zcd and Zcb |
+| [1899b89c](https://github.com/RVCK-Project/rvck/commit/1899b89ca66ce3cab5b7a1ba891c00a14c5edd07) | 2024-06-19 | Clément Léger | riscv: add ISA extensions validation callback |
+| [d284fceb](https://github.com/RVCK-Project/rvck/commit/d284fcebb95a1a6df5dd181ef72602463bc6d32c) | 2024-06-19 | Clément Léger | riscv: add ISA extension parsing for Zimop |
+| [3055e1ea](https://github.com/RVCK-Project/rvck/commit/3055e1eaf86de15e8956461f173ad567d06190aa) | 2024-05-10 | Andy Chiu | riscv: vector: adjust minimum Vector requirement to ZVE32X |
+| [f27a79e0](https://github.com/RVCK-Project/rvck/commit/f27a79e0d2a0b106910da162e383618b0767a941) | 2024-05-10 | Andy Chiu | riscv: cpufeature: add zve32[xf] and zve64[xfd] isa detection |
+| [8b7b5ccb](https://github.com/RVCK-Project/rvck/commit/8b7b5ccb6db5ff501505c6a85fcaf029b2747483) | 2024-02-22 | Yu Chien Peter Lin | perf: RISC-V: Introduce Andes PMU to support perf event sampling |
+| [0712bf4e](https://github.com/RVCK-Project/rvck/commit/0712bf4e2f10c6de433dfc9a002f190e6e8543e1) | 2024-02-22 | Yu Chien Peter Lin | perf: RISC-V: Eliminate redundant interrupt enable/disable operations |
+| [39361d45](https://github.com/RVCK-Project/rvck/commit/39361d45053946c8a986c61461b3a3b0adba681a) | 2024-05-10 | Andy Chiu | riscv: cpufeature: call match_isa_ext() for single-letter extensions |
+| [9e5bdd6b](https://github.com/RVCK-Project/rvck/commit/9e5bdd6b2d4ba828b7898ebf1643a5e9b74ac217) | 2024-05-10 | Andy Chiu | riscv: vector: add a comment when calling riscv_setup_vsize() |
+| [9b34a156](https://github.com/RVCK-Project/rvck/commit/9b34a1568cbfbf8baff62b3b631fae8e72204856) | 2024-05-02 | Charlie Jenkins | riscv: cpufeature: Fix extension subset checking |
+| [73a5625c](https://github.com/RVCK-Project/rvck/commit/73a5625c6face94ae27a0f66cf6923204582b385) | 2024-02-27 | Samuel Holland | riscv: Add a custom ISA extension for the [ms]envcfg CSR |
+| [c5a2d1b9](https://github.com/RVCK-Project/rvck/commit/c5a2d1b93dce931c169a51eabf21f2cae2ffebd9) | 2023-12-20 | Clément Léger | riscv: add ISA extension parsing for Zacas |
+| [e621faed](https://github.com/RVCK-Project/rvck/commit/e621faed12192c808b06f08ec72c307b4b71b25a) | 2023-12-20 | Clément Léger | riscv: add ISA extension parsing for Ztso |
+| [e4385795](https://github.com/RVCK-Project/rvck/commit/e4385795d4eb0e8fcb9c07602166e7c72c775f63) | 2023-11-10 | Palmer Dabbelt | RISC-V: Remove the removed single-letter extensions |
+| [e904a522](https://github.com/RVCK-Project/rvck/commit/e904a522eb3c6f65f98f6feec79ab2d3d01a36ee) | 2023-11-14 | Clément Léger | riscv: add ISA extension parsing for Zfa |
+| [b6284c92](https://github.com/RVCK-Project/rvck/commit/b6284c9294aebc956593ab9371afe553909f2a72) | 2023-11-14 | Clément Léger | riscv: add ISA extension parsing for Zvfh[min] |
+| [d767101e](https://github.com/RVCK-Project/rvck/commit/d767101e67854d5236d139ecd6fe6bc96ae2e16f) | 2023-11-14 | Clément Léger | riscv: add ISA extension parsing for Zihintntl |
+| [c04b6dfc](https://github.com/RVCK-Project/rvck/commit/c04b6dfc27ad635ae828faf1bcc297429fd5beb6) | 2023-11-14 | Clément Léger | riscv: add ISA extension parsing for Zfh/Zfh[min] |
+| [26d53fbb](https://github.com/RVCK-Project/rvck/commit/26d53fbbbea9ca119a4d835e21688d33907a49d4) | 2023-11-14 | Clément Léger | riscv: add ISA extension parsing for vector crypto |
+| [239a0849](https://github.com/RVCK-Project/rvck/commit/239a0849e4a40048d5e3e2e9e89e6df6f65ab873) | 2023-11-14 | Evan Green | riscv: add ISA extension parsing for scalar crypto |
+| [07c57606](https://github.com/RVCK-Project/rvck/commit/07c57606c9558a2650edc1e44c931bc9aa52d24a) | 2023-10-04 | Clément Léger | riscv: annotate check_unaligned_access_boot_cpu() with __init |
+| [29680c4d](https://github.com/RVCK-Project/rvck/commit/29680c4dfbb6c72fcf3d085db42b74d8a57e0aab) | 2023-07-26 | Tsukasa OI | RISC-V: clarify the QEMU workaround in ISA parser |
+| [18bbf67a](https://github.com/RVCK-Project/rvck/commit/18bbf67ab1ed5fa9b87e69584cd8039c8d555616) | 2023-10-31 | Xiao Wang | riscv: Rearrange hwcap.h and cpufeature.h |
+| [64bc4719](https://github.com/RVCK-Project/rvck/commit/64bc47198fbbdf13b4f09b06564ed8014d0eae06) | 2023-11-14 | Clément Léger | riscv: add ISA extension parsing for Zbc |
+| [cc3c5e06](https://github.com/RVCK-Project/rvck/commit/cc3c5e06cefb6a70ca7ed65160d9137bb7e5fba9) | 2023-09-15 | Anup Patel | RISC-V: Detect Zicond from ISA string |
+| [026e4223](https://github.com/RVCK-Project/rvck/commit/026e42233c0ae796c3dbb12dceb5c6da881242a4) | 2024-11-13 | Mingzheng Xing | th1520: npu: fix build error |
+| [502af4fd](https://github.com/RVCK-Project/rvck/commit/502af4fd41dd9ccd73318ff5a52ef11bb91e59e4) | 2024-04-11 | Anup Patel | RISC-V: KVM: Use IMSIC guest files when available |
+| [048d742d](https://github.com/RVCK-Project/rvck/commit/048d742d7950fe5c7e8dea0e729491708df96d68) | 2024-04-11 | Anup Patel | RISC-V: KVM: Share APLIC and IMSIC defines with irqchip drivers |
+| [ae0edf87](https://github.com/RVCK-Project/rvck/commit/ae0edf8712682ed512d2374e6352f5b3cff62954) | 2025-02-12 | Mingzheng Xing | riscv: Kconfig: Enable amdkfd driver config |
+| [3dbd8396](https://github.com/RVCK-Project/rvck/commit/3dbd8396a23c48b0a192eab6222f2c9165264438) | 2025-01-10 | Mingzheng Xing | kconfig: fix kernel-mode FPU support |
+| [99632bb2](https://github.com/RVCK-Project/rvck/commit/99632bb2807df2b47bc65b6f29f72240c195aeba) | 2024-03-07 | Anup Patel | MAINTAINERS: Add entry for RISC-V AIA drivers |
+| [a9138ef5](https://github.com/RVCK-Project/rvck/commit/a9138ef5d6427c074b79239cb86a30aad613065d) | 2024-03-07 | Anup Patel | RISC-V: Select APLIC and IMSIC drivers |
+| [da8f9afd](https://github.com/RVCK-Project/rvck/commit/da8f9afde9d384e9c7ad21a3fcc2ff6b52f6960f) | 2024-11-14 | Samuel Holland | irqchip/riscv-aplic: Prevent crash when MSI domain is missing |
+| [336a0b95](https://github.com/RVCK-Project/rvck/commit/336a0b95b47b9b99f2ec13a39111500d0cf822a2) | 2024-08-09 | Yong-Xuan Wang | irqchip/riscv-aplic: Retrigger MSI interrupt on source configuration |
+| [cad3fac7](https://github.com/RVCK-Project/rvck/commit/cad3fac768296355ecfd94880474eb8398cce8d2) | 2024-06-03 | Jinjie Ruan | irqchip/riscv-aplic: Simplify the initialization code |
+| [c7db2580](https://github.com/RVCK-Project/rvck/commit/c7db25806c83900eaa22d3377ae4cccfa87f57ee) | 2024-04-16 | Dawei Li | irqchip/riscv-aplic-direct: Avoid explicit cpumask allocation on stack |
 ---
 
-**共 301 条提交，显示 201-301**
+**共 633 条提交，显示 201-400**
 
-[1](软件所.md) **[2]**
+[1](软件所.md) **[2]** [3](软件所_page3.md) [4](软件所_page4.md)
 
 [显示全部](软件所_all.md) | [纯文本视图](软件所_commits.txt)
 ## 🔙 返回
@@ -133,5 +232,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-02 22:46:59*
+*本页面最后更新于 2026-12-03 09:28:47*
 *数据来源: 主分支 rvck-6.6@a216a86e*
