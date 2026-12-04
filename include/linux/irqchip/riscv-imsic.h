@@ -161,7 +161,8 @@ struct riscv_iommu_ir_target {
  * replaces one target without changing per-IRQ forwarding state. The caller
  * must quiesce all MSI producers using the table when changing both words of a
  * live MRIF PTE because the update temporarily invalidates the entry. A NULL
- * vcpu_info disables forwarding for the IRQ.
+ * vcpu_info restores the host MSI before disabling forwarding. If its pinned
+ * host CPU is offline, the table is blocked and -EHOSTDOWN is returned.
  *
  * A well-formed request which is incompatible with the producer or current
  * domain configuration returns -EOPNOTSUPP, allowing the caller to fall back
