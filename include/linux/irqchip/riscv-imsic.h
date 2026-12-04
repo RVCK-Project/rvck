@@ -124,6 +124,12 @@ struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev);
 static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev) { return NULL; }
 #endif
 
+#if defined(CONFIG_RISCV_IOMMU) && defined(CONFIG_RISCV_IMSIC)
+bool riscv_iommu_irq_supports_mrif(unsigned int irq);
+#else
+static inline bool riscv_iommu_irq_supports_mrif(unsigned int irq) { return false; }
+#endif
+
 enum riscv_iommu_ir_cmd {
 	RISCV_IOMMU_IR_INVALID_CMD,
 	RISCV_IOMMU_IR_FORWARD,

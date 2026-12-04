@@ -581,6 +581,40 @@ static struct irq_chip riscv_iommu_ir_irq_chip = {
 	.irq_set_vcpu_affinity	= riscv_iommu_ir_irq_set_vcpu_affinity,
 };
 
+/* The producer keeps the MSI descriptor and IRQ hierarchy live. */
+bool riscv_iommu_irq_supports_mrif(unsigned int irq)
+{
+	struct irq_data *data = irq_get_irq_data(irq);
+	struct riscv_iommu_msi_table *table;
+	struct riscv_iommu_info *info;
+	struct msi_desc *desc;
+	unsigned long flags;
+	bool supported;
+
+	for (; data; data = data->parent_data)
+		if (irq_data_get_irq_chip(data) == &riscv_iommu_ir_irq_chip)
+			break;
+	if (!data)
+		return false;
+
+	desc = irq_data_get_msi_desc(data);
+	if (!desc || !desc->pci.msi_attrib.is_msix)
+		return false;
+	info = dev_iommu_priv_get(msi_desc_to_dev(desc));
+	guard(rcu)();
+	table = riscv_iommu_msi_table_rcu(info);
+	if (!table)
+		return false;
+
+	raw_spin_lock_irqsave(&table->lock, flags);
+	supported = table == riscv_iommu_msi_table_rcu(info) && table->root &&
+		riscv_iommu_msi_table_check_caps(table, RISCV_IOMMU_CAPABILITIES_MSI_FLAT |
+							RISCV_IOMMU_CAPABILITIES_MSI_MRIF);
+	raw_spin_unlock_irqrestore(&table->lock, flags);
+	return supported;
+}
+EXPORT_SYMBOL_GPL(riscv_iommu_irq_supports_mrif);
+
 static int riscv_iommu_ir_irq_domain_alloc_irqs(struct irq_domain *irqdomain,
 						unsigned int irq_base, unsigned int nr_irqs,
 						void *arg)
