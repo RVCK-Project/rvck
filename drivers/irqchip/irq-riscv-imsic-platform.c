@@ -156,6 +156,16 @@ static struct irq_chip imsic_irq_base_chip = {
 				  IRQCHIP_MASK_ON_SUSPEND,
 };
 
+/* KVM moves a notice after it has reprogrammed all referring IOMMUs. */
+static struct irq_chip imsic_notice_chip = {
+	.name		= "IMSIC-MRIF",
+	.irq_mask	= imsic_irq_mask,
+	.irq_unmask	= imsic_irq_unmask,
+};
+
+/* Its address identifies a direct allocation for an MRIF notice. */
+static msi_alloc_info_t imsic_mrif_notice_arg;
+
 static int imsic_irq_domain_alloc(struct irq_domain *domain, unsigned int virq,
 				  unsigned int nr_irqs, void *args)
 {
@@ -166,6 +176,21 @@ static int imsic_irq_domain_alloc(struct irq_domain *domain, unsigned int virq,
 	/* Multi-MSI is not supported yet. */
 	if (nr_irqs > 1)
 		return -EOPNOTSUPP;
+
+	if (info == &imsic_mrif_notice_arg) {
+		vec = imsic_vector_alloc(virq, cpu_active_mask);
+		if (!vec)
+			return -ENOSPC;
+
+		irq_domain_set_info(domain, virq, virq, &imsic_notice_chip, vec,
+				    handle_simple_irq, NULL, NULL);
+		irq_set_noprobe(virq);
+		irq_data_update_effective_affinity(irq_get_irq_data(virq), cpumask_of(vec->cpu));
+		return 0;
+	}
+
+	if (!info || !info->desc)
+		return -EINVAL;
 
 	vec = imsic_vector_alloc(virq, cpu_online_mask);
 	if (!vec)
@@ -211,6 +236,50 @@ static int imsic_irq_domain_select(struct irq_domain *domain, struct irq_fwspec 
 
 	return !!(ops->bus_select_mask & busmask);
 }
+
+/*
+ * The caller stabilizes cpu_active_mask against hotplug, and retires the
+ * notice while its hart is still online.
+ */
+int imsic_alloc_mrif_notice(struct imsic_mrif_notice *notice)
+{
+	struct irq_domain *domain = imsic_get_base_domain();
+	struct imsic_vector *vec;
+	int irq;
+
+	if (!domain)
+		return -ENODEV;
+
+	irq = irq_domain_alloc_irqs(domain, 1, NUMA_NO_NODE,
+				    &imsic_mrif_notice_arg);
+	if (irq < 0)
+		return irq;
+
+	vec = irq_get_chip_data(irq);
+	imsic_cpu_page_phys(vec->cpu, 0, &notice->addr);
+	notice->cpu = vec->cpu;
+	notice->id = vec->local_id;
+	notice->irq = irq;
+	return 0;
+}
+EXPORT_SYMBOL_GPL(imsic_alloc_mrif_notice);
+
+static void imsic_clear_notice(void *data)
+{
+	struct imsic_vector *vec = data;
+
+	imsic_local_sync_all();
+	__imsic_eix_update(vec->local_id, 1, true, false);
+}
+
+void imsic_free_mrif_notice(const struct imsic_mrif_notice *notice)
+{
+	/* The source has been fenced and the IRQ handler has been removed. */
+	smp_call_function_single(notice->cpu, imsic_clear_notice,
+				 irq_get_chip_data(notice->irq), 1);
+	irq_domain_free_irqs(notice->irq, 1);
+}
+EXPORT_SYMBOL_GPL(imsic_free_mrif_notice);
 
 #ifdef CONFIG_GENERIC_IRQ_DEBUGFS
 static void imsic_irq_debug_show(struct seq_file *m, struct irq_domain *d,

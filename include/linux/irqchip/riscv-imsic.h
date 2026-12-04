@@ -75,13 +75,30 @@ struct imsic_global_config {
 	struct imsic_local_config __percpu	*local;
 };
 
+/* Physical supervisor interrupt file and identity programmed into an MRIF PTE. */
+struct imsic_mrif_notice {
+	phys_addr_t addr;
+	unsigned int id;
+	unsigned int cpu;
+	unsigned int irq;
+};
+
 #ifdef CONFIG_RISCV_IMSIC
+
+int imsic_alloc_mrif_notice(struct imsic_mrif_notice *notice);
+void imsic_free_mrif_notice(const struct imsic_mrif_notice *notice);
 
 const struct imsic_global_config *imsic_get_global_config(void);
 struct irq_domain *imsic_get_base_domain(void);
 bool imsic_dev_has_imsic_msi_parent(struct device *dev);
 
 #else
+
+static inline int imsic_alloc_mrif_notice(struct imsic_mrif_notice *notice)
+{
+	return -ENODEV;
+}
+static inline void imsic_free_mrif_notice(const struct imsic_mrif_notice *notice) { }
 
 static inline const struct imsic_global_config *imsic_get_global_config(void)
 {
