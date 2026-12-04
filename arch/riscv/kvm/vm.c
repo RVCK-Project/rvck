@@ -12,6 +12,7 @@
 #include <linux/uaccess.h>
 #include <linux/kvm_host.h>
 #include <linux/kvm_irqfd.h>
+#include <linux/workqueue.h>
 #include <asm/kvm_mmu.h>
 
 const struct _kvm_stats_desc kvm_vm_stats_desc[] = {
@@ -29,6 +30,34 @@ const struct kvm_stats_header kvm_vm_stats_header = {
 		       sizeof(kvm_vm_stats_desc),
 };
 
+static void kvm_riscv_aia_vm_dead_work(struct work_struct *work)
+{
+	struct kvm *kvm = from_work(kvm, work, arch.aia.vm_dead_work);
+
+	kvm_make_all_cpus_request(kvm, KVM_REQ_VM_DEAD);
+}
+
+void kvm_riscv_aia_stop_vm(struct kvm *kvm, const char *operation, int err)
+{
+	struct kvm_vcpu *vcpu;
+	unsigned long i;
+
+	lockdep_assert_held(&kvm->irqfds.lock);
+	if (READ_ONCE(kvm->vm_bugged))
+		return;
+
+	/* An offline VFIO target has already been reported by the IOMMU. */
+	if (err != -EHOSTDOWN)
+		WARN(1, "KVM: failed to %s: %d\n", operation, err);
+	WRITE_ONCE(kvm->vm_bugged, true);
+	WRITE_ONCE(kvm->vm_dead, true);
+
+	/* Post the requests now. Only the synchronous IPI needs to be deferred. */
+	kvm_for_each_vcpu(i, vcpu, kvm)
+		kvm_make_request(KVM_REQ_VM_DEAD, vcpu);
+	schedule_work(&kvm->arch.aia.vm_dead_work);
+}
+
 int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
 {
 	int r;
@@ -43,6 +72,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
 		return r;
 	}
 
+	INIT_WORK(&kvm->arch.aia.vm_dead_work, kvm_riscv_aia_vm_dead_work);
 	kvm_riscv_aia_init_vm(kvm);
 
 	kvm_riscv_guest_timer_init(kvm);
@@ -53,6 +83,8 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
 void kvm_arch_destroy_vm(struct kvm *kvm)
 {
 	kvm_riscv_aia_free_notices(kvm);
+	/* The last irqfd and notice hotplug callback are gone. */
+	cancel_work_sync(&kvm->arch.aia.vm_dead_work);
 	kvm_destroy_vcpus(kvm);
 
 	kvm_riscv_aia_destroy_vm(kvm);
@@ -80,14 +112,15 @@ int kvm_arch_irq_bypass_add_producer(struct irq_bypass_consumer *cons,
 
 	kvm_riscv_aia_prepare_notices(kvm, prod->irq);
 
-	guard(spinlock_irq)(&kvm->irqfds.lock);
-
-	irqfd->producer = prod;
-	list_add(&irqfd->vcpu_list, &kvm->arch.aia.producers);
-	ret = kvm_riscv_irqfd_forward(irqfd);
-	if (ret != -EOPNOTSUPP)
-		KVM_BUG(ret, kvm, "Failed to enable IRQ bypass: %d\n", ret);
-
+	scoped_guard(spinlock_irq, &kvm->irqfds.lock) {
+		irqfd->producer = prod;
+		list_add(&irqfd->vcpu_list, &kvm->arch.aia.producers);
+		ret = kvm_riscv_irqfd_forward(irqfd);
+		if (!ret || ret == -EOPNOTSUPP)
+			return 0;
+		kvm_riscv_aia_stop_vm(kvm, "enable IRQ bypass", ret);
+	}
+	flush_work(&kvm->arch.aia.vm_dead_work);
 	return 0;
 }
 
@@ -100,12 +133,18 @@ void kvm_arch_irq_bypass_del_producer(struct irq_bypass_consumer *cons,
 
 	WARN_ON_ONCE(irqfd->producer != prod);
 
-	guard(spinlock_irq)(&kvm->irqfds.lock);
-	ret = kvm_riscv_irqfd_unforward(irqfd);
-	if (KVM_BUG(ret, kvm, "Failed to redirect IRQ to host delivery: %d\n", ret))
-		xa_erase(&kvm->arch.aia.irqfd_forwarding, (unsigned long)irqfd);
-	list_del(&irqfd->vcpu_list);
-	irqfd->producer = NULL;
+	scoped_guard(spinlock_irq, &kvm->irqfds.lock) {
+		ret = kvm_riscv_irqfd_unforward(irqfd);
+		if (ret) {
+			kvm_riscv_aia_stop_vm(kvm, "restore host IRQ delivery", ret);
+			/* The irqfd address can be reused after disconnect. */
+			xa_erase(&kvm->arch.aia.irqfd_forwarding, (unsigned long)irqfd);
+		}
+		list_del(&irqfd->vcpu_list);
+		irqfd->producer = NULL;
+	}
+	if (ret)
+		flush_work(&kvm->arch.aia.vm_dead_work);
 }
 
 int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct kvm_irq_level *irql,

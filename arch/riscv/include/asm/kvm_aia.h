@@ -12,6 +12,7 @@
 
 #include <linux/jump_label.h>
 #include <linux/kvm_types.h>
+#include <linux/workqueue.h>
 #include <linux/xarray.h>
 #include <asm/csr.h>
 
@@ -62,6 +63,7 @@ struct kvm_aia {
 	struct riscv_iommu_ir_target *targets;
 	unsigned int	nr_targets;
 	bool		notices_prepared;
+	struct work_struct vm_dead_work;
 	struct list_head producers;	/* Protected by kvm->irqfds.lock */
 };
 
@@ -111,6 +113,7 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu);
 void kvm_riscv_aia_prepare_notices(struct kvm *kvm, unsigned int irq);
 void kvm_riscv_aia_free_notices(struct kvm *kvm);
 int kvm_riscv_aia_notice_offline(unsigned int cpu);
+void kvm_riscv_aia_stop_vm(struct kvm *kvm, const char *operation, int err);
 int kvm_riscv_irqfd_forward(struct kvm_kernel_irqfd *irqfd);
 int kvm_riscv_irqfd_unforward(struct kvm_kernel_irqfd *irqfd);
 
