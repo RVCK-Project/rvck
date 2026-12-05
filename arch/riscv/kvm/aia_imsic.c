@@ -781,28 +781,50 @@ int kvm_riscv_irqfd_unforward(struct kvm_kernel_irqfd *irqfd)
 	return 0;
 }
 
-static int imsic_vcpu_unforward(struct kvm_vcpu *vcpu)
+static u64 imsic_msi_addr_mask(struct kvm *kvm)
+{
+	struct kvm_aia *aia = &kvm->arch.aia;
+	u64 group_mask = BIT_ULL(aia->nr_group_bits) - 1;
+
+	return (group_mask << (aia->nr_group_shift - IMSIC_MMIO_PAGE_SHIFT)) |
+	       (BIT_ULL(aia->nr_hart_bits + aia->nr_guest_bits) - 1);
+}
+
+static int imsic_set_target(struct kvm_vcpu *vcpu, struct riscv_iommu_ir_target next)
 {
 	struct kvm *kvm = vcpu->kvm;
-	struct riscv_iommu_ir_target *target = &kvm->arch.aia.targets[vcpu->vcpu_idx];
+	struct kvm_aia *aia = &kvm->arch.aia;
+	struct riscv_iommu_ir_target *target = &aia->targets[vcpu->vcpu_idx];
+	struct riscv_iommu_ir_vcpu_info info = {
+		.cmd = RISCV_IOMMU_IR_UPDATE_TARGET,
+		.owner = kvm,
+		.msi_addr_mask = imsic_msi_addr_mask(kvm),
+	};
 	struct kvm_kernel_irqfd *irqfd;
 	int ret;
 
-	guard(spinlock_irqsave)(&kvm->irqfds.lock);
+	lockdep_assert_held(&kvm->irqfds.lock);
+	next.gpa = target->gpa;
+	info.msi_addr_pattern = (next.gpa >> IMSIC_MMIO_PAGE_SHIFT) & ~info.msi_addr_mask;
+	info.target = next;
 
 	list_for_each_entry(irqfd, &kvm->irqfds.items, list) {
-		if (xa_load(&kvm->arch.aia.irqfd_forwarding,
-			    (unsigned long)irqfd) != vcpu)
-			continue;
-
-		ret = kvm_riscv_irqfd_unforward(irqfd);
+		if (next.type == RISCV_IOMMU_IR_TARGET_INVALID) {
+			if (xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd) != vcpu)
+				continue;
+			ret = kvm_riscv_irqfd_unforward(irqfd);
+		} else {
+			/* A failed unforward can leave the binding after disconnect. */
+			if (!irqfd->producer ||
+			    !xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd))
+				continue;
+			ret = irq_set_vcpu_affinity(irqfd->producer->irq, &info);
+		}
 		if (ret)
 			return ret;
 	}
 
-	target->type = RISCV_IOMMU_IR_TARGET_INVALID;
-	target->hpa = 0;
-
+	*target = next;
 	return 0;
 }
 
@@ -835,7 +857,11 @@ void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu)
 	 * against the interrupt injection path, which takes vsfile_lock
 	 * for reading while holding the IRQ descriptor lock.
 	 */
-	ret = imsic_vcpu_unforward(vcpu);
+	scoped_guard(spinlock_irqsave, &kvm->irqfds.lock) {
+		ret = imsic_set_target(vcpu, (struct riscv_iommu_ir_target){
+			.type = RISCV_IOMMU_IR_TARGET_INVALID,
+		});
+	}
 	if (KVM_BUG(ret, kvm,
 		    "Failed to redirect vCPU interrupts to host delivery: %d\n", ret))
 		return;
@@ -886,52 +912,6 @@ void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu)
 
 	/* Free-up old IMSIC VS-file */
 	kvm_riscv_aia_free_hgei(old_vsfile_cpu, old_vsfile_hgei);
-}
-
-static u64 imsic_msi_addr_mask(struct kvm *kvm)
-{
-	struct kvm_aia *aia = &kvm->arch.aia;
-	u64 group_mask = BIT_ULL(aia->nr_group_bits) - 1;
-
-	return (group_mask << (aia->nr_group_shift - IMSIC_MMIO_PAGE_SHIFT)) |
-	       (BIT_ULL(aia->nr_hart_bits + aia->nr_guest_bits) - 1);
-}
-
-static int imsic_vsfile_target_replace(struct kvm_vcpu *vcpu, phys_addr_t vsfile_pa)
-{
-	struct kvm *kvm = vcpu->kvm;
-	struct kvm_aia *aia = &kvm->arch.aia;
-	struct riscv_iommu_ir_target *target = &aia->targets[vcpu->vcpu_idx];
-	struct riscv_iommu_ir_vcpu_info vcpu_info = {
-		.cmd = RISCV_IOMMU_IR_UPDATE_TARGET,
-		.owner = kvm,
-		.msi_addr_mask = imsic_msi_addr_mask(kvm),
-	};
-	struct kvm_kernel_irqfd *irqfd;
-	int ret;
-
-	guard(spinlock_irqsave)(&kvm->irqfds.lock);
-
-	vcpu_info.msi_addr_pattern = (target->gpa >> IMSIC_MMIO_PAGE_SHIFT) &
-				     ~vcpu_info.msi_addr_mask;
-	vcpu_info.target = *target;
-	vcpu_info.target.type = RISCV_IOMMU_IR_TARGET_IMSIC;
-	vcpu_info.target.hpa = vsfile_pa;
-	list_for_each_entry(irqfd, &kvm->irqfds.items, list) {
-		if (!xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd))
-			continue;
-		/* del_producer may clear producer with the forwarding entry
-		 * still stored after an unforward failure. */
-		if (!irqfd->producer)
-			continue;
-
-		ret = irq_set_vcpu_affinity(irqfd->producer->irq, &vcpu_info);
-		if (ret)
-			return ret;
-	}
-	*target = vcpu_info.target;
-
-	return 0;
 }
 
 static bool imsic_irqfd_is_msix(struct kvm_kernel_irqfd *irqfd)
@@ -1202,7 +1182,12 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu)
 	 * Retarget IRQs before taking vsfile_lock. Publish the new
 	 * VS-file only after the IOMMU update succeeds.
 	 */
-	ret = imsic_vsfile_target_replace(vcpu, new_vsfile_pa);
+	scoped_guard(spinlock_irqsave, &kvm->irqfds.lock) {
+		ret = imsic_set_target(vcpu, (struct riscv_iommu_ir_target){
+			.type = RISCV_IOMMU_IR_TARGET_IMSIC,
+			.hpa = new_vsfile_pa,
+		});
+	}
 	if (ret) {
 		/*
 		 * Nothing is rolled back: the G-stage mapping and the IOMMU
