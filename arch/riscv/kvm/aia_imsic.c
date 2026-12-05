@@ -766,6 +766,16 @@ void kvm_riscv_vcpu_aia_imsic_put(struct kvm_vcpu *vcpu)
 	raw_spin_unlock_irqrestore(&imsic->hgei_lock, flags);
 }
 
+static int imsic_restore_host_irq(struct kvm_kernel_irqfd *irqfd,
+				  struct riscv_iommu_ir_vcpu_info *info)
+{
+	int ret = irq_set_vcpu_affinity(irqfd->producer->irq, info);
+
+	if (ret == -EHOSTDOWN)
+		kvm_riscv_aia_stop_vm(irqfd->kvm, "restore host IRQ delivery", ret);
+	return ret;
+}
+
 int kvm_riscv_irqfd_unforward(struct kvm_kernel_irqfd *irqfd)
 {
 	struct kvm *kvm = irqfd->kvm;
@@ -776,9 +786,7 @@ int kvm_riscv_irqfd_unforward(struct kvm_kernel_irqfd *irqfd)
 	if (!xa_load(&kvm->arch.aia.irqfd_forwarding, (unsigned long)irqfd))
 		return 0;
 
-	ret = irq_set_vcpu_affinity(irqfd->producer->irq, NULL);
-	if (ret == -EHOSTDOWN)
-		kvm_riscv_aia_stop_vm(kvm, "restore host IRQ delivery", ret);
+	ret = imsic_restore_host_irq(irqfd, NULL);
 	if (ret)
 		return ret;
 
@@ -795,6 +803,17 @@ static u64 imsic_msi_addr_mask(struct kvm *kvm)
 	       (BIT_ULL(aia->nr_hart_bits + aia->nr_guest_bits) - 1);
 }
 
+/* irqfds.lock keeps the connected producer alive across the state lookup. */
+static bool imsic_irqfd_forwarded(struct kvm_kernel_irqfd *irqfd)
+{
+	struct irq_data *data = irq_get_irq_data(irqfd->producer->irq);
+	struct irq_desc *desc = irq_data_to_desc(data);
+
+	lockdep_assert_held(&irqfd->kvm->irqfds.lock);
+	guard(raw_spinlock_irqsave)(&desc->lock);
+	return irqd_is_forwarded_to_vcpu(data);
+}
+
 /*
  * Every connected producer remains on this list until del_producer, even
  * after irqfd deassignment has removed it from kvm->irqfds.items. A table
@@ -806,7 +825,6 @@ static int imsic_set_target(struct kvm_vcpu *vcpu, struct riscv_iommu_ir_target 
 	struct kvm_aia *aia = &kvm->arch.aia;
 	struct riscv_iommu_ir_target *target = &aia->targets[vcpu->vcpu_idx];
 	struct riscv_iommu_ir_vcpu_info info = {
-		.cmd = RISCV_IOMMU_IR_UPDATE_TARGET,
 		.owner = kvm,
 		.msi_addr_mask = imsic_msi_addr_mask(kvm),
 	};
@@ -820,20 +838,35 @@ static int imsic_set_target(struct kvm_vcpu *vcpu, struct riscv_iommu_ir_target 
 	info.msi_addr_pattern = (next.gpa >> IMSIC_MMIO_PAGE_SHIFT) & ~info.msi_addr_mask;
 	info.target = next;
 
+	/*
+	 * A guest-stage leaf can be shared by several sources. Redirect all
+	 * sources of this vCPU before an update parks the leaf.
+	 */
+	if (next.type != RISCV_IOMMU_IR_TARGET_IMSIC) {
+		info.cmd = RISCV_IOMMU_IR_SUSPEND_S2;
+		list_for_each_entry(irqfd, &aia->producers, vcpu_list) {
+			if (xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd) != vcpu)
+				continue;
+			ret = imsic_restore_host_irq(irqfd, &info);
+			if (ret)
+				return ret;
+		}
+	}
+
 	list_for_each_entry(irqfd, &aia->producers, vcpu_list) {
 		if (!xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd))
 			continue;
 
-		if (next.type != RISCV_IOMMU_IR_TARGET_INVALID) {
-			ret = irq_set_vcpu_affinity(irqfd->producer->irq, &info);
-			if (!ret)
-				continue;
-			if (ret != -EOPNOTSUPP)
-				return ret;
-		}
+		info.cmd = RISCV_IOMMU_IR_UPDATE_TARGET;
+		ret = irq_set_vcpu_affinity(irqfd->producer->irq, &info);
+		if (!ret)
+			continue;
+		if (ret != -EOPNOTSUPP)
+			return ret;
 
-		/* Drop every reference in a domain which cannot represent next. */
-		ret = kvm_riscv_irqfd_unforward(irqfd);
+		/* Keep the domain's MSI table installed while VFIO delivers the IRQ. */
+		info.cmd = RISCV_IOMMU_IR_SUSPEND;
+		ret = imsic_restore_host_irq(irqfd, &info);
 		if (ret)
 			return ret;
 	}
@@ -843,8 +876,13 @@ static int imsic_set_target(struct kvm_vcpu *vcpu, struct riscv_iommu_ir_target 
 	if (retry) {
 		list_for_each_entry(irqfd, &aia->producers, vcpu_list) {
 			if (!list_empty(&irqfd->list) &&
-			    !xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd))
-				kvm_riscv_irqfd_forward(irqfd);
+			    (!xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd) ||
+			     !imsic_irqfd_forwarded(irqfd))) {
+				ret = kvm_riscv_irqfd_forward(irqfd);
+				if (ret && ret != -EOPNOTSUPP)
+					pr_warn_ratelimited("KVM: failed to resume bypass for IRQ %d: %d\n",
+							    irqfd->producer->irq, ret);
+			}
 		}
 	}
 	return 0;
@@ -1086,16 +1124,6 @@ static bool imsic_irqfd_is_msix(struct kvm_kernel_irqfd *irqfd)
 	return desc && desc->pci.msi_attrib.is_msix;
 }
 
-static bool imsic_targets_valid(struct kvm_aia *aia)
-{
-	for (unsigned int i = 0; i < aia->nr_targets; i++) {
-		if (aia->targets[i].type == RISCV_IOMMU_IR_TARGET_INVALID)
-			return false;
-	}
-
-	return true;
-}
-
 static struct kvm_vcpu *imsic_irqfd_route_vcpu(struct kvm *kvm,
 					       struct kvm_kernel_irq_routing_entry *irq_entry)
 {
@@ -1136,14 +1164,10 @@ static int imsic_irqfd_can_forward(struct kvm *kvm,
 	    !imsic_irqfd_is_msix(irqfd))
 		return -EOPNOTSUPP;
 
-	if (!imsic_targets_valid(&kvm->arch.aia)) {
-		pr_debug("KVM: IMSIC IRQ bypass requires a target for every vIMSIC\n");
-		return -EOPNOTSUPP;
-	}
-
 	/* Leave guest messages that name no vIMSIC to software injection. */
 	*vcpu = imsic_irqfd_route_vcpu(kvm, irq_entry);
-	if (!*vcpu)
+	if (!*vcpu || kvm->arch.aia.targets[(*vcpu)->vcpu_idx].type ==
+		      RISCV_IOMMU_IR_TARGET_INVALID)
 		return -EOPNOTSUPP;
 
 	return 0;
@@ -1192,12 +1216,14 @@ static int imsic_irqfd_forward(struct kvm_kernel_irqfd *irqfd,
 	if (ret)
 		return ret;
 
+	vcpu_info.target_index = vcpu->vcpu_idx;
 	vcpu_info.msi_addr_pattern = (vcpu->arch.aia_context.imsic_addr >> IMSIC_MMIO_PAGE_SHIFT) &
 				     ~vcpu_info.msi_addr_mask;
 
-	if (xa_is_err(xa_store(&aia->irqfd_forwarding, (unsigned long)irqfd,
-			       vcpu, GFP_ATOMIC)))
-		return -ENOMEM;
+	/* Reserve before programming the IRQ. A reroute may already own the slot. */
+	ret = xa_reserve(&aia->irqfd_forwarding, (unsigned long)irqfd, GFP_ATOMIC);
+	if (ret)
+		return ret;
 
 	ret = irq_set_vcpu_affinity(irqfd->producer->irq, &vcpu_info);
 	/* Keep VFIO irqfd delivery if the IRQ chip lacks a forwarding hook. */
@@ -1206,9 +1232,12 @@ static int imsic_irqfd_forward(struct kvm_kernel_irqfd *irqfd,
 	if (!ret && !imsic_irqfd_write_guest_msi(irqfd, irq_entry))
 		ret = -EOPNOTSUPP;
 	if (ret) {
-		xa_erase(&aia->irqfd_forwarding, (unsigned long)irqfd);
+		/* Release only a new reservation, keeping any previous binding. */
+		xa_release(&aia->irqfd_forwarding, (unsigned long)irqfd);
 		return ret;
 	}
+
+	xa_store(&aia->irqfd_forwarding, (unsigned long)irqfd, vcpu, GFP_NOWAIT);
 
 	return 0;
 }
@@ -1230,48 +1259,64 @@ bool kvm_arch_irqfd_route_changed(struct kvm_kernel_irq_routing_entry *old,
 	return true;
 }
 
+static int imsic_update_irqfd_routing(struct kvm_kernel_irqfd *irqfd, bool set)
+{
+	struct kvm_kernel_irq_routing_entry *new = &irqfd->irq_entry;
+	struct kvm *kvm = irqfd->kvm;
+	struct xarray *bindings = &kvm->arch.aia.irqfd_forwarding;
+	struct kvm_vcpu *old_vcpu, *vcpu;
+	int ret;
+
+	/*
+	 * Fast path: the producer stays forwarded and the new routing
+	 * still resolves to a vIMSIC. The active MSI page table covers
+	 * every vIMSIC page of the VM, so re-pointing the forwarding
+	 * vCPU and rewriting the device message is sufficient. No
+	 * IOMMU command is issued.
+	 */
+	old_vcpu = xa_load(bindings, (unsigned long)irqfd);
+	if (set && old_vcpu && !imsic_irqfd_can_forward(kvm, irqfd, new, &vcpu) &&
+	    (old_vcpu == vcpu ||
+	     kvm->arch.aia.targets[vcpu->vcpu_idx].type == RISCV_IOMMU_IR_TARGET_IMSIC) &&
+	    imsic_irqfd_write_guest_msi(irqfd, new)) {
+		/* irqfds.lock keeps the existing slot allocated. */
+		xa_store(bindings, (unsigned long)irqfd, vcpu, GFP_NOWAIT);
+		return 0;
+	}
+
+	/*
+	 * FORWARD on a live binding checks the new destination without
+	 * dropping the binding. A flat MSI table can route to another
+	 * vCPU's MRIF, while an S2 IMSIC mapping needs a VS-file.
+	 */
+	ret = imsic_irqfd_forward(irqfd, new);
+	if (!ret)
+		return 0;
+
+	if (old_vcpu && imsic_irqfd_forwarded(irqfd)) {
+		int err = kvm_riscv_irqfd_unforward(irqfd);
+
+		if (err) {
+			kvm_riscv_aia_stop_vm(kvm, "restore host IRQ delivery", err);
+			return err;
+		}
+	}
+	if (ret != -EOPNOTSUPP)
+		kvm_riscv_aia_stop_vm(kvm, "activate IMSIC IRQ bypass", ret);
+
+	return ret == -EOPNOTSUPP ? 0 : ret;
+}
+
 int kvm_arch_update_irqfd_routing(struct kvm *kvm, unsigned int host_irq,
 				  uint32_t guest_irq, bool set)
 {
-	struct kvm_aia *aia = &kvm->arch.aia;
 	struct kvm_kernel_irqfd *irqfd;
-	struct kvm_vcpu *vcpu;
-	int ret;
 
 	lockdep_assert_held(&kvm->irqfds.lock);
-
 	list_for_each_entry(irqfd, &kvm->irqfds.items, list) {
-		if (!irqfd->producer || irqfd->gsi != guest_irq ||
-		    irqfd->producer->irq != host_irq)
-			continue;
-
-		/*
-		 * Fast path: the producer stays forwarded and the new routing
-		 * still resolves to a vIMSIC. The active MSI page table covers
-		 * every vIMSIC page of the VM, so re-pointing the forwarding
-		 * entry and rewriting the device message is sufficient. No
-	 * IOMMU command is issued.
-		 */
-		if (set && xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd) &&
-		    !imsic_irqfd_can_forward(kvm, irqfd, &irqfd->irq_entry,
-					     &vcpu) &&
-		    imsic_irqfd_write_guest_msi(irqfd, &irqfd->irq_entry)) {
-			/* irqfds.lock keeps the existing slot allocated. */
-			xa_store(&aia->irqfd_forwarding, (unsigned long)irqfd, vcpu, GFP_NOWAIT);
-			continue;
-		}
-
-		ret = kvm_riscv_irqfd_unforward(irqfd);
-		if (ret) {
-			kvm_riscv_aia_stop_vm(kvm, "restore host IRQ delivery", ret);
-			return ret;
-		}
-
-		ret = imsic_irqfd_forward(irqfd, &irqfd->irq_entry);
-		if (ret && ret != -EOPNOTSUPP) {
-			kvm_riscv_aia_stop_vm(kvm, "activate IMSIC IRQ bypass", ret);
-			return ret;
-		}
+		if (irqfd->producer && irqfd->producer->irq == host_irq &&
+		    irqfd->gsi == guest_irq)
+			return imsic_update_irqfd_routing(irqfd, set);
 	}
 
 	return 0;

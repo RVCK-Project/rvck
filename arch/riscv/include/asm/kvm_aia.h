@@ -21,8 +21,8 @@ struct kvm_kernel_irqfd;
 
 struct kvm_aia {
 	/*
-	 * irqfd forwarding table, keyed by irqfd pointer, holding the vCPU
-	 * each irqfd's producer is posted to. Serialized by kvm->irqfds.lock.
+	 * Map each bound irqfd to its target vCPU under kvm->irqfds.lock.
+	 * Keep the binding while delivery is suspended on VFIO.
 	 */
 	struct xarray	irqfd_forwarding;
 
