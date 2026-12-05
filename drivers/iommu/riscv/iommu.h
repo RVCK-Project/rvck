@@ -39,7 +39,9 @@ struct riscv_iommu_noflat_imsic {
 struct riscv_iommu_msi_table {
 	/* Protects attachment, interrupt forwarding state, and MSI PTE updates. */
 	raw_spinlock_t lock;
+	unsigned int nr_bound_irqs; /* Includes sources temporarily using their host MSI. */
 	unsigned int nr_forwarded_irqs;
+	unsigned long binding_id;
 	unsigned int nr_ptes;
 	struct riscv_iommu_msipte *root;
 	u64 msi_addr_mask;
@@ -48,7 +50,7 @@ struct riscv_iommu_msi_table {
 	bool blocked; /* Guest MSI targets withdrawn after a fatal host fallback. */
 	u64 required_caps;
 	struct xarray noflat_imsics;
-	unsigned int nr_noflat_irqs; /* forwarded IRQs relying on @noflat_imsics */
+	bool s2_msi; /* VS-files are mapped in the guest-stage page table. */
 };
 
 /* This struct contains protection domain specific IOMMU driver data. */
@@ -75,7 +77,7 @@ struct riscv_iommu_info {
 	struct riscv_iommu_domain __rcu *domain;
 	struct riscv_iommu_dc dc;
 	struct irq_domain *old_msi_parent;
-	unsigned int nr_forwarded_irqs;
+	unsigned int nr_bound_irqs;
 };
 
 static inline bool riscv_iommu_ir_device_enabled(const struct riscv_iommu_info *info)

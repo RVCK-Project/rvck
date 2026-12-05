@@ -134,6 +134,8 @@ enum riscv_iommu_ir_cmd {
 	RISCV_IOMMU_IR_INVALID_CMD,
 	RISCV_IOMMU_IR_FORWARD,
 	RISCV_IOMMU_IR_UPDATE_TARGET,
+	RISCV_IOMMU_IR_SUSPEND,
+	RISCV_IOMMU_IR_SUSPEND_S2,
 };
 
 enum riscv_iommu_ir_target_type {
@@ -158,11 +160,16 @@ struct riscv_iommu_ir_target {
 /*
  * FORWARD enables forwarding for one IRQ and provides the complete target array
  * so the first forwarded IRQ can initialize the domain MSI table. UPDATE_TARGET
- * replaces one target without changing per-IRQ forwarding state. The caller
+ * replaces one target, withdrawing an unsupported target in a suspended table.
+ * SUSPEND restores host delivery but keeps the binding. The last source to suspend
+ * withdraws the unusable target before KVM can release the file. The caller
  * must quiesce all MSI producers using the table when changing both words of a
  * live MRIF PTE because the update temporarily invalidates the entry. A NULL
  * vcpu_info restores the host MSI before disabling forwarding. If its pinned
  * host CPU is offline, the table is blocked and -EHOSTDOWN is returned.
+ *
+ * SUSPEND_S2 redirects only sources using guest-stage IMSIC mappings.
+ * target_index identifies the receiving vCPU in the FORWARD target array.
  *
  * A well-formed request which is incompatible with the producer or current
  * domain configuration returns -EOPNOTSUPP, allowing the caller to fall back
@@ -178,6 +185,7 @@ struct riscv_iommu_ir_vcpu_info {
 		struct {
 			const struct riscv_iommu_ir_target *targets;
 			unsigned int nr_targets;
+			unsigned int target_index;
 		};
 		struct riscv_iommu_ir_target target;
 	};

@@ -1727,7 +1727,7 @@ static bool riscv_iommu_can_attach_paging_domain(struct iommu_domain *iommu_doma
 	 * Per-device accounting allows other devices in the same IOMMU group
 	 * to move or roll back while this device has forwarded interrupts.
 	 */
-	if (new_is_s2 && old_msi_table && info->nr_forwarded_irqs)
+	if (new_is_s2 && old_msi_table && info->nr_bound_irqs)
 		return false;
 	if (new_is_s2 && required_caps && (iommu->caps & required_caps) != required_caps)
 		return false;
@@ -1808,7 +1808,7 @@ static int riscv_iommu_attach_paging_domain(struct iommu_domain *iommu_domain,
 		return -EBUSY;
 	}
 
-	if (domain->msi_table.nr_forwarded_irqs)
+	if (domain->msi_table.nr_bound_irqs && !domain->msi_table.s2_msi)
 		riscv_iommu_msi_table_set_dc(&domain->msi_table, &dc, true);
 
 	info->dc = dc;
