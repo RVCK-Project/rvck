@@ -609,8 +609,11 @@ void kvm_riscv_aia_disable(void)
 		 */
 		raw_spin_unlock_irqrestore(&hgctrl->lock, flags);
 
-		/* Notify IMSIC */
-		kvm_riscv_vcpu_aia_imsic_release(vcpu);
+		/*
+		 * The vCPU may have acquired a VS-file on another hart since
+		 * the owner lookup. Only release this hart's file.
+		 */
+		kvm_riscv_vcpu_aia_imsic_release(vcpu, smp_processor_id());
 
 		/*
 		 * Wakeup VCPU if it was blocked so that it can

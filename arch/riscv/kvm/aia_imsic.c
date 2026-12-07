@@ -831,68 +831,41 @@ static int imsic_set_target(struct kvm_vcpu *vcpu, struct riscv_iommu_ir_target 
 	return 0;
 }
 
-void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu)
+void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu, int expected_cpu)
 {
 	struct imsic_mrif tmrif;
 	struct kvm *kvm = vcpu->kvm;
 	int old_vsfile_hgei, old_vsfile_cpu;
 	struct imsic *imsic = vcpu->arch.aia_context.imsic_state;
-	unsigned long flags;
 	int ret;
 
 	if (!imsic)
 		return;
 
-	write_lock_irqsave(&imsic->vsfile_lock, flags);
-	/* Read old IMSIC VS-file details */
-	old_vsfile_hgei = imsic->vsfile_hgei;
-	old_vsfile_cpu = imsic->vsfile_cpu;
-	write_unlock_irqrestore(&imsic->vsfile_lock, flags);
-
-	/* Do nothing, if no IMSIC VS-file to release */
-	if (old_vsfile_cpu < 0)
-		return;
-
 	/*
-	 * Redirect every producer of this vCPU to host delivery before
-	 * the VS-file goes away. The write lock is not held: taking
-	 * irqfds.lock and desc->lock under vsfile_lock can deadlock
-	 * against the interrupt injection path, which takes vsfile_lock
-	 * for reading while holding the IRQ descriptor lock.
+	 * Serialize target and VS-file publication with acquisition.
+	 * The IRQ descriptor lock must never nest under vsfile_lock.
 	 */
 	scoped_guard(spinlock_irqsave, &kvm->irqfds.lock) {
+		old_vsfile_hgei = imsic->vsfile_hgei;
+		old_vsfile_cpu = imsic->vsfile_cpu;
+		if (old_vsfile_cpu < 0 || (expected_cpu >= 0 && old_vsfile_cpu != expected_cpu))
+			return;
+
 		ret = imsic_set_target(vcpu, (struct riscv_iommu_ir_target){
 			.type = RISCV_IOMMU_IR_TARGET_INVALID,
 		});
+		if (KVM_BUG(ret, kvm, "Failed to release vCPU interrupt target: %d\n", ret))
+			return;
+
+		write_lock(&imsic->vsfile_lock);
+		imsic_vsfile_set_hgei(imsic, -1, -1);
+		imsic->vsfile_va = NULL;
+		imsic->vsfile_pa = 0;
+		write_unlock(&imsic->vsfile_lock);
 	}
-	if (KVM_BUG(ret, kvm,
-		    "Failed to redirect vCPU interrupts to host delivery: %d\n", ret))
-		return;
 
-	/* Clear IMSIC VS-file details after redirecting every producer. */
-	write_lock_irqsave(&imsic->vsfile_lock, flags);
-	/*
-	 * A concurrent VS-file update may have published a new file while
-	 * producers were being redirected. That update drains and frees the
-	 * old file itself, so leave the new file untouched.
-	 */
-	if (imsic->vsfile_cpu != old_vsfile_cpu ||
-	    imsic->vsfile_hgei != old_vsfile_hgei) {
-		write_unlock_irqrestore(&imsic->vsfile_lock, flags);
-		return;
-	}
-	imsic_vsfile_set_hgei(imsic, -1, -1);
-	imsic->vsfile_va = NULL;
-	imsic->vsfile_pa = 0;
-	write_unlock_irqrestore(&imsic->vsfile_lock, flags);
-
-	/*
-	 * At this point, all interrupt producers are still using
-	 * the old IMSIC VS-file so we first re-direct all interrupt
-	 * producers.
-	 */
-
-	/* Purge the G-stage mapping */
+	/* Stop guest MMIO writes to the old VS-file before draining it. */
 	kvm_riscv_mmu_iounmap(vcpu->kvm, vcpu->arch.aia_context.imsic_addr,
 			      IMSIC_MMIO_PAGE_SZ);
 
@@ -1155,7 +1128,7 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu)
 
 		/* Release old IMSIC VS-file */
 		if (old_vsfile_cpu >= 0)
-			kvm_riscv_vcpu_aia_imsic_release(vcpu);
+			kvm_riscv_vcpu_aia_imsic_release(vcpu, old_vsfile_cpu);
 
 		/* For automatic mode, we continue */
 		goto done;
@@ -1190,31 +1163,16 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu)
 			.type = RISCV_IOMMU_IR_TARGET_IMSIC,
 			.hpa = new_vsfile_pa,
 		});
-	}
-	if (ret) {
-		/*
-		 * Nothing is rolled back: the G-stage mapping and the IOMMU
-		 * MSI PTEs already retargeted point at the new VS-file while
-		 * vsfile_* still describe the old one. This is only safe
-		 * because the VM is marked dead below, so no vCPU re-enters
-		 * the guest and the new VS-file stays owned until every
-		 * producer is unforwarded by kvm_irqfd_release() and the
-		 * vCPU cleanup frees it. Making this failure recoverable
-		 * requires undoing both before returning.
-		 */
-		scoped_guard(write_lock_irqsave, &imsic->vsfile_lock) {
-			imsic->failed_vsfile_cpu = vcpu->cpu;
-			imsic->failed_vsfile_hgei = new_vsfile_hgei;
-		}
-		KVM_BUG(ret, kvm, "Failed to retarget forwarded MSIs: %d\n", ret);
-		return ret;
-	}
+		if (ret)
+			goto fail_pin_vsfile_hgei;
 
-	scoped_guard(write_lock_irqsave, &imsic->vsfile_lock) {
-		/* Update new IMSIC VS-file details in IMSIC context */
+		write_lock(&imsic->vsfile_lock);
+		old_vsfile_cpu = imsic->vsfile_cpu;
+		old_vsfile_hgei = imsic->vsfile_hgei;
 		imsic_vsfile_set_hgei(imsic, vcpu->cpu, new_vsfile_hgei);
 		imsic->vsfile_va = new_vsfile_va;
 		imsic->vsfile_pa = new_vsfile_pa;
+		write_unlock(&imsic->vsfile_lock);
 	}
 
 	/*
@@ -1248,6 +1206,24 @@ done:
 
 	/* Continue run-loop */
 	return 1;
+
+fail_pin_vsfile_hgei:
+	/*
+	 * Nothing is rolled back: the G-stage mapping and the IOMMU
+	 * MSI PTEs already retargeted point at the new VS-file while
+	 * vsfile_* still describe the old one. This is only safe
+	 * because the VM is marked dead below, so no vCPU re-enters
+	 * the guest and the new VS-file stays owned until every
+	 * producer is unforwarded by kvm_irqfd_release() and the
+	 * vCPU cleanup frees it. Making this failure recoverable
+	 * requires undoing both before returning.
+	 */
+	scoped_guard(write_lock_irqsave, &imsic->vsfile_lock) {
+		imsic->failed_vsfile_cpu = vcpu->cpu;
+		imsic->failed_vsfile_hgei = new_vsfile_hgei;
+	}
+	KVM_BUG(ret, kvm, "Failed to retarget forwarded MSIs: %d\n", ret);
+	return ret;
 
 fail_free_vsfile_hgei:
 	kvm_riscv_aia_free_hgei(vcpu->cpu, new_vsfile_hgei);
@@ -1380,7 +1356,7 @@ void kvm_riscv_vcpu_aia_imsic_reset(struct kvm_vcpu *vcpu)
 	if (!imsic)
 		return;
 
-	kvm_riscv_vcpu_aia_imsic_release(vcpu);
+	kvm_riscv_vcpu_aia_imsic_release(vcpu, -1);
 
 	memset(imsic->swfile, 0, sizeof(*imsic->swfile));
 }
