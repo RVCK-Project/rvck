@@ -61,6 +61,7 @@ struct kvm_aia {
 	/* IOMMU interrupt forwarding targets */
 	struct riscv_iommu_ir_target *targets;
 	unsigned int	nr_targets;
+	struct list_head producers;	/* Protected by kvm->irqfds.lock */
 };
 
 struct kvm_vcpu_aia_csr {

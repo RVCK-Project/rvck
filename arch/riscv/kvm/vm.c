@@ -80,6 +80,7 @@ int kvm_arch_irq_bypass_add_producer(struct irq_bypass_consumer *cons,
 	guard(spinlock_irq)(&kvm->irqfds.lock);
 
 	irqfd->producer = prod;
+	list_add(&irqfd->vcpu_list, &kvm->arch.aia.producers);
 	ret = kvm_riscv_irqfd_forward(irqfd);
 	if (ret != -EOPNOTSUPP)
 		KVM_BUG(ret, kvm, "Failed to enable IRQ bypass: %d\n", ret);
@@ -97,9 +98,10 @@ void kvm_arch_irq_bypass_del_producer(struct irq_bypass_consumer *cons,
 	WARN_ON_ONCE(irqfd->producer != prod);
 
 	guard(spinlock_irq)(&kvm->irqfds.lock);
-
 	ret = kvm_riscv_irqfd_unforward(irqfd);
-	KVM_BUG(ret, kvm, "Failed to redirect IRQ to host delivery: %d\n", ret);
+	if (KVM_BUG(ret, kvm, "Failed to redirect IRQ to host delivery: %d\n", ret))
+		xa_erase(&kvm->arch.aia.irqfd_forwarding, (unsigned long)irqfd);
+	list_del(&irqfd->vcpu_list);
 	irqfd->producer = NULL;
 }
 

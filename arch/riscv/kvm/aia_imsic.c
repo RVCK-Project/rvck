@@ -790,6 +790,11 @@ static u64 imsic_msi_addr_mask(struct kvm *kvm)
 	       (BIT_ULL(aia->nr_hart_bits + aia->nr_guest_bits) - 1);
 }
 
+/*
+ * Every connected producer remains on this list until del_producer, even
+ * after irqfd deassignment has removed it from kvm->irqfds.items. A table
+ * can cover this vCPU even if its last live vector targets another vCPU.
+ */
 static int imsic_set_target(struct kvm_vcpu *vcpu, struct riscv_iommu_ir_target next)
 {
 	struct kvm *kvm = vcpu->kvm;
@@ -808,15 +813,13 @@ static int imsic_set_target(struct kvm_vcpu *vcpu, struct riscv_iommu_ir_target 
 	info.msi_addr_pattern = (next.gpa >> IMSIC_MMIO_PAGE_SHIFT) & ~info.msi_addr_mask;
 	info.target = next;
 
-	list_for_each_entry(irqfd, &kvm->irqfds.items, list) {
+	list_for_each_entry(irqfd, &aia->producers, vcpu_list) {
 		if (next.type == RISCV_IOMMU_IR_TARGET_INVALID) {
 			if (xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd) != vcpu)
 				continue;
 			ret = kvm_riscv_irqfd_unforward(irqfd);
 		} else {
-			/* A failed unforward can leave the binding after disconnect. */
-			if (!irqfd->producer ||
-			    !xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd))
+			if (!xa_load(&aia->irqfd_forwarding, (unsigned long)irqfd))
 				continue;
 			ret = irq_set_vcpu_affinity(irqfd->producer->irq, &info);
 		}

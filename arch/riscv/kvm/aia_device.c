@@ -674,6 +674,8 @@ void kvm_riscv_aia_init_vm(struct kvm *kvm)
 	 * Refer, aia_init() implementation for more details.
 	 */
 
+	INIT_LIST_HEAD(&aia->producers);
+
 	/* Initialize default values in AIA global context */
 	aia->mode = (kvm_riscv_aia_nr_hgei) ?
 		KVM_DEV_RISCV_AIA_MODE_AUTO : KVM_DEV_RISCV_AIA_MODE_EMUL;
