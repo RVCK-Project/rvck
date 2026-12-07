@@ -78,6 +78,8 @@ int kvm_arch_irq_bypass_add_producer(struct irq_bypass_consumer *cons,
 	if (kvm->arch.aia.mode == KVM_DEV_RISCV_AIA_MODE_EMUL)
 		return -EOPNOTSUPP;
 
+	kvm_riscv_aia_prepare_notices(kvm, prod->irq);
+
 	guard(spinlock_irq)(&kvm->irqfds.lock);
 
 	irqfd->producer = prod;

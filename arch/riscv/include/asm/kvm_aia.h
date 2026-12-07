@@ -110,6 +110,7 @@ void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu, int expected_cpu);
 int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu);
 void kvm_riscv_aia_prepare_notices(struct kvm *kvm, unsigned int irq);
 void kvm_riscv_aia_free_notices(struct kvm *kvm);
+int kvm_riscv_aia_notice_offline(unsigned int cpu);
 int kvm_riscv_irqfd_forward(struct kvm_kernel_irqfd *irqfd);
 int kvm_riscv_irqfd_unforward(struct kvm_kernel_irqfd *irqfd);
 

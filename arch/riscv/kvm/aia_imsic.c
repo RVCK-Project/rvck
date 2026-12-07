@@ -69,10 +69,19 @@ struct imsic {
 	phys_addr_t swfile_pa;
 	raw_spinlock_t swfile_extirq_lock;
 
+	/*
+	 * CPU hotplug walks imsic_notices via notice_node and uses vcpu
+	 * to update the owner's interrupt target.
+	 */
+	struct kvm_vcpu *vcpu;
+	struct list_head notice_node;
 	/* Host IMSIC destination used when this vCPU's target is an MRIF. */
 	struct imsic_mrif_notice notice;
+	/* Allocated during migration. Keep both IRQs if the switch fails. */
+	struct imsic_mrif_notice spare;
 };
 
+static LIST_HEAD(imsic_notices);
 static DEFINE_MUTEX(imsic_notice_lock);
 
 #define imsic_vs_csr_read(__c)			\
@@ -925,6 +934,7 @@ void kvm_riscv_aia_prepare_notices(struct kvm *kvm, unsigned int irq)
 		if (imsic_request_notice(vcpu, &notice))
 			return;
 
+		list_add(&imsic->notice_node, &imsic_notices);
 		scoped_guard(spinlock_irqsave, &kvm->irqfds.lock) {
 			imsic->notice = notice;
 			/* Other producers may already have an active MSI table. */
@@ -955,6 +965,7 @@ void kvm_riscv_aia_free_notices(struct kvm *kvm)
 
 		if (!imsic || !imsic->notice.irq)
 			continue;
+		list_del_init(&imsic->notice_node);
 		scoped_guard(spinlock_irqsave, &kvm->irqfds.lock) {
 			old = imsic->notice;
 			imsic->notice.irq = 0;
@@ -962,8 +973,48 @@ void kvm_riscv_aia_free_notices(struct kvm *kvm)
 				target->type = RISCV_IOMMU_IR_TARGET_INVALID;
 		}
 		imsic_put_notice(vcpu, &old);
+		imsic_put_notice(vcpu, &imsic->spare);
 	}
 	WRITE_ONCE(kvm->arch.aia.notices_prepared, false);
+}
+
+/* Runs before the dying hart stops accepting interrupts, with CPU hotplug serialized. */
+int kvm_riscv_aia_notice_offline(unsigned int cpu)
+{
+	struct imsic *imsic;
+
+	guard(mutex)(&imsic_notice_lock);
+	list_for_each_entry(imsic, &imsic_notices, notice_node) {
+		struct kvm_vcpu *vcpu = imsic->vcpu;
+		struct kvm *kvm = vcpu->kvm;
+		struct riscv_iommu_ir_target *target = &kvm->arch.aia.targets[vcpu->vcpu_idx];
+		bool move = imsic->notice.cpu == cpu;
+		int ret = 0;
+
+		if (!move && (!imsic->spare.irq || imsic->spare.cpu != cpu))
+			continue;
+		if (!imsic->spare.irq) {
+			ret = imsic_request_notice(vcpu, &imsic->spare);
+			if (ret)
+				return ret;
+		}
+
+		scoped_guard(spinlock_irqsave, &kvm->irqfds.lock) {
+			if (target->type == RISCV_IOMMU_IR_TARGET_MRIF)
+				ret = imsic_set_target(vcpu, imsic_mrif_target(imsic,
+						move ? &imsic->spare : &imsic->notice));
+			if (!ret && move)
+				swap(imsic->notice, imsic->spare);
+		}
+		/* On error either endpoint may still be referenced. Keep both live. */
+		if (ret)
+			return ret;
+
+		imsic_put_notice(vcpu, &imsic->spare);
+		/* An unclaimed old EIID may have been cleared during retirement. */
+		imsic_check_notice(vcpu);
+	}
+	return 0;
 }
 
 void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu, int expected_cpu)
@@ -978,8 +1029,8 @@ void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu, int expected_cpu)
 		return;
 
 	/*
-	 * Serialize target and VS-file publication with acquisition.
-	 * The IRQ descriptor lock must never nest under vsfile_lock.
+	 * Serialize target and VS-file publication with acquisition and notice
+	 * migration. The IRQ descriptor lock must never nest under vsfile_lock.
 	 */
 	scoped_guard(spinlock_irqsave, &kvm->irqfds.lock) {
 		old_vsfile_hgei = imsic->vsfile_hgei;
@@ -1593,6 +1644,8 @@ int kvm_riscv_vcpu_aia_imsic_init(struct kvm_vcpu *vcpu)
 	vcpu->arch.aia_context.imsic_state = imsic;
 
 	/* Setup IMSIC context  */
+	imsic->vcpu = vcpu;
+	INIT_LIST_HEAD(&imsic->notice_node);
 	imsic->nr_msis = kvm->arch.aia.nr_ids + 1;
 	rwlock_init(&imsic->vsfile_lock);
 	raw_spin_lock_init(&imsic->hgei_lock);
