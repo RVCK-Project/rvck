@@ -9,6 +9,8 @@
 
 #include <linux/atomic.h>
 #include <linux/bitmap.h>
+#include <linux/cpu.h>
+#include <linux/interrupt.h>
 #include <linux/irq.h>
 #include <linux/irqchip/riscv-imsic.h>
 #include <linux/irqdesc.h>
@@ -66,7 +68,12 @@ struct imsic {
 	struct imsic_mrif *swfile;
 	phys_addr_t swfile_pa;
 	raw_spinlock_t swfile_extirq_lock;
+
+	/* Host IMSIC destination used when this vCPU's target is an MRIF. */
+	struct imsic_mrif_notice notice;
 };
+
+static DEFINE_MUTEX(imsic_notice_lock);
 
 #define imsic_vs_csr_read(__c)			\
 ({						\
@@ -831,6 +838,134 @@ static int imsic_set_target(struct kvm_vcpu *vcpu, struct riscv_iommu_ir_target 
 	return 0;
 }
 
+static struct riscv_iommu_ir_target imsic_mrif_target(struct imsic *imsic,
+						      const struct imsic_mrif_notice *notice)
+{
+	if (!notice->irq)
+		return (struct riscv_iommu_ir_target){ .type = RISCV_IOMMU_IR_TARGET_INVALID };
+
+	return (struct riscv_iommu_ir_target){
+		.type = RISCV_IOMMU_IR_TARGET_MRIF,
+		.mrif_hpa = imsic->swfile_pa,
+		.notice_hpa = notice->addr,
+		.notice_id = notice->id,
+	};
+}
+
+static void imsic_check_notice(struct kvm_vcpu *vcpu)
+{
+	struct imsic *imsic = vcpu->arch.aia_context.imsic_state;
+
+	guard(read_lock_irqsave)(&imsic->vsfile_lock);
+	if (imsic->vsfile_cpu < 0) {
+		/* Observe the pending bits written before the IOMMU sent this MSI. */
+		dma_rmb();
+		imsic_swfile_extirq_update(vcpu);
+	}
+}
+
+static irqreturn_t imsic_notice_handler(int irq, void *data)
+{
+	imsic_check_notice(data);
+	return IRQ_HANDLED;
+}
+
+static int imsic_request_notice(struct kvm_vcpu *vcpu, struct imsic_mrif_notice *notice)
+{
+	struct imsic_mrif_notice new;
+	int ret;
+
+	ret = imsic_alloc_mrif_notice(&new);
+	if (ret)
+		return ret;
+	ret = request_irq(new.irq, imsic_notice_handler, IRQF_NOBALANCING | IRQF_NO_THREAD,
+			  "kvm-mrif-notice", vcpu);
+	if (ret) {
+		imsic_free_mrif_notice(&new);
+		return ret;
+	}
+	*notice = new;
+	return 0;
+}
+
+static void imsic_put_notice(struct kvm_vcpu *vcpu, struct imsic_mrif_notice *notice)
+{
+	if (notice->irq) {
+		free_irq(notice->irq, vcpu);
+		imsic_free_mrif_notice(notice);
+		notice->irq = 0;
+	}
+}
+
+void kvm_riscv_aia_prepare_notices(struct kvm *kvm, unsigned int irq)
+{
+	struct kvm_aia *aia = &kvm->arch.aia;
+	struct kvm_vcpu *vcpu;
+	unsigned long idx;
+
+	/* Pair with the release after all notice targets have been published. */
+	if (!kvm_riscv_aia_initialized(kvm) || smp_load_acquire(&aia->notices_prepared))
+		return;
+	if (!riscv_iommu_irq_supports_mrif(irq))
+		return;
+
+	guard(cpus_read_lock)();
+	guard(mutex)(&imsic_notice_lock);
+	if (aia->notices_prepared)
+		return;
+
+	kvm_for_each_vcpu(idx, vcpu, kvm) {
+		struct imsic *imsic = vcpu->arch.aia_context.imsic_state;
+		struct riscv_iommu_ir_target *target = &aia->targets[vcpu->vcpu_idx];
+		struct imsic_mrif_notice notice;
+		int ret = 0;
+
+		if (imsic->notice.irq)
+			continue;
+		if (imsic_request_notice(vcpu, &notice))
+			return;
+
+		scoped_guard(spinlock_irqsave, &kvm->irqfds.lock) {
+			imsic->notice = notice;
+			/* Other producers may already have an active MSI table. */
+			if (target->type == RISCV_IOMMU_IR_TARGET_INVALID)
+				ret = imsic_set_target(vcpu, imsic_mrif_target(imsic, &notice));
+		}
+		if (KVM_BUG(ret, kvm, "Failed to publish MRIF target: %d\n", ret))
+			return;
+	}
+	/* Later producers can skip preparation once every vIMSIC has a notice. */
+	smp_store_release(&aia->notices_prepared, true);
+}
+
+void kvm_riscv_aia_free_notices(struct kvm *kvm)
+{
+	struct kvm_vcpu *vcpu;
+	unsigned long idx;
+
+	if (!kvm_riscv_aia_initialized(kvm))
+		return;
+
+	guard(cpus_read_lock)();
+	guard(mutex)(&imsic_notice_lock);
+	kvm_for_each_vcpu(idx, vcpu, kvm) {
+		struct imsic *imsic = vcpu->arch.aia_context.imsic_state;
+		struct riscv_iommu_ir_target *target = &kvm->arch.aia.targets[vcpu->vcpu_idx];
+		struct imsic_mrif_notice old;
+
+		if (!imsic || !imsic->notice.irq)
+			continue;
+		scoped_guard(spinlock_irqsave, &kvm->irqfds.lock) {
+			old = imsic->notice;
+			imsic->notice.irq = 0;
+			if (target->type == RISCV_IOMMU_IR_TARGET_MRIF)
+				target->type = RISCV_IOMMU_IR_TARGET_INVALID;
+		}
+		imsic_put_notice(vcpu, &old);
+	}
+	WRITE_ONCE(kvm->arch.aia.notices_prepared, false);
+}
+
 void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu, int expected_cpu)
 {
 	struct imsic_mrif tmrif;
@@ -852,9 +987,7 @@ void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu, int expected_cpu)
 		if (old_vsfile_cpu < 0 || (expected_cpu >= 0 && old_vsfile_cpu != expected_cpu))
 			return;
 
-		ret = imsic_set_target(vcpu, (struct riscv_iommu_ir_target){
-			.type = RISCV_IOMMU_IR_TARGET_INVALID,
-		});
+		ret = imsic_set_target(vcpu, imsic_mrif_target(imsic, &imsic->notice));
 		if (KVM_BUG(ret, kvm, "Failed to release vCPU interrupt target: %d\n", ret))
 			return;
 
@@ -900,7 +1033,7 @@ static bool imsic_irqfd_is_msix(struct kvm_kernel_irqfd *irqfd)
 static bool imsic_targets_valid(struct kvm_aia *aia)
 {
 	for (unsigned int i = 0; i < aia->nr_targets; i++) {
-		if (aia->targets[i].type != RISCV_IOMMU_IR_TARGET_IMSIC)
+		if (aia->targets[i].type == RISCV_IOMMU_IR_TARGET_INVALID)
 			return false;
 	}
 
@@ -933,7 +1066,7 @@ static int imsic_irqfd_can_forward(struct kvm *kvm,
 {
 	lockdep_assert_held(&kvm->irqfds.lock);
 
-	if (irq_entry->type != KVM_IRQ_ROUTING_MSI)
+	if (!kvm_riscv_aia_initialized(kvm) || irq_entry->type != KVM_IRQ_ROUTING_MSI)
 		return -EOPNOTSUPP;
 
 	/*
@@ -942,12 +1075,17 @@ static int imsic_irqfd_can_forward(struct kvm *kvm,
 	 * MSI-X because pci_write_msi_msg() masks an MSI-X vector around the
 	 * update, which conventional MSI cannot provide.
 	 */
-	if (kvm->arch.aia.mode != KVM_DEV_RISCV_AIA_MODE_HWACCEL ||
+	if (kvm->arch.aia.mode == KVM_DEV_RISCV_AIA_MODE_EMUL ||
 	    !imsic_irqfd_is_msix(irqfd))
 		return -EOPNOTSUPP;
 
+	if (kvm->arch.aia.mode == KVM_DEV_RISCV_AIA_MODE_AUTO &&
+	    (!smp_load_acquire(&kvm->arch.aia.notices_prepared) ||
+	     !riscv_iommu_irq_supports_mrif(irqfd->producer->irq)))
+		return -EOPNOTSUPP;
+
 	if (!imsic_targets_valid(&kvm->arch.aia)) {
-		pr_debug("KVM: IMSIC IRQ bypass requires all VS-files\n");
+		pr_debug("KVM: IMSIC IRQ bypass requires a target for every vIMSIC\n");
 		return -EOPNOTSUPP;
 	}
 
@@ -1358,7 +1496,19 @@ void kvm_riscv_vcpu_aia_imsic_reset(struct kvm_vcpu *vcpu)
 
 	kvm_riscv_vcpu_aia_imsic_release(vcpu, -1);
 
-	memset(imsic->swfile, 0, sizeof(*imsic->swfile));
+	/* The IOMMU can still set pending bits while the vCPU is in reset. */
+	guard(write_lock_irqsave)(&imsic->vsfile_lock);
+	imsic->swfile->eidelivery = 0;
+	imsic->swfile->eithreshold = 0;
+	for (unsigned int i = 0; i < ARRAY_SIZE(imsic->swfile->eix); i++) {
+		struct imsic_mrif_eix *eix = &imsic->swfile->eix[i];
+
+		for (unsigned int j = 0; j < ARRAY_SIZE(eix->eip); j++) {
+			WRITE_ONCE(eix->eie[j], 0);
+			xchg(&eix->eip[j], 0);
+		}
+	}
+	imsic_swfile_extirq_update(vcpu);
 }
 
 int kvm_riscv_vcpu_aia_imsic_inject(struct kvm_vcpu *vcpu,
