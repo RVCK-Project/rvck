@@ -392,3 +392,17 @@
 	spacemit,apmu = <&syscon_apmu 0x14>;
 	status = "okay";
 };
+
+&pcie0_rc {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pcie0_1_cfg>;
+	num-lanes = <4>;
+	vpcie3v3-supply = <&p3v3>;
+	status = "okay";
+
+	pcie@0 {
+		vpcie3v3-supply = <&p3v3>;
+		phys = <&combophy 0 PHY_TYPE_PCIE>,
+		       <&combophy 1 PHY_TYPE_PCIE>;
+	};
+};
