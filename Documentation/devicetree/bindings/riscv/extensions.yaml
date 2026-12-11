@@ -375,6 +375,12 @@ properties:
             in commit 64074bc ("Update version numbers for Zfh/Zfinx") of
             riscv-isa-manual.
 
+        - const: ziccrse
+          description:
+            The standard Ziccrse extension which provides forward progress
+            guarantee on LR/SC sequences, as ratified in commit b1d806605f87
+            ("Updated to ratified state.") of the riscv profiles specification.
+
         - const: zilsd
           description:
             The standard Zilsd extension which provides support for aligned
@@ -388,12 +394,6 @@ properties:
             Load/Store Pair for RV32. As with Zilsd, this extension was ratified
             in commit f88abf1 ("Integrating load/store pair for RV32 with the
             main manual") of riscv-isa-manual.
-
-        - const: ziccrse
-          description:
-            The standard Ziccrse extension which provides forward progress
-            guarantee on LR/SC sequences, as ratified in commit b1d806605f87
-            ("Updated to ratified state.") of the riscv profiles specification.
 
         - const: zk
           description:
