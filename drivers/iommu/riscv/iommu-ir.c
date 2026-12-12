@@ -81,24 +81,6 @@ static int riscv_iommu_ir_validate_target(const struct riscv_iommu_ir_vcpu_info 
 	return 0;
 }
 
-static int riscv_iommu_ir_validate_targets(const struct riscv_iommu_ir_vcpu_info *vcpu_info,
-					   size_t nr_ptes, u64 *required_caps)
-{
-	int ret;
-
-	if (!vcpu_info->targets || !vcpu_info->nr_targets || vcpu_info->nr_targets > nr_ptes)
-		return -EINVAL;
-
-	for (unsigned int i = 0; i < vcpu_info->nr_targets; i++) {
-		ret = riscv_iommu_ir_validate_target(vcpu_info, &vcpu_info->targets[i],
-						     required_caps);
-		if (ret)
-			return ret;
-	}
-
-	return 0;
-}
-
 static void riscv_iommu_ir_set_target(struct riscv_iommu_msipte *msipte,
 				      const struct riscv_iommu_ir_target *target)
 {
@@ -280,13 +262,8 @@ static int riscv_iommu_ir_activate(struct riscv_iommu_msi_table *msi_table,
 		return -EOPNOTSUPP;
 
 	nr_ptes = riscv_iommu_ir_nr_ptes(vcpu_info);
-
-	ret = riscv_iommu_ir_validate_targets(vcpu_info, nr_ptes, &required_caps);
-	if (ret)
-		return ret;
-
-	if (!riscv_iommu_msi_table_check_caps(msi_table, required_caps))
-		return -EOPNOTSUPP;
+	if (vcpu_info->nr_targets > nr_ptes)
+		return -EINVAL;
 
 	if (nr_ptes > msi_table->nr_ptes) {
 		dev_warn_once(iommu->dev,
@@ -305,17 +282,32 @@ static int riscv_iommu_ir_activate(struct riscv_iommu_msi_table *msi_table,
 
 	for (unsigned int i = 0; i < vcpu_info->nr_targets; i++) {
 		const struct riscv_iommu_ir_target *target = &vcpu_info->targets[i];
-		size_t idx = riscv_iommu_ir_extract(target->gpa >> IMSIC_MMIO_PAGE_SHIFT,
-						    vcpu_info->msi_addr_mask);
-		struct riscv_iommu_msipte *msipte = &msi_table->root[idx];
+		struct riscv_iommu_msipte *msipte;
+		u64 target_caps = 0;
+		size_t idx;
+
+		ret = riscv_iommu_ir_validate_target(vcpu_info, target, &target_caps);
+		if (!ret && !riscv_iommu_msi_table_check_caps(msi_table, target_caps))
+			ret = -EOPNOTSUPP;
+
+		/* Only this IRQ's destination must be available at activation. */
+		if (ret == -EOPNOTSUPP && i != vcpu_info->target_index)
+			continue;
+		if (ret)
+			goto fail;
+
+		idx = riscv_iommu_ir_extract(target->gpa >> IMSIC_MMIO_PAGE_SHIFT,
+					     vcpu_info->msi_addr_mask);
+		msipte = &msi_table->root[idx];
 
 		/* A populated entry in the initially clear table indicates duplicate targets. */
 		if (msipte->pte || msipte->mrif_info) {
-			memset(msi_table->root, 0, array_size(nr_ptes, sizeof(*msi_table->root)));
-			return -EINVAL;
+			ret = -EINVAL;
+			goto fail;
 		}
 
 		riscv_iommu_ir_set_target(msipte, target);
+		required_caps |= target_caps;
 	}
 
 	msi_table->required_caps = required_caps;
@@ -332,6 +324,10 @@ bind:
 	}
 
 	return 0;
+
+fail:
+	memset(msi_table->root, 0, array_size(nr_ptes, sizeof(*msi_table->root)));
+	return ret;
 }
 
 static int riscv_iommu_ir_deactivate(struct riscv_iommu_msi_table *msi_table)
@@ -564,15 +560,22 @@ static int riscv_iommu_ir_irq_set_vcpu_affinity_locked(struct irq_data *data,
 		}
 	} else if (vcpu_info->cmd == RISCV_IOMMU_IR_FORWARD && !msi_table->nr_forwarded_irqs) {
 		/* Reconcile the current targets before restoring the first guest message. */
-		if (!vcpu_info->targets || !vcpu_info->nr_targets ||
-		    vcpu_info->nr_targets > msi_table->nr_ptes)
+		if (vcpu_info->nr_targets > msi_table->nr_ptes)
 			return -EINVAL;
 		for (unsigned int i = 0; i < vcpu_info->nr_targets; i++) {
 			ret = riscv_iommu_ir_update_target(msi_table, vcpu_info,
 							   &vcpu_info->targets[i]);
+			if (ret == -EOPNOTSUPP && i != vcpu_info->target_index)
+				continue;
 			if (ret)
 				return ret;
 		}
+	} else if (vcpu_info->cmd == RISCV_IOMMU_IR_FORWARD) {
+		/* Activation may have skipped this IRQ's destination. */
+		ret = riscv_iommu_ir_update_target(msi_table, vcpu_info,
+						   &vcpu_info->targets[vcpu_info->target_index]);
+		if (ret)
+			return ret;
 	}
 
 	if (vcpu_info->cmd == RISCV_IOMMU_IR_FORWARD) {
@@ -588,9 +591,6 @@ static int riscv_iommu_ir_irq_set_vcpu_affinity_locked(struct irq_data *data,
 		return 0;
 	}
 
-	if (vcpu_info->cmd == RISCV_IOMMU_IR_SUSPEND_S2)
-		return msi_table->s2_msi ? riscv_iommu_ir_restore_host_msi(data, msi_table) : 0;
-
 	if (msi_table->s2_msi && vcpu_info->cmd == RISCV_IOMMU_IR_UPDATE_TARGET) {
 		const struct riscv_iommu_ir_target *target = &vcpu_info->target;
 		u64 caps = 0;
@@ -604,19 +604,23 @@ static int riscv_iommu_ir_irq_set_vcpu_affinity_locked(struct irq_data *data,
 	}
 
 	if (vcpu_info->cmd == RISCV_IOMMU_IR_SUSPEND) {
-		ret = riscv_iommu_ir_restore_host_msi(data, msi_table);
-		if (ret || msi_table->nr_forwarded_irqs || msi_table->s2_msi)
-			return ret;
+		u64 mrif = RISCV_IOMMU_CAPABILITIES_MSI_MRIF;
 
-		/* All sources now use host delivery. Fence the old file before reuse. */
-		return riscv_iommu_ir_clear_target(msi_table, vcpu_info);
+		if (!msi_table->s2_msi &&
+		    vcpu_info->target.type == RISCV_IOMMU_IR_TARGET_MRIF &&
+		    riscv_iommu_msi_table_check_caps(msi_table, mrif)) {
+			/* Keep MRIF available until UPDATE_TARGET installs the entry. */
+			msi_table->required_caps |= mrif;
+			return 0;
+		}
+		return riscv_iommu_ir_restore_host_msi(data, msi_table);
 	}
 
 	ret = riscv_iommu_ir_update_target(msi_table, vcpu_info, &vcpu_info->target);
-	if (ret != -EOPNOTSUPP || msi_table->nr_forwarded_irqs)
+	if (ret != -EOPNOTSUPP)
 		return ret;
 
-	/* A parked flat-only table has no entry for an MRIF target. */
+	/* All sources using this entry have already switched to host delivery. */
 	return riscv_iommu_ir_clear_target(msi_table, vcpu_info);
 }
 
@@ -634,8 +638,7 @@ static int riscv_iommu_ir_irq_set_vcpu_affinity(struct irq_data *data, void *arg
 
 	if (vcpu_info && vcpu_info->cmd != RISCV_IOMMU_IR_FORWARD &&
 	    ((vcpu_info->cmd != RISCV_IOMMU_IR_UPDATE_TARGET &&
-	      vcpu_info->cmd != RISCV_IOMMU_IR_SUSPEND &&
-	      vcpu_info->cmd != RISCV_IOMMU_IR_SUSPEND_S2) || !irq_data_get_irq_chip_data(data)))
+	      vcpu_info->cmd != RISCV_IOMMU_IR_SUSPEND) || !irq_data_get_irq_chip_data(data)))
 		return -EINVAL;
 
 	desc = irq_data_get_msi_desc(data);
