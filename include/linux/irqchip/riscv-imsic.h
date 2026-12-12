@@ -135,7 +135,6 @@ enum riscv_iommu_ir_cmd {
 	RISCV_IOMMU_IR_FORWARD,
 	RISCV_IOMMU_IR_UPDATE_TARGET,
 	RISCV_IOMMU_IR_SUSPEND,
-	RISCV_IOMMU_IR_SUSPEND_S2 = RISCV_IOMMU_IR_SUSPEND,
 };
 
 enum riscv_iommu_ir_target_type {
