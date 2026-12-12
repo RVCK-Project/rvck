@@ -6347,3 +6347,27 @@ static void pci_fixup_d3cold_delay_1sec(struct pci_dev *pdev)
 	pdev->d3cold_delay = 1000;
 }
 DECLARE_PCI_FIXUP_FINAL(0x5555, 0x0004, pci_fixup_d3cold_delay_1sec);
+
+#if defined(CONFIG_PCIE_SG2042_HOST) || defined(CONFIG_PCIE_SG2042_HOST_MODULE)
+#define PCI_VENDOR_ID_SOPHGO		0x1f1c
+#define PCI_DEVICE_ID_SOPHGO_SG2042	0x2042
+
+/*
+ * The SG2042 MSI controller provides only 16 vectors. The SG2042 PCIe host
+ * has no INTx. Each port that portdrv binds allocates one vector, so keep
+ * portdrv off the SG2042 root ports and all bridges below them.
+ */
+static void quirk_sg2042_no_port_services(struct pci_dev *dev)
+{
+	struct pci_dev *root = pcie_find_root_port(dev);
+
+	if (!root || root->vendor != PCI_VENDOR_ID_SOPHGO ||
+	    root->device != PCI_DEVICE_ID_SOPHGO_SG2042)
+		return;
+
+	pci_info(dev, "SG2042: disabling native PCIe port services\n");
+	dev->dev_flags |= PCI_DEV_FLAGS_NO_PORT_SERVICES;
+}
+DECLARE_PCI_FIXUP_CLASS_EARLY(PCI_ANY_ID, PCI_ANY_ID, PCI_CLASS_BRIDGE_PCI, 8,
+			      quirk_sg2042_no_port_services);
+#endif
