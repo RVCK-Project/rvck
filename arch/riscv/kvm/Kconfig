@@ -39,4 +39,12 @@ config KVM
 
 	  If unsure, say N.
 
+config KVM_DSM
+	bool "GiantVM distributed shared memory"
+	depends on KVM && 64BIT && INET
+	help
+	  Support GiantVM guests whose vCPUs and memory are distributed
+	  across RISC-V KVM hosts using TCP. Enable this only when using
+	  the matching GiantVM QEMU userspace.
+
 endif # VIRTUALIZATION
