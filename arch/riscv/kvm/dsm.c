@@ -578,6 +578,78 @@ void kvm_dsm_vcpu_release_page(struct kvm_vcpu *vcpu,
 	kvm_dsm_release_page(vcpu->kvm, slot, gfn);
 }
 
+/*
+ * Synchronize a Guest page before a remotely started vCPU can consume it.
+ *
+ * HSM messages and Ivy page transactions use independent TCP connections.
+ * Force the local copy invalid and fetch it from the source owner so that a
+ * target vCPU cannot run through a stale G-stage mapping before an outstanding
+ * DSM invalidation becomes visible.
+ */
+int kvm_dsm_sync_remote_gpa(struct kvm *kvm, gpa_t gpa, u32 owner)
+{
+	struct kvm_dsm_memory_slot *hvaslot;
+	struct kvm_memory_slot *acquired_slot;
+	struct kvm_memory_slot *memslot;
+	gfn_t gfn = gpa >> PAGE_SHIFT;
+	hfn_t vfn;
+	int idx;
+	int ret;
+
+	if (!READ_ONCE(kvm->arch.dsm_enabled))
+		return 0;
+	if (owner >= READ_ONCE(kvm->arch.cluster_iplist_len) ||
+	    owner == READ_ONCE(kvm->arch.dsm_id))
+		return -EINVAL;
+	if (WARN_ON(kvm->mm != current->mm))
+		return -EINVAL;
+
+	idx = srcu_read_lock(&kvm->srcu);
+	memslot = __gfn_to_memslot(__kvm_memslots(kvm, 0), gfn);
+	if (!kvm_dsm_memslot_is_ram(memslot)) {
+		ret = 0;
+		goto out_srcu;
+	}
+
+	vfn = __gfn_to_vfn_memslot(memslot, gfn);
+	hvaslot = gfn_to_hvaslot(kvm, memslot, gfn);
+	if (!hvaslot || !kvm_dsm_hvaslot_matches_gfn(hvaslot, memslot, gfn)) {
+		ret = -EFAULT;
+		goto out_srcu;
+	}
+
+	dsm_lock(hvaslot, vfn);
+	dsm_lock_fast_path(hvaslot, vfn, false);
+
+	dsm_change_state(hvaslot, vfn, DSM_INVALID);
+	dsm_set_prob_owner(hvaslot, vfn, owner);
+	bitmap_zero(hvaslot->vfn_dsm_state[
+			    dsm_vfn_index(hvaslot, vfn)].copyset,
+		    DSM_MAX_INSTANCES);
+	kvm_dsm_apply_access_right(kvm, hvaslot, vfn, DSM_INVALID, memslot);
+
+	dsm_unlock_fast_path(hvaslot, vfn, false);
+	dsm_unlock(hvaslot, vfn);
+
+	/*
+	 * Fetch while the target vCPU is still stopped. Besides updating the
+	 * bytes, this establishes the normal Ivy version/copyset state before
+	 * the first G-stage mapping is installed.
+	 */
+	ret = kvm_dsm_acquire_page(kvm, &acquired_slot, gfn, false);
+	if (ret < 0)
+		goto out_srcu;
+	kvm_dsm_release_page(kvm, acquired_slot, gfn);
+	ret = 0;
+
+	pr_info("kvm-riscv-dsm: synchronized remote HSM page gpa=0x%llx gfn=0x%llx owner=%u\n",
+		(unsigned long long)gpa, (unsigned long long)gfn, owner);
+
+out_srcu:
+	srcu_read_unlock(&kvm->srcu, idx);
+	return ret;
+}
+
 int kvm_dsm_acquire(struct kvm *kvm, struct kvm_memslots **slots, gpa_t gpa,
 		unsigned long len, bool write)
 {
@@ -909,6 +981,10 @@ static int kvm_dsm_init(struct kvm *kvm, struct kvm_dsm_params *params)
 		goto out_free_memslots;
 	}
 	kvm->arch.dsm_thread = thread;
+#ifdef CONFIG_KVM_DSM_IRQ_FORWARD
+	spin_lock_init(&kvm->arch.dsm_timer_lock);
+	kvm->arch.dsm_timer_synced = false;
+#endif
 	WRITE_ONCE(kvm->arch.dsm_stopped, false);
 	/* Make the complete DSM state visible to other VM ioctls. */
 	smp_store_release(&kvm->arch.dsm_enabled, true);

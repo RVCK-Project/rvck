@@ -41,3 +41,4 @@ kvm-y += vcpu_vector.o
 kvm-y += vm.o
 kvm-y += vmid.o
 kvm-$(CONFIG_KVM_DSM) += dsm.o dsm-util.o dsm-rmap.o ivy.o ktcp.o
+kvm-$(CONFIG_KVM_DSM_IRQ_FORWARD) += dsm-vcpu.o
