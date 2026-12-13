@@ -1,12 +1,13 @@
 # 中兴通讯 提交列表（纯文本视图）
-# 共 590 个提交
-# 生成时间: 2026-12-03 09:28:47
+# 共 598 个提交
+# 生成时间: 2026-12-13 23:46:42
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
-2659b792 | 2026-12-03 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches
-23b77ea5 | 2026-12-03 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit
-eb7578d4 | 2026-12-03 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config
+584013f7 | 2026-12-13 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches
+5ad4ee5b | 2026-12-13 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit
+45e5724e | 2026-12-13 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config
+20e1e365 | 2026-08-26 | Zongmin Zhou | riscv: ptrace: Zero-initialize regset buffers before copyin
 858a6a49 | 2026-11-13 | Lv Yating | riscv: Add LeapRise Technology to the vendor list
 e33b8b66 | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Counter delegation ISA extensions description
 d79ca711 | 2026-08-07 | Atish Patra | RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing
@@ -594,3 +595,10 @@ f616fbb5 | 2025-04-25 | gaorui | ACPI: NUMA: change the ACPI_NUMA to a hidden op
 b0caec5b | 2024-06-13 | Haibo Xu | ACPI: NUMA: Add handler for SRAT RINTC affinity structure
 7c370a68 | 2024-06-13 | Haibo Xu | ACPI: RISCV: Add NUMA support based on SRAT and SLIT
 788a6000 | 2024-01-17 | Haibo Xu | ACPICA: SRAT: Add RISC-V RINTC affinity structure
+9158d379 | 2026-07-13 | Inochi Amaoto | KVM: riscv: selftests: add Zicfiss/Zicfilp extension to get-reg-list test
+0367a5ed | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for control-flow integrity FWFT features
+2598fb9c | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Handle software-check exits for VCPU
+41425f51 | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add ssp context save/restore
+98b6159e | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Allow Zicfiss/Zicfilp extensions for Guest/VM
+73834c1f | 2026-07-13 | Inochi Amaoto | KVM: riscv: selftests: add Svadu FWFT extension to get-reg-list test
+9484507d | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for Svadu FWFT features

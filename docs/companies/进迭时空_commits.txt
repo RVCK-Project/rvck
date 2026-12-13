@@ -1,9 +1,10 @@
 # 进迭时空 提交列表（纯文本视图）
-# 共 168 个提交
-# 生成时间: 2026-12-03 09:28:47
+# 共 169 个提交
+# 生成时间: 2026-12-13 23:46:42
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
+b54aadc1 | 2026-12-03 | Chunyan Zhang | riscv: rvck_defconfig: enable K3 pinctrl
 03d793a7 | 2026-05-21 | Yixun Lan | riscv: dts: spacemit: k3: Add pwm support
 5639780f | 2026-04-28 | Yixun Lan | pwm: pxa: Add optional bus clock
 c7e5cec9 | 2025-04-29 | Guodong Xu | pwm: pxa: Add optional reset control

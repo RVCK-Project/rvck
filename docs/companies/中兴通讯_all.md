@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 590</li>
-<li><strong>统计时间</strong>: 2026-12-03 09:28:47</li>
+<li><strong>贡献提交数</strong>: 598</li>
+<li><strong>统计时间</strong>: 2026-12-13 23:46:42</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,9 +18,10 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [2659b792](https://github.com/RVCK-Project/rvck/commit/2659b792c3f0d02fb785b1a0ad66ad34385a0898) | 2026-12-03 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
-| [23b77ea5](https://github.com/RVCK-Project/rvck/commit/23b77ea585b4fc935d0752e4c55bed7bbbbb3231) | 2026-12-03 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
-| [eb7578d4](https://github.com/RVCK-Project/rvck/commit/eb7578d4577913e8408a776ee3340379073bd59c) | 2026-12-03 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [584013f7](https://github.com/RVCK-Project/rvck/commit/584013f7a90ac0b513b7936d4c4b49e71706e420) | 2026-12-13 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
+| [5ad4ee5b](https://github.com/RVCK-Project/rvck/commit/5ad4ee5b7eb5aff09f7c8d7893df8806c9787283) | 2026-12-13 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
+| [45e5724e](https://github.com/RVCK-Project/rvck/commit/45e5724e34b7602088c3cdd65728a1a7a9534d47) | 2026-12-13 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [20e1e365](https://github.com/RVCK-Project/rvck/commit/20e1e365c8a7574e56d04fdd321a5425e8fa43be) | 2026-08-26 | Zongmin Zhou | riscv: ptrace: Zero-initialize regset buffers before copyin |
 | [858a6a49](https://github.com/RVCK-Project/rvck/commit/858a6a496d3d01aa070b6b7047d5cf0f75f817de) | 2026-11-13 | Lv Yating | riscv: Add LeapRise Technology to the vendor list |
 | [e33b8b66](https://github.com/RVCK-Project/rvck/commit/e33b8b66e0e0fa07f4d51154fbf263b4aa7ec24f) | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Counter delegation ISA extensions description |
 | [d79ca711](https://github.com/RVCK-Project/rvck/commit/d79ca711205a976cdef5747438e655b0c5f81b91) | 2026-08-07 | Atish Patra | RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing |
@@ -608,9 +609,16 @@
 | [b0caec5b](https://github.com/RVCK-Project/rvck/commit/b0caec5bf70c968b40d7b0f20f794111f7c7d508) | 2024-06-13 | Haibo Xu | ACPI: NUMA: Add handler for SRAT RINTC affinity structure |
 | [7c370a68](https://github.com/RVCK-Project/rvck/commit/7c370a68d36514f3590de3e7e72aa999a888147c) | 2024-06-13 | Haibo Xu | ACPI: RISCV: Add NUMA support based on SRAT and SLIT |
 | [788a6000](https://github.com/RVCK-Project/rvck/commit/788a600021ff165dff36e7a439577f5ac6df32da) | 2024-01-17 | Haibo Xu | ACPICA: SRAT: Add RISC-V RINTC affinity structure |
+| [9158d379](https://github.com/RVCK-Project/rvck/commit/9158d37932d750c3a085f350f44a1c698b7530e5) | 2026-07-13 | Inochi Amaoto | KVM: riscv: selftests: add Zicfiss/Zicfilp extension to get-reg-list test |
+| [0367a5ed](https://github.com/RVCK-Project/rvck/commit/0367a5edb5d6921bd723f0b0cdc48c7d6007d44e) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for control-flow integrity FWFT features |
+| [2598fb9c](https://github.com/RVCK-Project/rvck/commit/2598fb9c7c1eb90b53976181845fa0782b6c31c3) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Handle software-check exits for VCPU |
+| [41425f51](https://github.com/RVCK-Project/rvck/commit/41425f51550f0ac29045dc3454c0c1f500fbc49c) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add ssp context save/restore |
+| [98b6159e](https://github.com/RVCK-Project/rvck/commit/98b6159e06de00e99e376f03020df6746f32a248) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Allow Zicfiss/Zicfilp extensions for Guest/VM |
+| [73834c1f](https://github.com/RVCK-Project/rvck/commit/73834c1f001d71892ce6e81894e90932562d173c) | 2026-07-13 | Inochi Amaoto | KVM: riscv: selftests: add Svadu FWFT extension to get-reg-list test |
+| [9484507d](https://github.com/RVCK-Project/rvck/commit/9484507d345adbd27e71197ef77cd689044ef09f) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for Svadu FWFT features |
 ---
 
-**共 590 条提交（显示全部）**
+**共 598 条提交（显示全部）**
 
 [分页显示](中兴通讯.md) | [纯文本视图](中兴通讯_commits.txt)
 ## 🔙 返回
@@ -619,5 +627,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-03 09:28:47*
-*数据来源: 主分支 rvck-6.6@a216a86e*
+*本页面最后更新于 2026-12-13 23:46:42*
+*数据来源: 主分支 rvck-6.6@b8382457*

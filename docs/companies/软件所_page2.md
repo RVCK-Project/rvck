@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 633</li>
-<li><strong>统计时间</strong>: 2026-12-03 09:28:47</li>
+<li><strong>贡献提交数</strong>: 636</li>
+<li><strong>统计时间</strong>: 2026-12-13 23:46:42</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -19,6 +19,9 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [65a2a6f7](https://github.com/RVCK-Project/rvck/commit/65a2a6f7151639e696bd05e2ac6f732a7543d442) | 2024-03-09 | Inochi Amaoto | clk: sophgo: Add clock support for CV1800 SoC |
+| [f4fea25c](https://github.com/RVCK-Project/rvck/commit/f4fea25c2cb4faa429357ee239ba40e3c96938e1) | 2024-03-09 | Inochi Amaoto | dt-bindings: clock: sophgo: Add clock controller of SG2000 series SoC |
+| [45ac942d](https://github.com/RVCK-Project/rvck/commit/45ac942d20129a7a3a0228d91ae1e207aa750eb9) | 2024-04-20 | Jisheng Zhang | mmc: sdhci-of-dwcmshc: Add tuning support for Sophgo CV1800B and SG200X |
 | [c8d4353f](https://github.com/RVCK-Project/rvck/commit/c8d4353f346627683aa58fa08c65680d895f6b34) | 2024-03-19 | Sergey Khimich | mmc: sdhci-of-dwcmshc: Implement SDHCI CQE support |
 | [d62b9384](https://github.com/RVCK-Project/rvck/commit/d62b9384b88f8b538262a6215de5313bcec91a95) | 2024-03-19 | Sergey Khimich | mmc: cqhci: Add cqhci set_tran_desc() callback |
 | [bf77b323](https://github.com/RVCK-Project/rvck/commit/bf77b323317a7137b6291da74b0e722bd26e31cf) | 2024-04-07 | Christoph Müllner | riscv: thead: Rename T-Head PBMT to MAE |
@@ -216,12 +219,9 @@
 | [99632bb2](https://github.com/RVCK-Project/rvck/commit/99632bb2807df2b47bc65b6f29f72240c195aeba) | 2024-03-07 | Anup Patel | MAINTAINERS: Add entry for RISC-V AIA drivers |
 | [a9138ef5](https://github.com/RVCK-Project/rvck/commit/a9138ef5d6427c074b79239cb86a30aad613065d) | 2024-03-07 | Anup Patel | RISC-V: Select APLIC and IMSIC drivers |
 | [da8f9afd](https://github.com/RVCK-Project/rvck/commit/da8f9afde9d384e9c7ad21a3fcc2ff6b52f6960f) | 2024-11-14 | Samuel Holland | irqchip/riscv-aplic: Prevent crash when MSI domain is missing |
-| [336a0b95](https://github.com/RVCK-Project/rvck/commit/336a0b95b47b9b99f2ec13a39111500d0cf822a2) | 2024-08-09 | Yong-Xuan Wang | irqchip/riscv-aplic: Retrigger MSI interrupt on source configuration |
-| [cad3fac7](https://github.com/RVCK-Project/rvck/commit/cad3fac768296355ecfd94880474eb8398cce8d2) | 2024-06-03 | Jinjie Ruan | irqchip/riscv-aplic: Simplify the initialization code |
-| [c7db2580](https://github.com/RVCK-Project/rvck/commit/c7db25806c83900eaa22d3377ae4cccfa87f57ee) | 2024-04-16 | Dawei Li | irqchip/riscv-aplic-direct: Avoid explicit cpumask allocation on stack |
 ---
 
-**共 633 条提交，显示 201-400**
+**共 636 条提交，显示 201-400**
 
 [1](软件所.md) **[2]** [3](软件所_page3.md) [4](软件所_page4.md)
 
@@ -232,5 +232,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-03 09:28:47*
-*数据来源: 主分支 rvck-6.6@a216a86e*
+*本页面最后更新于 2026-12-13 23:46:42*
+*数据来源: 主分支 rvck-6.6@b8382457*

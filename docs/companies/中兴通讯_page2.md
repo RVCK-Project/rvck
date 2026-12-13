@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 590</li>
-<li><strong>统计时间</strong>: 2026-12-03 09:28:47</li>
+<li><strong>贡献提交数</strong>: 598</li>
+<li><strong>统计时间</strong>: 2026-12-13 23:46:42</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,6 +18,7 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [473011be](https://github.com/RVCK-Project/rvck/commit/473011bee20ad013f6a7d0eddd6adccd32d43e01) | 2024-04-17 | Yong-Xuan Wang | RISCV: KVM: Introduce vcpu-\>reset_cntx_lock |
 | [38c747b3](https://github.com/RVCK-Project/rvck/commit/38c747b314b9ebefefc4fbc24d95772fd8083169) | 2025-02-17 | Andrew Jones | riscv: KVM: Fix hart suspend_type use |
 | [50582862](https://github.com/RVCK-Project/rvck/commit/5058286265c7d2389889528ba1b69f09385ce2cf) | 2025-02-21 | BillXiang | riscv: KVM: Remove unnecessary vcpu kick |
 | [7faadc91](https://github.com/RVCK-Project/rvck/commit/7faadc91baf4fd228110f58eddf118d29153edbe) | 2024-08-15 | Anup Patel | RISC-V: KVM: Don't zero-out PMU snapshot area before freeing data |
@@ -217,10 +218,9 @@
 | [9d9e7dc4](https://github.com/RVCK-Project/rvck/commit/9d9e7dc4086f97c60fd95b8e8a6f064ca5c37a56) | 2025-04-21 | Guo Ren | riscv: Add ARCH_HAS_PREFETCH[W] support with Zicbop |
 | [5aec4942](https://github.com/RVCK-Project/rvck/commit/5aec49423bc78404fe0c0efe9786d5df735d5739) | 2025-04-21 | Alexandre Ghiti | riscv: Add support for Zicbop |
 | [33bc62a4](https://github.com/RVCK-Project/rvck/commit/33bc62a4f6c1fa9cd6e54ca011c3e7ff52073717) | 2025-04-21 | Alexandre Ghiti | riscv: Introduce Zicbop instructions |
-| [89e1c17a](https://github.com/RVCK-Project/rvck/commit/89e1c17a4ac2ab877eb382627ff826964eff9090) | 2025-02-26 | Yunhui Cui | RISC-V: Enable cbo.clean/flush in usermode |
 ---
 
-**共 590 条提交，显示 201-400**
+**共 598 条提交，显示 201-400**
 
 [1](中兴通讯.md) **[2]** [3](中兴通讯_page3.md)
 
@@ -231,5 +231,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-03 09:28:47*
-*数据来源: 主分支 rvck-6.6@a216a86e*
+*本页面最后更新于 2026-12-13 23:46:42*
+*数据来源: 主分支 rvck-6.6@b8382457*

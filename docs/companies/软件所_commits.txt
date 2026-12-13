@@ -1,9 +1,12 @@
 # 软件所 提交列表（纯文本视图）
-# 共 633 个提交
-# 生成时间: 2026-12-03 09:28:47
+# 共 636 个提交
+# 生成时间: 2026-12-13 23:46:42
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
+9a9039cf | 2024-02-25 | Thomas Gleixner | x86/apic/msi: Use DOMAIN_BUS_GENERIC_MSI for HPET/IO-APIC domain search
+7afe76a7 | 2025-10-20 | Icenowy Zheng | drm/ttm: add pgprot handling for RISC-V
+5677812f | 2026-12-03 | Chen Wang | Revert "ttm: disallow cached mapping"
 e801436d | 2026-11-20 | Han Gao | riscv: rvck_defconfig: enable Sophgo SG204x platforms
 b6bb89bf | 2026-08-30 | Han Gao | riscv: dts: sophgo: align SG2044 PCIe windows with EDK2
 1d874be5 | 2026-09-16 | Han Gao | dt-bindings: PCI: sophgo,sg2044-pcie: Allow fewer than five ranges

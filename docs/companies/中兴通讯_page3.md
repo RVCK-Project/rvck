@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 590</li>
-<li><strong>统计时间</strong>: 2026-12-03 09:28:47</li>
+<li><strong>贡献提交数</strong>: 598</li>
+<li><strong>统计时间</strong>: 2026-12-13 23:46:42</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,6 +18,7 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [89e1c17a](https://github.com/RVCK-Project/rvck/commit/89e1c17a4ac2ab877eb382627ff826964eff9090) | 2025-02-26 | Yunhui Cui | RISC-V: Enable cbo.clean/flush in usermode |
 | [7be0a631](https://github.com/RVCK-Project/rvck/commit/7be0a6315874275ba7b1ba3e1c12db75bc3ca543) | 2024-08-14 | Samuel Holland | riscv: Add support for per-thread envcfg CSR values |
 | [8da273bb](https://github.com/RVCK-Project/rvck/commit/8da273bbea332740d445186b0d134529127bf0e0) | 2024-06-19 | Clément Léger | RISC-V: KVM: Allow Zaamo/Zalrsc extensions for Guest/VM |
 | [865f60a0](https://github.com/RVCK-Project/rvck/commit/865f60a0cbc0e16c128f1e1b76796a6e350152b2) | 2024-06-19 | Clément Léger | riscv: hwprobe: export Zaamo and Zalrsc extensions |
@@ -208,9 +209,16 @@
 | [b0caec5b](https://github.com/RVCK-Project/rvck/commit/b0caec5bf70c968b40d7b0f20f794111f7c7d508) | 2024-06-13 | Haibo Xu | ACPI: NUMA: Add handler for SRAT RINTC affinity structure |
 | [7c370a68](https://github.com/RVCK-Project/rvck/commit/7c370a68d36514f3590de3e7e72aa999a888147c) | 2024-06-13 | Haibo Xu | ACPI: RISCV: Add NUMA support based on SRAT and SLIT |
 | [788a6000](https://github.com/RVCK-Project/rvck/commit/788a600021ff165dff36e7a439577f5ac6df32da) | 2024-01-17 | Haibo Xu | ACPICA: SRAT: Add RISC-V RINTC affinity structure |
+| [9158d379](https://github.com/RVCK-Project/rvck/commit/9158d37932d750c3a085f350f44a1c698b7530e5) | 2026-07-13 | Inochi Amaoto | KVM: riscv: selftests: add Zicfiss/Zicfilp extension to get-reg-list test |
+| [0367a5ed](https://github.com/RVCK-Project/rvck/commit/0367a5edb5d6921bd723f0b0cdc48c7d6007d44e) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for control-flow integrity FWFT features |
+| [2598fb9c](https://github.com/RVCK-Project/rvck/commit/2598fb9c7c1eb90b53976181845fa0782b6c31c3) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Handle software-check exits for VCPU |
+| [41425f51](https://github.com/RVCK-Project/rvck/commit/41425f51550f0ac29045dc3454c0c1f500fbc49c) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add ssp context save/restore |
+| [98b6159e](https://github.com/RVCK-Project/rvck/commit/98b6159e06de00e99e376f03020df6746f32a248) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Allow Zicfiss/Zicfilp extensions for Guest/VM |
+| [73834c1f](https://github.com/RVCK-Project/rvck/commit/73834c1f001d71892ce6e81894e90932562d173c) | 2026-07-13 | Inochi Amaoto | KVM: riscv: selftests: add Svadu FWFT extension to get-reg-list test |
+| [9484507d](https://github.com/RVCK-Project/rvck/commit/9484507d345adbd27e71197ef77cd689044ef09f) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for Svadu FWFT features |
 ---
 
-**共 590 条提交，显示 401-590**
+**共 598 条提交，显示 401-598**
 
 [1](中兴通讯.md) [2](中兴通讯_page2.md) **[3]**
 
@@ -221,5 +229,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-03 09:28:47*
-*数据来源: 主分支 rvck-6.6@a216a86e*
+*本页面最后更新于 2026-12-13 23:46:42*
+*数据来源: 主分支 rvck-6.6@b8382457*

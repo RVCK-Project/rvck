@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 633</li>
-<li><strong>统计时间</strong>: 2026-12-03 09:28:47</li>
+<li><strong>贡献提交数</strong>: 636</li>
+<li><strong>统计时间</strong>: 2026-12-13 23:46:42</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -19,6 +19,9 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [9a9039cf](https://github.com/RVCK-Project/rvck/commit/9a9039cff741005ef404f4ad917d1784cd5b4c70) | 2024-02-25 | Thomas Gleixner | x86/apic/msi: Use DOMAIN_BUS_GENERIC_MSI for HPET/IO-APIC domain search |
+| [7afe76a7](https://github.com/RVCK-Project/rvck/commit/7afe76a75549c7c83dc39dbce0973ac08dd86a7b) | 2025-10-20 | Icenowy Zheng | drm/ttm: add pgprot handling for RISC-V |
+| [5677812f](https://github.com/RVCK-Project/rvck/commit/5677812f1692c173e9c8832baf6cbf05cc4352d5) | 2026-12-03 | Chen Wang | Revert "ttm: disallow cached mapping" |
 | [e801436d](https://github.com/RVCK-Project/rvck/commit/e801436dccb91e0cdf3264c4d4e7a56a706d44d5) | 2026-11-20 | Han Gao | riscv: rvck_defconfig: enable Sophgo SG204x platforms |
 | [b6bb89bf](https://github.com/RVCK-Project/rvck/commit/b6bb89bf552e31971d223901a3181b1c65e006b4) | 2026-08-30 | Han Gao | riscv: dts: sophgo: align SG2044 PCIe windows with EDK2 |
 | [1d874be5](https://github.com/RVCK-Project/rvck/commit/1d874be5c17f0c756b4f4df0d216072337b0c66b) | 2026-09-16 | Han Gao | dt-bindings: PCI: sophgo,sg2044-pcie: Allow fewer than five ranges |
@@ -654,7 +657,7 @@
 | [196942ba](https://github.com/RVCK-Project/rvck/commit/196942ba481e30fa7be2dbdce80f13dc01e33454) | 2024-01-03 | Emil Renner Berthing | dt-bindings: pinctrl: Add thead,th1520-pinctrl bindings |
 ---
 
-**共 633 条提交（显示全部）**
+**共 636 条提交（显示全部）**
 
 [分页显示](软件所.md) | [纯文本视图](软件所_commits.txt)
 ## 🔙 返回
@@ -663,5 +666,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-03 09:28:47*
-*数据来源: 主分支 rvck-6.6@a216a86e*
+*本页面最后更新于 2026-12-13 23:46:42*
+*数据来源: 主分支 rvck-6.6@b8382457*

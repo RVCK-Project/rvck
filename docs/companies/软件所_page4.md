@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 633</li>
-<li><strong>统计时间</strong>: 2026-12-03 09:28:47</li>
+<li><strong>贡献提交数</strong>: 636</li>
+<li><strong>统计时间</strong>: 2026-12-13 23:46:42</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -19,6 +19,9 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [eb2a93df](https://github.com/RVCK-Project/rvck/commit/eb2a93dfe9c1f5818144de763b97898bf6fed786) | 2024-08-31 | Han Gao | aic8800: Add AIC8800's config to th1520_defconfig, as well as resolve known issu... |
+| [cfcb13c5](https://github.com/RVCK-Project/rvck/commit/cfcb13c58932950adfb7800f4320a2611900db5a) | 2024-08-31 | Han Gao | uart: Fix the UART problem |
+| [87ca380b](https://github.com/RVCK-Project/rvck/commit/87ca380bea69db43128b03e0b41274df11e6ebfe) | 2024-08-31 | Han Gao | rfkill: add aic8800 rfkill support for gpio control of aic8800 wifi/bt |
 | [8b94a7f8](https://github.com/RVCK-Project/rvck/commit/8b94a7f899486dbb98503bdc3f539228ec6db630) | 2024-08-31 | Han Gao | th1520-lichee-pi-4a.dts: change dts for aic8800 wifi Support aic8800 wifi |
 | [1bf6be0d](https://github.com/RVCK-Project/rvck/commit/1bf6be0d6766ee72ae007f59640a9e7b02eab80f) | 2024-08-31 | Han Gao | th1520-lichee-pi-4a.dts: change dts for aic8800 bt Support aic8800 bt |
 | [a6d8faba](https://github.com/RVCK-Project/rvck/commit/a6d8fabacf210b6f0b78295e6892a7513ab5b1b4) | 2024-08-31 | David Li | audio: th1520: add pa aw87519 driver for XuanTie TH1520 SoC |
@@ -54,7 +57,7 @@
 | [196942ba](https://github.com/RVCK-Project/rvck/commit/196942ba481e30fa7be2dbdce80f13dc01e33454) | 2024-01-03 | Emil Renner Berthing | dt-bindings: pinctrl: Add thead,th1520-pinctrl bindings |
 ---
 
-**共 633 条提交，显示 601-633**
+**共 636 条提交，显示 601-636**
 
 [1](软件所.md) [2](软件所_page2.md) [3](软件所_page3.md) **[4]**
 
@@ -65,5 +68,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-03 09:28:47*
-*数据来源: 主分支 rvck-6.6@a216a86e*
+*本页面最后更新于 2026-12-13 23:46:42*
+*数据来源: 主分支 rvck-6.6@b8382457*
