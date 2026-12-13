@@ -229,9 +229,6 @@ long kvm_dsm_vcpu_ioctl(struct kvm *kvm, unsigned int ioctl, unsigned long arg)
 {
 	void __user *argp = (void __user *)arg;
 
-	if (!kvm_riscv_dsm_enabled(&kvm->arch))
-		return -EINVAL;
-
 	switch (ioctl) {
 	case KVM_DSM_IPI: {
 		struct kvm_dsm_riscv_ipi params;
@@ -269,6 +266,6 @@ long kvm_dsm_vcpu_ioctl(struct kvm *kvm, unsigned int ioctl, unsigned long arg)
 		return 0;
 	}
 	default:
-		return -EINVAL;
+		return -ENOTTY;
 	}
 }

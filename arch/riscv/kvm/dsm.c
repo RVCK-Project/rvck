@@ -1325,6 +1325,9 @@ long kvm_vm_ioctl_dsm(struct kvm *kvm, unsigned ioctl,
 	void __user *argp = (void __user *)arg;
 	int r;
 
+	if (ioctl != KVM_DSM_ENABLE && !kvm_riscv_dsm_enabled(&kvm->arch))
+		return -EINVAL;
+
 	switch (ioctl) {
 	case KVM_DSM_ENABLE: {
 		struct kvm_dsm_params params;
@@ -1363,8 +1366,11 @@ long kvm_vm_ioctl_dsm(struct kvm *kvm, unsigned ioctl,
 		break;
 	}
 	default:
-		r = -ENOTTY;
-		break;
+#ifdef CONFIG_KVM_DSM_IRQ_FORWARD
+		return kvm_dsm_vcpu_ioctl(kvm, ioctl, arg);
+#else
+		return -ENOTTY;
+#endif
 	}
 out:
 	return r;

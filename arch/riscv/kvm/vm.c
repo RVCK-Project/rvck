@@ -215,6 +215,11 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
 	case KVM_CAP_SET_GUEST_DEBUG:
 		r = 1;
 		break;
+#ifdef CONFIG_KVM_DSM
+	case KVM_CAP_RISCV_DSM:
+		r = 1;
+		break;
+#endif
 	case KVM_CAP_NR_VCPUS:
 		r = min_t(unsigned int, num_online_cpus(), KVM_MAX_VCPUS);
 		break;
@@ -250,8 +255,8 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
 
 int kvm_arch_vm_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
 {
-#ifdef CONFIG_KVM_DSM_IRQ_FORWARD
-	return kvm_dsm_vcpu_ioctl(filp->private_data, ioctl, arg);
+#ifdef CONFIG_KVM_DSM
+	return kvm_vm_ioctl_dsm(filp->private_data, ioctl, arg);
 #else
 	return -EINVAL;
 #endif
