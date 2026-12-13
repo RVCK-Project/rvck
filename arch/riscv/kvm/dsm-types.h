@@ -11,6 +11,13 @@
 #include <linux/types.h>
 #include <linux/vmalloc.h>
 
+#if defined(CONFIG_KVM_DSM_TCP)
+#define USE_KTCP_NETWORK
+#elif defined(CONFIG_KVM_DSM_RDMA)
+#define USE_KRDMA_NETWORK
+#else
+#error "KVM DSM requires either the TCP or RDMA transport"
+#endif
 #define DSM_MAX_INSTANCES	16
 #define DSM_TXID_ANY		(~0U)
 #define KVM_DSM_MAX_MEMSLOTS	512
@@ -20,8 +27,13 @@
 #define KVM_DSM_ACCESS_WRITE	BIT(1)
 #define KVM_DSM_ACCESS_RW	(KVM_DSM_ACCESS_READ | KVM_DSM_ACCESS_WRITE)
 
+#ifdef USE_KTCP_NETWORK
 struct ktcp_cb;
 typedef struct ktcp_cb kconnection_t;
+#else
+struct krdma_cb;
+typedef struct krdma_cb kconnection_t;
+#endif
 
 /* This RISC-V tree has no hfn_t; keep the DSM HVA-page type local. */
 typedef u64 hfn_t;
