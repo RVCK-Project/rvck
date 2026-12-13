@@ -12,6 +12,7 @@
 #include <linux/types.h>
 #include <linux/kvm.h>
 #include <linux/kvm_types.h>
+#include <linux/mutex.h>
 #include <linux/spinlock.h>
 #include <asm/hwcap.h>
 #include <asm/kvm_aia.h>
@@ -60,6 +61,20 @@
 
 struct kvm_vm_stat {
 	struct kvm_vm_stat_generic generic;
+#ifdef CONFIG_KVM_DSM
+	u64 dsm_pf_fast_read;
+	u64 dsm_pf_fast_write;
+	u64 dsm_pf_slow_read;
+	u64 dsm_pf_slow_write;
+	u64 dsm_pf_remote_fetch;
+	u64 dsm_pf_page_bytes;
+	u64 dsm_owner_acquire;
+	u64 dsm_invalidate_sent;
+	u64 dsm_req_read;
+	u64 dsm_req_write;
+	u64 dsm_req_invalidate;
+	u64 dsm_req_retry;
+#endif
 };
 
 struct kvm_vcpu_stat {
@@ -83,6 +98,11 @@ struct kvm_vcpu_stat {
 struct kvm_arch_memory_slot {
 };
 
+#ifdef CONFIG_KVM_DSM
+struct kvm_dsm_memslots;
+struct ktcp_cb;
+#endif
+
 struct kvm_arch {
 	/* G-stage vmid */
 	struct kvm_vmid vmid;
@@ -99,7 +119,31 @@ struct kvm_arch {
 
 	/* KVM_CAP_RISCV_MP_STATE_RESET */
 	bool mp_state_reset;
+
+#ifdef CONFIG_KVM_DSM
+	/* Ivy DSM state, adapted from the ARM GVM implementation. */
+	bool dsm_enabled;
+	u32 dsm_id;
+	struct kvm_dsm_memslots *dsm_hvaslots;
+	struct mutex dsm_lock;
+	struct mutex conn_init_lock;
+	struct task_struct *dsm_thread;
+	struct ktcp_cb **dsm_conn_socks;
+	bool dsm_stopped;
+	u32 cluster_iplist_len;
+	char **cluster_iplist;
+#endif
 };
+
+static inline bool kvm_riscv_dsm_enabled(const struct kvm_arch *arch)
+{
+#ifdef CONFIG_KVM_DSM
+	/* Pair with activation publishing the initialized DSM state. */
+	return smp_load_acquire(&arch->dsm_enabled);
+#else
+	return false;
+#endif
+}
 
 struct kvm_cpu_trap {
 	unsigned long sepc;
