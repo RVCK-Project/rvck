@@ -114,6 +114,12 @@ struct kvm_arch {
 	/* Guest Timer */
 	struct kvm_guest_timer timer;
 
+#ifdef CONFIG_KVM_DSM_IRQ_FORWARD
+	/* Cross-host timer offset is derived once from a source guest-time sample. */
+	spinlock_t dsm_timer_lock;
+	bool dsm_timer_synced;
+#endif
+
 	/* AIA Guest/VM context */
 	struct kvm_aia aia;
 

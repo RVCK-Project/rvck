@@ -250,5 +250,9 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
 
 int kvm_arch_vm_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
 {
+#ifdef CONFIG_KVM_DSM_IRQ_FORWARD
+	return kvm_dsm_vcpu_ioctl(filp->private_data, ioctl, arg);
+#else
 	return -EINVAL;
+#endif
 }

@@ -13,7 +13,11 @@
 #include <asm/sbi.h>
 #include <asm/kvm_vcpu_sbi.h>
 
-static int kvm_sbi_hsm_vcpu_start(struct kvm_vcpu *vcpu)
+#ifdef CONFIG_KVM_DSM_IRQ_FORWARD
+#include "dsm.h"
+#endif
+
+int kvm_sbi_hsm_vcpu_start(struct kvm_vcpu *vcpu)
 {
 	struct kvm_cpu_context *cp = &vcpu->arch.guest_context;
 	struct kvm_vcpu *target_vcpu;
@@ -86,6 +90,13 @@ static int kvm_sbi_ext_hsm_handler(struct kvm_vcpu *vcpu, struct kvm_run *run,
 
 	switch (funcid) {
 	case SBI_EXT_HSM_HART_START:
+#ifdef CONFIG_KVM_DSM_IRQ_FORWARD
+		if (kvm_riscv_dsm_enabled(&vcpu->kvm->arch)) {
+			ret = kvm_dsm_forward_hart_start(vcpu, run);
+			retdata->uexit = !ret;
+			break;
+		}
+#endif
 		ret = kvm_sbi_hsm_vcpu_start(vcpu);
 		break;
 	case SBI_EXT_HSM_HART_STOP:

@@ -47,4 +47,14 @@ config KVM_DSM
 	  across RISC-V KVM hosts using TCP. Enable this only when using
 	  the matching GiantVM QEMU userspace.
 
+config KVM_DSM_IRQ_FORWARD
+	bool "KVM DSM interrupt forwarding support"
+	depends on KVM_DSM
+	default y
+	help
+	  Provide support for GiantVM DSM interrupt forwarding.
+	  When enabled on RISC-V, guest SBI IPI requests exit to
+	  userspace via KVM_EXIT_DSM_SEND_IRQ so a distributed runtime
+	  can route and reinject them on another QEMU/KVM instance.
+
 endif # VIRTUALIZATION
