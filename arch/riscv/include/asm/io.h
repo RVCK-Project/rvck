@@ -28,10 +28,10 @@
 #ifdef CONFIG_MMU
 #define IO_SPACE_LIMIT		(PCI_IO_SIZE - 1)
 #define PCI_IOBASE		((void __iomem *)PCI_IO_START)
-#endif /* CONFIG_MMU */
 
 #define ioremap_cache(addr, size)					\
 	((__force void *)ioremap_prot((addr), (size), _PAGE_KERNEL))
+#endif /* CONFIG_MMU */
 
 /*
  * Emulation routines for the port-mapped IO space used by some PCI drivers.
@@ -141,10 +141,11 @@ __io_writes_outs(outs, u64, q, __io_pbr(), __io_paw())
 #ifdef CONFIG_MMU
 #define arch_memremap_wb(addr, size)	\
 	((__force void *)ioremap_prot((addr), (size), _PAGE_KERNEL))
-#endif
 
 #undef ioremap_wc
 #define ioremap_wc(addr, size)		\
 	ioremap_prot((addr), (size), _PAGE_IOREMAP_WC)
+
+#endif
 
 #endif /* _ASM_RISCV_IO_H */
