@@ -16,6 +16,7 @@
 #include <linux/iopoll.h>
 #include <linux/irqdomain.h>
 #include <linux/rcupdate.h>
+#include <linux/refcount.h>
 #include <linux/sizes.h>
 #include <linux/xarray.h>
 
@@ -39,6 +40,7 @@ struct riscv_iommu_noflat_imsic {
 struct riscv_iommu_msi_table {
 	/* Protects attachment, interrupt forwarding state, and MSI PTE updates. */
 	raw_spinlock_t lock;
+	refcount_t refs; /* One for the paging domain and one per bound IRQ. */
 	unsigned int nr_bound_irqs; /* Includes sources temporarily using their host MSI. */
 	unsigned int nr_forwarded_irqs;
 	unsigned long binding_id;
@@ -77,6 +79,8 @@ struct riscv_iommu_info {
 	struct riscv_iommu_domain __rcu *domain;
 	struct riscv_iommu_dc dc;
 	struct irq_domain *old_msi_parent;
+	/* A blocking domain can detach the device before MSI-X is disabled. */
+	struct riscv_iommu_msi_table *irq_table;
 	unsigned int nr_bound_irqs;
 };
 
@@ -164,6 +168,7 @@ void riscv_iommu_disable(struct riscv_iommu_device *iommu);
 
 /* Caller must hold rcu_read_lock() while using the returned pointer. */
 struct riscv_iommu_msi_table *riscv_iommu_msi_table_rcu(struct riscv_iommu_info *info);
+void riscv_iommu_msi_table_put(struct riscv_iommu_msi_table *table);
 bool riscv_iommu_msi_table_check_caps(struct riscv_iommu_msi_table *msi_table,
 				      u64 iommu_caps);
 struct riscv_iommu_dc *riscv_iommu_get_dc(struct riscv_iommu_device *iommu,
