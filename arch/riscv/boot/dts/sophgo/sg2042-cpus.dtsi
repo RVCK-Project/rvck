@@ -2344,6 +2344,15 @@
 					      <&cpu3_intc 7>;
 		};
 
+		clint_stimer0: timer@70ac00d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac00d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu0_intc 5>,
+					      <&cpu1_intc 5>,
+					      <&cpu2_intc 5>,
+					      <&cpu3_intc 5>;
+		};
+
 		clint_mtimer1: timer@70ac014000 {
 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
 			reg = <0x00000070 0xac014000 0x00000000 0x00008000>;
@@ -2352,6 +2361,15 @@
 					      <&cpu5_intc 7>,
 					      <&cpu6_intc 7>,
 					      <&cpu7_intc 7>;
+		};
+
+		clint_stimer1: timer@70ac01d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac01d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu4_intc 5>,
+					      <&cpu5_intc 5>,
+					      <&cpu6_intc 5>,
+					      <&cpu7_intc 5>;
 		};
 
 		clint_mtimer2: timer@70ac024000 {
@@ -2364,6 +2382,15 @@
 					      <&cpu11_intc 7>;
 		};
 
+		clint_stimer2: timer@70ac02d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac02d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu8_intc 5>,
+					      <&cpu9_intc 5>,
+					      <&cpu10_intc 5>,
+					      <&cpu11_intc 5>;
+		};
+
 		clint_mtimer3: timer@70ac034000 {
 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
 			reg = <0x00000070 0xac034000 0x00000000 0x00008000>;
@@ -2372,6 +2399,15 @@
 					      <&cpu13_intc 7>,
 					      <&cpu14_intc 7>,
 					      <&cpu15_intc 7>;
+		};
+
+		clint_stimer3: timer@70ac03d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac03d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu12_intc 5>,
+					      <&cpu13_intc 5>,
+					      <&cpu14_intc 5>,
+					      <&cpu15_intc 5>;
 		};
 
 		clint_mtimer4: timer@70ac044000 {
@@ -2384,6 +2420,15 @@
 					      <&cpu19_intc 7>;
 		};
 
+		clint_stimer4: timer@70ac04d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac04d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu16_intc 5>,
+					      <&cpu17_intc 5>,
+					      <&cpu18_intc 5>,
+					      <&cpu19_intc 5>;
+		};
+
 		clint_mtimer5: timer@70ac054000 {
 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
 			reg = <0x00000070 0xac054000 0x00000000 0x00008000>;
@@ -2392,6 +2437,15 @@
 					      <&cpu21_intc 7>,
 					      <&cpu22_intc 7>,
 					      <&cpu23_intc 7>;
+		};
+
+		clint_stimer5: timer@70ac05d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac05d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu20_intc 5>,
+					      <&cpu21_intc 5>,
+					      <&cpu22_intc 5>,
+					      <&cpu23_intc 5>;
 		};
 
 		clint_mtimer6: timer@70ac064000 {
@@ -2404,6 +2458,15 @@
 					      <&cpu27_intc 7>;
 		};
 
+		clint_stimer6: timer@70ac06d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac06d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu24_intc 5>,
+					      <&cpu25_intc 5>,
+					      <&cpu26_intc 5>,
+					      <&cpu27_intc 5>;
+		};
+
 		clint_mtimer7: timer@70ac074000 {
 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
 			reg = <0x00000070 0xac074000 0x00000000 0x00008000>;
@@ -2412,6 +2475,15 @@
 					      <&cpu29_intc 7>,
 					      <&cpu30_intc 7>,
 					      <&cpu31_intc 7>;
+		};
+
+		clint_stimer7: timer@70ac07d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac07d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu28_intc 5>,
+					      <&cpu29_intc 5>,
+					      <&cpu30_intc 5>,
+					      <&cpu31_intc 5>;
 		};
 
 		clint_mtimer8: timer@70ac084000 {
@@ -2424,6 +2496,15 @@
 					      <&cpu35_intc 7>;
 		};
 
+		clint_stimer8: timer@70ac08d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac08d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu32_intc 5>,
+					      <&cpu33_intc 5>,
+					      <&cpu34_intc 5>,
+					      <&cpu35_intc 5>;
+		};
+
 		clint_mtimer9: timer@70ac094000 {
 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
 			reg = <0x00000070 0xac094000 0x00000000 0x00008000>;
@@ -2432,6 +2513,15 @@
 					      <&cpu37_intc 7>,
 					      <&cpu38_intc 7>,
 					      <&cpu39_intc 7>;
+		};
+
+		clint_stimer9: timer@70ac09d000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac09d000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu36_intc 5>,
+					      <&cpu37_intc 5>,
+					      <&cpu38_intc 5>,
+					      <&cpu39_intc 5>;
 		};
 
 		clint_mtimer10: timer@70ac0a4000 {
@@ -2444,6 +2534,15 @@
 					      <&cpu43_intc 7>;
 		};
 
+		clint_stimer10: timer@70ac0ad000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac0ad000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu40_intc 5>,
+					      <&cpu41_intc 5>,
+					      <&cpu42_intc 5>,
+					      <&cpu43_intc 5>;
+		};
+
 		clint_mtimer11: timer@70ac0b4000 {
 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
 			reg = <0x00000070 0xac0b4000 0x00000000 0x00008000>;
@@ -2452,6 +2551,15 @@
 					      <&cpu45_intc 7>,
 					      <&cpu46_intc 7>,
 					      <&cpu47_intc 7>;
+		};
+
+		clint_stimer11: timer@70ac0bd000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac0bd000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu44_intc 5>,
+					      <&cpu45_intc 5>,
+					      <&cpu46_intc 5>,
+					      <&cpu47_intc 5>;
 		};
 
 		clint_mtimer12: timer@70ac0c4000 {
@@ -2464,6 +2572,15 @@
 					      <&cpu51_intc 7>;
 		};
 
+		clint_stimer12: timer@70ac0cd000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac0cd000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu48_intc 5>,
+					      <&cpu49_intc 5>,
+					      <&cpu50_intc 5>,
+					      <&cpu51_intc 5>;
+		};
+
 		clint_mtimer13: timer@70ac0d4000 {
 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
 			reg = <0x00000070 0xac0d4000 0x00000000 0x00008000>;
@@ -2472,6 +2589,15 @@
 					      <&cpu53_intc 7>,
 					      <&cpu54_intc 7>,
 					      <&cpu55_intc 7>;
+		};
+
+		clint_stimer13: timer@70ac0dd000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac0dd000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu52_intc 5>,
+					      <&cpu53_intc 5>,
+					      <&cpu54_intc 5>,
+					      <&cpu55_intc 5>;
 		};
 
 		clint_mtimer14: timer@70ac0e4000 {
@@ -2484,6 +2610,15 @@
 					      <&cpu59_intc 7>;
 		};
 
+		clint_stimer14: timer@70ac0ed000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac0ed000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu56_intc 5>,
+					      <&cpu57_intc 5>,
+					      <&cpu58_intc 5>,
+					      <&cpu59_intc 5>;
+		};
+
 		clint_mtimer15: timer@70ac0f4000 {
 			compatible = "sophgo,sg2042-aclint-mtimer", "thead,c900-aclint-mtimer";
 			reg = <0x00000070 0xac0f4000 0x00000000 0x00008000>;
@@ -2492,6 +2627,15 @@
 					      <&cpu61_intc 7>,
 					      <&cpu62_intc 7>,
 					      <&cpu63_intc 7>;
+		};
+
+		clint_stimer15: timer@70ac0fd000 {
+			compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+			reg = <0x00000070 0xac0fd000 0x00000000 0x00001000>;
+			interrupts-extended = <&cpu60_intc 5>,
+					      <&cpu61_intc 5>,
+					      <&cpu62_intc 5>,
+					      <&cpu63_intc 5>;
 		};
 	};
 };
