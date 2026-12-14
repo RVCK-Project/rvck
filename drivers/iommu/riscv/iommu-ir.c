@@ -132,6 +132,7 @@ static int riscv_iommu_ir_activate(struct riscv_iommu_msi_table *msi_table,
 				   struct riscv_iommu_ir_vcpu_info *vcpu_info)
 {
 	u64 required_caps = 0;
+	unsigned int cpu;
 	size_t nr_ptes;
 	int ret;
 
@@ -153,6 +154,14 @@ static int riscv_iommu_ir_activate(struct riscv_iommu_msi_table *msi_table,
 			      "guest MSI topology requires %zu PTEs, but the IOMMU domain only supports %u; using host IRQ delivery\n",
 			      nr_ptes, msi_table->nr_ptes);
 		return -EOPNOTSUPP;
+	}
+
+	/* Keep host MSI writes out of the guest MSI table on every possible CPU. */
+	for_each_possible_cpu(cpu) {
+		u64 ppn = (RISCV_IOMMU_MSI_IOVA_BASE >> IMSIC_MMIO_PAGE_SHIFT) + cpu;
+
+		if ((ppn & ~vcpu_info->msi_addr_mask) == vcpu_info->msi_addr_pattern)
+			return -EOPNOTSUPP;
 	}
 
 	for (unsigned int i = 0; i < vcpu_info->nr_targets; i++) {
