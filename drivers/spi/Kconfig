@@ -972,14 +972,6 @@ config SPI_SPACEMIT_K1
 	  This enables support for the SPI master controller in the Spacemit
 	  k1 SOC.
 
-config SPI_SPACEMIT_K1_QSPI
-	tristate "Spacemit K1 QuadSPI Controller Platform Driver Support"
-	depends on SOC_SPACEMIT_K1 && SPI_MEM
-	help
-	  This enables support for the Spacemit K1 QuadSPI controller in master mode.
-	  This controller does only support the high-level SPI memory interface
-	  and not support generic SPI messages.
-
 config SPI_SG2044_NOR
 	tristate "SG2044 SPI NOR Controller"
 	depends on ARCH_SOPHGO || COMPILE_TEST
