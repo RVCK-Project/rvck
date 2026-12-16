@@ -390,7 +390,8 @@ config SPI_FSL_LPSPI
 
 config SPI_FSL_QUADSPI
 	tristate "Freescale QSPI controller"
-	depends on ARCH_MXC || SOC_LS1021A || ARCH_LAYERSCAPE || COMPILE_TEST
+	depends on ARCH_MXC || SOC_LS1021A || ARCH_LAYERSCAPE || \
+		   ARCH_SPACEMIT || COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  This enables support for the Quad SPI controller in master mode.
@@ -971,14 +972,6 @@ config SPI_SPACEMIT_K1
 	help
 	  This enables support for the SPI master controller in the Spacemit
 	  k1 SOC.
-
-config SPI_SPACEMIT_K1_QSPI
-	tristate "Spacemit K1 QuadSPI Controller Platform Driver Support"
-	depends on SOC_SPACEMIT_K1 && SPI_MEM
-	help
-	  This enables support for the Spacemit K1 QuadSPI controller in master mode.
-	  This controller does only support the high-level SPI memory interface
-	  and not support generic SPI messages.
 
 config SPI_SG2044_NOR
 	tristate "SG2044 SPI NOR Controller"
