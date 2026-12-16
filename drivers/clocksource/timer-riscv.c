@@ -22,6 +22,7 @@
 #include <linux/io-64-nonatomic-lo-hi.h>
 #include <linux/interrupt.h>
 #include <linux/of_irq.h>
+#include <linux/limits.h>
 #include <clocksource/timer-riscv.h>
 #include <asm/smp.h>
 #include <asm/cpufeature.h>
@@ -31,12 +32,25 @@
 static DEFINE_STATIC_KEY_FALSE(riscv_sstc_available);
 static bool riscv_timer_cannot_wake_cpu;
 
+typedef void (*riscv_timer_handler_t)(void);
+static DEFINE_PER_CPU(riscv_timer_handler_t, riscv_timer_handler);
+
+static void riscv_clock_event_stop(void)
+{
+	if (static_branch_likely(&riscv_sstc_available)) {
+		csr_write(CSR_STIMECMP, ULONG_MAX);
+		if (IS_ENABLED(CONFIG_32BIT))
+			csr_write(CSR_STIMECMPH, ULONG_MAX);
+	} else {
+		sbi_set_timer(U64_MAX);
+	}
+}
+
 static int riscv_clock_next_event(unsigned long delta,
 		struct clock_event_device *ce)
 {
 	u64 next_tval = get_cycles64() + delta;
 
-	csr_set(CSR_IE, IE_TIE);
 	if (static_branch_likely(&riscv_sstc_available)) {
 #if defined(CONFIG_32BIT)
 		csr_write(CSR_STIMECMP, ULONG_MAX);
@@ -54,7 +68,7 @@ static int riscv_clock_next_event(unsigned long delta,
 static unsigned int riscv_clock_event_irq;
 static DEFINE_PER_CPU(struct clock_event_device, riscv_clock_event) = {
 	.name			= "riscv_timer_clockevent",
-	.features		= CLOCK_EVT_FEAT_ONESHOT,
+	.features		= CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_PERCPU,
 	.rating			= 100,
 	.set_next_event		= riscv_clock_next_event,
 };
@@ -115,12 +129,40 @@ void riscv_cs_get_mult_shift(u32 *mult, u32 *shift)
 }
 EXPORT_SYMBOL_GPL(riscv_cs_get_mult_shift);
 
+/**
+ * riscv_timer_set_interrupt_handler() - Set the supervisor timer interrupt handler
+ * @handler: function that handles the supervisor timer interrupt of this CPU,
+ *	     or NULL to use the clock event device of this driver
+ *
+ * Another driver can provide timer hardware that raises the supervisor timer
+ * interrupt. Call this function on the CPU with interrupts disabled. Set
+ * @handler when the clock event device of the other driver starts to use the
+ * interrupt, and set NULL when that device stops.
+ *
+ * Return: 0 on success, or -ENODEV if this driver has no timer interrupt.
+ */
+int riscv_timer_set_interrupt_handler(void (*handler)(void))
+{
+	if (!riscv_clock_event_irq)
+		return -ENODEV;
+
+	__this_cpu_write(riscv_timer_handler, handler);
+	return 0;
+}
+
 /* called directly from the low-level interrupt handler */
 static irqreturn_t riscv_timer_interrupt(int irq, void *dev_id)
 {
-	struct clock_event_device *evdev = this_cpu_ptr(&riscv_clock_event);
+	riscv_timer_handler_t handler = __this_cpu_read(riscv_timer_handler);
+	struct clock_event_device *evdev;
 
-	csr_clear(CSR_IE, IE_TIE);
+	if (handler) {
+		handler();
+		return IRQ_HANDLED;
+	}
+
+	evdev = this_cpu_ptr(&riscv_clock_event);
+	riscv_clock_event_stop();
 	evdev->event_handler(evdev);
 
 	return IRQ_HANDLED;
