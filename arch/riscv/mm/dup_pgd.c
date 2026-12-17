@@ -118,7 +118,8 @@ bool dup_pgd_mapping_check(unsigned long start, unsigned long end)
 	    pgd_index(end - 1) < KTEXT_PGD_INDEX)
 		return false;
 
-	WARN_ON(pgd_index(start) != pgd_index(end - 1));
+	/* A caller range may span several PGD slots; the replay helpers
+	 * clamp it to the ktext slot instead of requiring it to fit. */
 	return true;
 }
 
@@ -202,7 +203,7 @@ static int dup_pte(int nid, pmd_t *dst_pmdp, pmd_t *src_pmdp,
 	pte_t *src_ptep, *dst_ptep;
 	unsigned long addr = start;
 
-	if (pmd_none(READ_ONCE(*dst_pmdp))) {
+	if (pmd_none(READ_ONCE(*dst_pmdp)) || pmd_leaf(READ_ONCE(*dst_pmdp))) {
 		dst_ptep = dup_page_alloc_node(nid);
 		if (!dst_ptep)
 			return -ENOMEM;
@@ -219,7 +220,8 @@ static int dup_pte(int nid, pmd_t *dst_pmdp, pmd_t *src_pmdp,
 			 * copy too, or the subtree keeps a stale present
 			 * entry pointing at a freed page - walked silently,
 			 * no fault ever fires to repair it. */
-			pte_clear(&init_mm, addr, dst_ptep);
+			if (!pte_none(READ_ONCE(*dst_ptep)))
+				pte_clear(&init_mm, addr, dst_ptep);
 			continue;
 		}
 		{
@@ -234,7 +236,13 @@ static int dup_pte(int nid, pmd_t *dst_pmdp, pmd_t *src_pmdp,
 				prot = pte_pgprot(pte);
 				newpte = pfn_pte(PFN_DOWN(replica), prot);
 			}
-			set_pte(dst_ptep, newpte);
+			/* The whole ktext PGD slot is replayed on every
+			 * vmalloc/module change; most entries (ktext and
+			 * the rest of the kernel image in particular) are
+			 * unchanged. Skip the redundant store. */
+			if (pte_val(READ_ONCE(*dst_ptep)) !=
+			    pte_val(newpte))
+				set_pte(dst_ptep, newpte);
 		}
 	} while (dst_ptep++, src_ptep++, addr += PAGE_SIZE, addr != end);
 
@@ -247,7 +255,7 @@ static int dup_pmd(int nid, pud_t *dst_pudp, pud_t *src_pudp,
 	pmd_t *src_pmdp, *dst_pmdp;
 	unsigned long next, addr = start;
 
-	if (pud_none(READ_ONCE(*dst_pudp))) {
+	if (pud_none(READ_ONCE(*dst_pudp)) || pud_leaf(READ_ONCE(*dst_pudp))) {
 		dst_pmdp = dup_page_alloc_node(nid);
 		if (!dst_pmdp)
 			return -ENOMEM;
@@ -262,7 +270,8 @@ static int dup_pmd(int nid, pud_t *dst_pudp, pud_t *src_pudp,
 		if (pmd_none(pmd)) {
 			/* Source went away (vunmap): drop the copy as well,
 			 * same rationale as the pte-level clear above. */
-			pmd_clear(dst_pmdp);
+			if (!pmd_none(READ_ONCE(*dst_pmdp)))
+				pmd_clear(dst_pmdp);
 			continue;
 		}
 
@@ -283,7 +292,9 @@ static int dup_pmd(int nid, pud_t *dst_pudp, pud_t *src_pudp,
 				prot = __pgprot(pmd_val(pmd) & ~_PAGE_PFN_MASK);
 				newpmd = pfn_pmd(PFN_DOWN(replica), prot);
 			}
-			set_pmd(dst_pmdp, newpmd);
+			if (pmd_val(READ_ONCE(*dst_pmdp)) !=
+			    pmd_val(newpmd))
+				set_pmd(dst_pmdp, newpmd);
 		} else {
 			if (dup_pte(nid, dst_pmdp, src_pmdp, addr, next))
 				return -ENOMEM;
@@ -314,7 +325,8 @@ static int dup_pud(int nid, p4d_t *dst_p4dp, p4d_t *src_p4dp,
 		if (pud_none(pud)) {
 			/* Source went away (vunmap): drop the copy as well,
 			 * same rationale as the pte-level clear above. */
-			pud_clear(dst_pudp);
+			if (!pud_none(READ_ONCE(*dst_pudp)))
+				pud_clear(dst_pudp);
 			continue;
 		}
 
@@ -325,7 +337,8 @@ static int dup_pud(int nid, p4d_t *dst_p4dp, p4d_t *src_p4dp,
 			 * it wholesale can never be right - share verbatim.
 			 * (It cannot happen for the kernel image today: the
 			 * image is mapped with 2M leaves.) */
-			set_pud(dst_pudp, pud);
+			if (pud_val(READ_ONCE(*dst_pudp)) != pud_val(pud))
+				set_pud(dst_pudp, pud);
 		} else {
 			if (dup_pmd(nid, dst_pudp, src_pudp, addr, next))
 				return -ENOMEM;
@@ -361,7 +374,8 @@ static int dup_p4d(int nid, pgd_t *dst_pgdp, pgd_t *src_pgdp,
 		if (p4d_none(READ_ONCE(*src_p4dp))) {
 			/* Source went away (vunmap): drop the copy as well,
 			 * same rationale as the pte-level clear above. */
-			p4d_clear(dst_p4dp);
+			if (!p4d_none(READ_ONCE(*dst_p4dp)))
+				p4d_clear(dst_p4dp);
 			continue;
 		}
 
@@ -421,9 +435,6 @@ static int dup_page_tables(int nid, unsigned long start, unsigned long end)
  * replicate the subtree into dup_pgt[nid].dup_pgd (dup_page_tables above).
  * ======================================================================= */
 
-/* Defined later, in the page-table construction section. */
-static void dup_build_kernel_pgd(int nid);
-
 int dup_pgd_copy(int nid, unsigned long start, unsigned long end)
 {
 	struct dup_pgtable_data *dpgt = &dup_pgt[nid];
@@ -478,7 +489,80 @@ int dup_pgd_copy_lock(int nid, unsigned long start, unsigned long end)
 
 	spin_lock_irqsave(&dpgt->pgd_lock, flags);
 	rc = dup_pgd_copy(nid, start, end);
+	if (!rc)
+		dpgt->resync_pending = false;
 	spin_unlock_irqrestore(&dpgt->pgd_lock, flags);
+	return rc;
+}
+
+/* Range-limited replay: only the PUD entries touched by [start, end) within
+ * the ktext PGD slot need to be re-walked; callers such as vmalloc pass the
+ * exact mapped/unmapped range. A range may span several PGD slots, so clamp
+ * it to the one slot the dup subtree replaces. */
+static int dup_pgd_copy_range(int nid, unsigned long start, unsigned long end)
+{
+	struct dup_pgtable_data *dpgt = &dup_pgt[nid];
+	unsigned long slot_start = (unsigned long)_text & PGDIR_MASK;
+	unsigned long slot_end = slot_start + PGDIR_SIZE;	/* 0: top slot */
+
+	if (!dpgt->dup_pgd)
+		return 0;
+
+	if (!dup_pgd_mapping_check(start, end))
+		return 0;
+
+	if (start < slot_start)
+		start = slot_start;
+	if (slot_end && end > slot_end)
+		end = slot_end;
+	if (end <= start)
+		return 0;
+
+	/* Round outward to a PUD boundary. A vmalloc/vunmap may split or
+	 * rebuild a huge (1G) leaf; the walkers copy leaf entries by range,
+	 * so replaying only the sub-range of that entry would leave the
+	 * other PTEs/PMDs of the split entry zero in the dst tree. */
+	start = ALIGN_DOWN(start, PUD_SIZE);
+	end = ALIGN(end, PUD_SIZE);
+	if (slot_end && end > slot_end)
+		end = slot_end;
+
+	return dup_page_tables(nid, start, end);
+}
+
+/* Sync the ktext slot for a generic page-table change in [start, end).
+ *
+ * A failed range replay leaves the affected entries stale; record that and
+ * make the next sync re-walk the whole slot (idempotent) to repair them.
+ * Failures can happen in atomic contexts where the allocation drops to
+ * GFP_ATOMIC (see dup_page_alloc_node), so the repair must not depend on an
+ * immediate retry here. */
+static int dup_pgd_sync_kernel_range(int nid, unsigned long start,
+				     unsigned long end)
+{
+	struct dup_pgtable_data *dpgt = &dup_pgt[nid];
+	unsigned long flags;
+	int rc;
+
+	if (!dpgt->dup_pgd)
+		return 0;
+
+	if (!dup_pgd_mapping_check(start, end))
+		return 0;
+
+	spin_lock_irqsave(&dpgt->pgd_lock, flags);
+	if (dpgt->resync_pending) {
+		rc = dup_pgd_copy(nid, (unsigned long)_text,
+				  (unsigned long)_text + DUP_KTEXT_SIZE);
+		if (!rc)
+			dpgt->resync_pending = false;
+	} else {
+		rc = dup_pgd_copy_range(nid, start, end);
+		if (rc)
+			dpgt->resync_pending = true;
+	}
+	spin_unlock_irqrestore(&dpgt->pgd_lock, flags);
+
 	return rc;
 }
 
@@ -498,7 +582,7 @@ int dup_pgd_copy_lock(int nid, unsigned long start, unsigned long end)
 
 /* A node benefits from a per-mm table when a build there can actually
  * succeed: the replica content is loaded (ktext_loaded - excludes
- * reservation-failed nodes) and the kernel_pgd template exists
+ * reservation-failed nodes) and the ktext subtree root exists
  * (excludes the mirror node, which never gets one, and nodes whose
  * create_dup_pgd allocation failed). Exactly the inputs build_one()
  * needs, so the select-path kick never enters build churn.
@@ -507,7 +591,7 @@ int dup_pgd_copy_lock(int nid, unsigned long start, unsigned long end)
 static bool dup_node_wants_table(int nid)
 {
 	return atomic_read(&dup_pgt[nid].ktext_loaded) &&
-	       dup_pgt[nid].kernel_pgd;
+	       dup_pgt[nid].dup_pgd;
 }
 
 static void dupktext_build_work(struct work_struct *w);
@@ -736,14 +820,14 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 		(atomic_read(&d->node_state[nid]) != DUPKTEXT_NONE))
 		goto clear;
 
-	/* The data layer below must be fully built: the ktext entry we copy
-	 * at the end of the snapshot comes from the kernel_pgd template. A
-	 * node whose subtree/template allocation failed - or the mirror
-	 * node, which never gets a template (the original image already
-	 * serves it via mm->pgd; select never kicks it, and this guard
-	 * catches even a wrongly-queued build) - has nothing to copy from,
-	 * so bail out and stay NONE (select keeps mm->pgd). */
-	if (!dup_pgt[nid].kernel_pgd)
+	/* The data layer below must be fully built: the ktext slot of the
+	 * new table links to this node's dup subtree. A node whose subtree
+	 * allocation failed - or the mirror node, which never gets a
+	 * subtree (the original image already serves it via mm->pgd; select
+	 * never kicks it, and this guard catches even a wrongly-queued
+	 * build) - has nothing to link to, so bail out and stay NONE
+	 * (select keeps mm->pgd). */
+	if (!dup_pgt[nid].dup_pgd)
 		goto clear;
 
 	pgd = READ_ONCE(d->node_pgd[nid]);
@@ -809,8 +893,7 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 		goto clear;
 	}
 
-	/* Fill the whole table in ONE pass - no bulk memcpy. The regions
-	 * have different sources, so copy them by region:
+	/* Fill the whole table by region:
 	 *
 	 *   [0, USER_PTRS_PER_PGD)             <- mm->pgd     (this mm's user space)
 	 *   [USER_PTRS_PER_PGD, PTRS_PER_PGD)  <- init_mm.pgd (reference kernel map)
@@ -853,49 +936,53 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 	 * not load-bearing for the race (it just makes uninstalled
 	 * slots read as none without a store).
 	 */
-	for (i = 0; i < PTRS_PER_PGD; i++) {
-		if (i == KTEXT_PGD_INDEX) {
-			pgd[i] = dup_pgt[nid].kernel_pgd[i];
-		} else if (i < USER_PTRS_PER_PGD) {
-			pgd_t m = READ_ONCE(mm->pgd[i]);
-			pgd_t n = READ_ONCE(pgd[i]);
+	for (i = 0; i < USER_PTRS_PER_PGD; i++) {
+		pgd_t m = READ_ONCE(mm->pgd[i]);
+		pgd_t n = READ_ONCE(pgd[i]);
 
-			/* Raw Valid-bit test, NOT pgd_present(): with p4d
-			 * folded into pgd (sv39 and sv48) pgd_present() is the
-			 * generic constant-true placeholder - the folding model
-			 * judges that very word through the p4d_ and pud_
-			 * direct view instead - so it would never skip here and
-			 * this loop would commit sampled-nones, reopening the
-			 * race closed above. A user-half master slot is either
-			 * 0 or a next-table pointer, so testing the hardware
-			 * Valid bit directly is exact in every folding mode. */
-			if (!(m.pgd & _PAGE_PRESENT))
-				continue;
-			if (n.pgd != m.pgd) {
-				unsigned long flags;
+		/* Raw Valid-bit test, NOT pgd_present(): with p4d
+		 * folded into pgd (sv39 and sv48) pgd_present() is the
+		 * generic constant-true placeholder - the folding model
+		 * judges that very word through the p4d_ and pud_
+		 * direct view instead - so it would never skip here and
+		 * this loop would commit sampled-nones, reopening the
+		 * race closed above. A user-half master slot is either
+		 * 0 or a next-table pointer, so testing the hardware
+		 * Valid bit directly is exact in every folding mode. */
+		if (!(m.pgd & _PAGE_PRESENT))
+			continue;
+		if (n.pgd != m.pgd) {
+			unsigned long flags;
 
-				/* Same lock as the hooks: a per-VMA-lock
-				 * fault's forward store of this very slot
-				 * must not land between our (locked)
-				 * sample and commit... and since BOTH
-				 * sides now sample inside the lock and
-				 * the mmap read lock keeps top-level
-				 * teardown out, master entries stay
-				 * monotonic - the values written are
-				 * identical anyway - the lock makes
-				 * the commutation argument
-				 * unconditional. */
-				spin_lock_irqsave(&dup_pgt[nid].pgd_lock,
-						  flags);
-				m = READ_ONCE(mm->pgd[i]);
-				set_pgd(pgd + i, m);
-				spin_unlock_irqrestore(&dup_pgt[nid].pgd_lock,
-						       flags);
-			}
-		} else {
-			pgd[i] = READ_ONCE(init_mm.pgd[i]);
+			/* Same lock as the hooks: a per-VMA-lock
+			 * fault's forward store of this very slot
+			 * must not land between our (locked)
+			 * sample and commit... and since BOTH
+			 * sides now sample inside the lock and
+			 * the mmap read lock keeps top-level
+			 * teardown out, master entries stay
+			 * monotonic - the values written are
+			 * identical anyway - the lock makes
+			 * the commutation argument
+			 * unconditional. */
+			spin_lock_irqsave(&dup_pgt[nid].pgd_lock, flags);
+			m = READ_ONCE(mm->pgd[i]);
+			set_pgd(pgd + i, m);
+			spin_unlock_irqrestore(&dup_pgt[nid].pgd_lock,
+					       flags);
 		}
 	}
+
+	/* Kernel half: init_mm is the reference kernel map (mm->pgd's own
+	 * kernel entries may be stale lazy copies). Then override the one
+	 * slot whose contents are node-specific: the ktext PGD slot must
+	 * point at this node's dup subtree root. */
+	for (i = USER_PTRS_PER_PGD; i < PTRS_PER_PGD; i++)
+		set_pgd(pgd + i, READ_ONCE(init_mm.pgd[i]));
+	set_pgd(pgd + KTEXT_PGD_INDEX,
+		__pgd((virt_to_pfn(dup_pgt[nid].dup_pgd) << _PAGE_PFN_SHIFT) |
+		      _PAGE_TABLE));
+
 	mmap_read_unlock(mm);
 
 	/* Publish READY last: select() starts using the table only when
@@ -1135,20 +1222,18 @@ void dup_update_ktext_all(void)
 	int i;
 
 	for_each_online_node(i) {
-		/* Sync the ktext replica to swapper's final state across three
+		/* Sync the ktext replica to swapper's final state across two
 		 * independent dimensions, all needed before activation:
 		 *  (1) data layer   - ro_after_init byte changes written back
 		 *  (2) struct layer - dup subtree PTE perms (mark_rodata_ro made
 		 *      swapper's rodata RO after the subtree was first copied at
 		 *      late_initcall; re-copy to pick up the RO permission)
-		 *  (3) template     - kernel_pgd PGD-entry template rebuilt
 		 * Note: (2) does NOT require re-copying any per-mm node table -
 		 * its ktext PGD entry points at the dup subtree root (fixed page),
 		 * so the new PTE perms are seen automatically. */
 		dup_update_ktext_node(i);
 		dup_pgd_copy(i, (unsigned long)_text,
 			     (unsigned long)_text + DUP_KTEXT_SIZE);
-		dup_build_kernel_pgd(i);
 	}
 }
 
@@ -1228,7 +1313,7 @@ int dup_patch_kernel_text(void *addr, const void *insn, size_t len)
 /* =========================================================================
  * Per-node page-table construction (M1: steps 3-5)
  *
- * create_dup_pgd: allocate the dup subtree root + kernel_pgd template.
+ * create_dup_pgd: allocate the dup subtree root.
  * load_dup_kernel_text: copy _text into the local replica (via a vmap alias).
  * mapping_dup_pgd: populate the dup subtree by copying swapper's ktext
  *                  mapping redirected to the replica.
@@ -1237,7 +1322,7 @@ int dup_patch_kernel_text(void *addr, const void *insn, size_t len)
  * they reuse the runtime walker dup_page_tables() above.
  * ======================================================================= */
 
-/* Allocate the per-node dup page-table root and the kernel_pgd template. */
+/* Allocate the per-node dup page-table root. */
 static void create_dup_pgd(int nid)
 {
 	struct dup_pgtable_data *dpgt = &dup_pgt[nid];
@@ -1250,17 +1335,15 @@ static void create_dup_pgd(int nid)
 	if (!dpgt->ktext_paddr)
 		return;
 
-	/* Mirror node: hardware never walks a private subtree or template
-	 * here (per-mm selects return mm->pgd permanently on this node -
-	 * the select predicate keeps mirror nodes out of the kicks, and
-	 * build_one's !kernel_pgd guard catches even a wrongly-queued
-	 * build), and its mapping copies would be verbatim clones of
-	 * swapper anyway (dup_addr_in_ktext is always false for the mirror
-	 * node). Skip the allocation; dup_pgd stays NULL, which the
-	 * existing !dup_pgd guards in mapping_dup_pgd / dup_pgd_copy /
-	 * arch_sync_kernel_mappings turn into a no-op for this node. Must
-	 * be paired with skipping dup_build_kernel_pgd(), which dereferences
-	 * both pages. */
+	/* Mirror node: hardware never walks a private subtree here (per-mm
+	 * selects return mm->pgd permanently on this node - the select
+	 * predicate keeps mirror nodes out of the kicks, and build_one's
+	 * !dup_pgd guard catches even a wrongly-queued build), and its
+	 * mapping copies would be verbatim clones of swapper anyway
+	 * (dup_addr_in_ktext is always false for the mirror node). Skip
+	 * the allocation; dup_pgd stays NULL, which the existing !dup_pgd
+	 * guards in mapping_dup_pgd / dup_pgd_copy / arch_sync_kernel_mappings
+	 * turn into a no-op for this node. */
 	if (dpgt->reuse)
 		return;
 
@@ -1280,25 +1363,7 @@ static void create_dup_pgd(int nid)
 		return;
 	}
 
-	/* Per-node kernel-half template: a copy of swapper's kernel half, with
-	 * the ktext PGD entry redirected to the local dup subtree. Subscribed
-	 * per-mm node tables (permm design §3) take their kernel half from here.
-	 */
-	dpgt->kernel_pgd = dup_page_alloc_node(nid);
-	if (!dpgt->kernel_pgd) {
-		dup_err("failed to allocate kernel_pgd for node %d\n", nid);
-		/* Roll back into the consistent !dup_pgd state (every consumer
-		 * guards on it) instead of leaving a half-built node that
-		 * dupktext_build_one would follow into a NULL-template
-		 * dereference; also un-pins the idempotence check so a retry
-		 * (if one ever runs again) starts clean. */
-		free_page((unsigned long)dpgt->dup_pgd);
-		dpgt->dup_pgd = NULL;
-		return;
-	}
-
-	dup_dbg("node %d dup_pgd=%px kernel_pgd=%px\n", nid,
-		dpgt->dup_pgd, dpgt->kernel_pgd);
+	dup_dbg("node %d dup_pgd=%px\n", nid, dpgt->dup_pgd);
 }
 
 /* Copy the ktext replica into local memory via a writable vmap alias, then
@@ -1381,34 +1446,6 @@ static void mapping_dup_pgd(int nid)
 
 	dup_pgd_copy(nid, (unsigned long)_text,
 		     (unsigned long)_text + DUP_KTEXT_SIZE);
-}
-
-/* Build kernel_pgd: a full copy of swapper's kernel half, with the ktext PGD
- * entry redirected to this node's dup subtree. Mirrors arm64 dup_build_kernel_pgd. */
-static void dup_build_kernel_pgd(int nid)
-{
-	struct dup_pgtable_data *dpgt = &dup_pgt[nid];
-	pgd_t *kernel_pgd = dpgt->kernel_pgd;
-	unsigned long pfn;
-
-	if (!kernel_pgd)
-		return;		/* reuse node (skipped) or alloc failure:
-				 * no template to build, consumers guard on
-				 * !kernel_pgd / !dup_pgd */
-
-	/* Copy swapper's kernel half (entries >= USER_PTRS_PER_PGD). */
-	memcpy(kernel_pgd + USER_PTRS_PER_PGD,
-	       swapper_pg_dir + USER_PTRS_PER_PGD,
-	       (PTRS_PER_PGD - USER_PTRS_PER_PGD) * sizeof(pgd_t));
-
-	/* Redirect the ktext PGD entry to the local dup subtree. The dup_pgd
-	 * page is a next-level table, so build a table-type PGD entry. */
-	pfn = virt_to_pfn(dpgt->dup_pgd);
-	set_pgd(&kernel_pgd[KTEXT_PGD_INDEX],
-		__pgd((pfn << _PAGE_PFN_SHIFT) | _PAGE_TABLE));
-
-	dup_dbg("node %d kernel_pgd ktext[%ld] -> dup_pgd pfn 0x%lx\n",
-		nid, KTEXT_PGD_INDEX, pfn);
 }
 
 /* =========================================================================
@@ -1612,10 +1649,13 @@ __setup("dup_dbg=", dup_dbg_setup);
  * The replay rides the generic vmalloc hook: mm/vmalloc.c calls
  * arch_sync_kernel_mappings(start, end) whenever its walkers modified page
  * tables, gated by ARCH_PAGE_TABLE_SYNC_MASK (defined in asm/pgtable.h).
- * dup_pgd_copy() re-walks the whole ktext slot from swapper on every call -
- * new entries get copied (leaves redirected into the replica only inside
- * the ktext span), removed entries get cleared (dup_p4d/pud/pmd/pte level
- * clears). Per-mm node tables need nothing here: their kernel half is
+ * The replay is range-limited: dup_pgd_sync_kernel_range() re-walks only
+ * the PUD entries overlapping the [start, end) range the caller modified
+ * (clamped to the ktext slot), copying new entries (leaves redirected into
+ * the replica only inside the ktext span) and clearing removed ones
+ * (dup_p4d/pud/pmd/pte level clears). A failed range replay records
+ * resync_pending so the next sync repairs the whole slot. Per-mm node
+ * tables need nothing here: their kernel half is
  * reconciled against init_mm at build time (dupktext_build_one) and they
  * share the subtree for the ktext slot itself.
  * ======================================================================= */
@@ -1632,12 +1672,12 @@ void arch_sync_kernel_mappings(unsigned long start, unsigned long end)
 		return;
 
 	/* Only the ktext PGD slot is replaced by dup subtrees; everything
-	 * else is served by the shared swapper entries in every table.
-	 * A failed replay leaves the subtree stale until the next sync
-	 * event re-walks the whole slot (idempotent) - warn so the window
-	 * is at least visible. */
+	 * else is served by the shared swapper entries in every table. A
+	 * failed replay leaves the affected entries stale; the next sync
+	 * re-walks the whole slot because resync_pending was recorded -
+	 * warn so the window is at least visible. */
 	for_each_online_node(nid) {
-		int rc = dup_pgd_copy_lock(nid, start, end);
+		int rc = dup_pgd_sync_kernel_range(nid, start, end);
 
 		if (rc)
 			pr_warn_ratelimited("dup-pgt: node %d subtree replay [%lx-%lx] failed: %d\n",
@@ -1652,13 +1692,12 @@ void arch_sync_kernel_mappings(unsigned long start, unsigned long end)
 static void dup_pgd_init_node(int nid)
 {
 	/* Order matters: load the replica text first (needs ktext_paddr), then
-	 * build the dup subtree root + template, then copy the ktext mapping
-	 * (which redirects PFNs to the replica), then wire up the kernel_pgd.
+	 * build the dup subtree root, then copy the ktext mapping (which
+	 * redirects PFNs to the replica).
 	 */
 	load_dup_kernel_text(nid);
 	create_dup_pgd(nid);
 	mapping_dup_pgd(nid);
-	dup_build_kernel_pgd(nid);
 }
 
 static void dup_pgd_init(void)
@@ -1717,10 +1756,9 @@ static void dup_pte_walk(pgd_t *pgt, bool subtree, unsigned long addr,
 
 	/* @subtree selects the geometry of @pgt:
 	 *
-	 *  false - a real PGD root (swapper_pg_dir, a node's kernel_pgd
-	 *          template). The generic offset chain with runtime level
-	 *          folding (pgtable_l4/l5_enabled) indexes every level
-	 *          exactly as hardware does.
+	 *  false - a real PGD root (swapper_pg_dir). The generic offset
+	 *          chain with runtime level folding (pgtable_l4/l5_enabled)
+	 *          indexes every level exactly as hardware does.
 	 *
 	 *  true  - a dup subtree root page. It hangs off the ktext PGD
 	 *          entry as the NEXT-level table (p4d under SV57, pud under
@@ -1922,17 +1960,17 @@ static int dupktext_addr_show(struct seq_file *m, void *private)
 		if (!dpgt->dup_pgd)
 			continue;
 
-		/* Walk the node's kernel-half template, not the dup subtree
-		 * root. The subtree root hangs off the ktext PGD entry as the
-		 * next-level table (p4d/pud/pmd level depending on sv57/48/39)
-		 * and is indexed with that level's index, so pgd_index(addr)
-		 * on it lands on the wrong slot and the walk reports zeros for
-		 * every address (same class of bug as the indexing note in
-		 * dup_page_tables()). kernel_pgd is a real PGD: the ktext PGD
-		 * entry points at this node's subtree, every other entry is
-		 * shared verbatim with swapper - exactly the table a CPU on
-		 * this node walks for kernel addresses. */
-		dup_pte_walk(dpgt->kernel_pgd, false, dup_addr_show, &pgd, &p4d, &pud, &pmd, &pte);
+		/* A node table's kernel half is init_mm's map with the ktext
+		 * PGD slot pointing at this node's dup subtree. Inside that
+		 * slot walk the subtree root directly (the synthetic-root
+		 * geometry in dup_pte_walk); elsewhere the shared swapper
+		 * entry is what hardware would follow. */
+		if (pgd_index(dup_addr_show) == KTEXT_PGD_INDEX)
+			dup_pte_walk(dpgt->dup_pgd, true, dup_addr_show,
+				     &pgd, &p4d, &pud, &pmd, &pte);
+		else
+			dup_pte_walk(swapper_pg_dir, false, dup_addr_show,
+				     &pgd, &p4d, &pud, &pmd, &pte);
 		seq_printf(m, "Node %2d : pgd=%016llx p4d=%016llx pud=%016llx pmd=%016llx pte=%016llx\n",
 			   i, (u64)pgd_val(pgd), (u64)p4d_val(p4d),
 			   (u64)pud_val(pud), (u64)pmd_val(pmd), (u64)pte_val(pte));

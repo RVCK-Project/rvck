@@ -84,9 +84,6 @@ struct dupktext_mm {
 
 /**
  * struct dup_pgtable_data - per-node duplicate page-table state.
- * @kernel_pgd:  per-node kernel-half template; only the ktext PGD entry points
- *		 at the local replica, all other kernel entries are copied from
- *		 swapper_pg_dir. Read-only after setup.
  * @dup_pgd:	  root of the per-node ktext subtree (the replacement for the
  *		  single ktext PGD entry).
  * @reuse:	  true if the original kernel image already lives on this node;
@@ -97,9 +94,11 @@ struct dupktext_mm {
  *		  included), so _text corresponds to ktext_vaddr + phase.
  * @ktext_loaded: atomic flag set once the replica is populated.
  * @pgd_lock:	  spinlock protecting modifications to the dup page-table tree.
+ * @resync_pending: a partial (range) replay failed to allocate a page; the
+ *		  next sync does a full-slot replay to repair it. Protected by
+ *		  @pgd_lock.
  */
 struct dup_pgtable_data {
-	pgd_t *kernel_pgd;
 	pgd_t *dup_pgd;
 
 	bool reuse;
@@ -108,6 +107,7 @@ struct dup_pgtable_data {
 	atomic_t ktext_loaded;
 
 	spinlock_t pgd_lock;
+	bool resync_pending;
 };
 
 extern struct dup_pgtable_data dup_pgt[MAX_DUP_PGD_NODES];
