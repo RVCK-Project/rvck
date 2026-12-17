@@ -2,9 +2,9 @@
 
 config RESET_SPACEMIT
 	tristate "SpacemiT reset driver"
-	depends on SOC_SPACEMIT || COMPILE_TEST
+	depends on ARCH_SPACEMIT || COMPILE_TEST
 	select AUXILIARY_BUS
-	default SOC_SPACEMIT
+	default ARCH_SPACEMIT
 	help
 	  This enables the reset controller driver for SpacemiT SoCs.
 

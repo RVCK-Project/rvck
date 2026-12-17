@@ -133,7 +133,7 @@ config DWMAC_QCOM_ETHQOS
 
 config DWMAC_SPACEMIT_ETHQOS
 	tristate "Spacemit ETHQOS support"
-	depends on OF && (SOC_SPACEMIT || COMPILE_TEST)
+	depends on OF && (ARCH_SPACEMIT || COMPILE_TEST)
 	help
 	  Support for the Spacemit ETHQOS core.
 

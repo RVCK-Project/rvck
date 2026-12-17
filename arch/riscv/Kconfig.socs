@@ -146,7 +146,7 @@ config SOC_CANAAN_K210_DTB_SOURCE
 
 endif # ARCH_CANAAN
 
-config SOC_SPACEMIT
+config ARCH_SPACEMIT
 	bool "Spacemit SoCs"
 	select SIFIVE_PLIC
 	help
@@ -154,13 +154,13 @@ config SOC_SPACEMIT
 
 config SOC_SPACEMIT_K1
 	bool "Spacemit k1 Platform SoCs."
-	depends on SOC_SPACEMIT
+	depends on ARCH_SPACEMIT
 	help
 	  select Spacemit k1 Platform SoCs.
 
 config SOC_SPACEMIT_K3
 	bool "Spacemit k3 Platform SoCs."
-	depends on SOC_SPACEMIT
+	depends on ARCH_SPACEMIT
 	help
 	  select Spacemit k3 Platform SoCs.
 
