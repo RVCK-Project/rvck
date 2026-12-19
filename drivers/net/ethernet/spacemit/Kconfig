@@ -1,7 +1,7 @@
 config NET_VENDOR_SPACEMIT
 	bool "Spacemit devices"
 	default y
-	depends on SOC_SPACEMIT
+	depends on ARCH_SPACEMIT
 	help
 	  If you have a network (Ethernet) chipset belonging to this class,
 	  say Y.
