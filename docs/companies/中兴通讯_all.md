@@ -4,7 +4,7 @@
 <p><strong>📊 统计信息</strong></p>
 <ul>
 <li><strong>贡献提交数</strong>: 598</li>
-<li><strong>统计时间</strong>: 2026-12-13 23:56:05</li>
+<li><strong>统计时间</strong>: 2026-12-19 20:46:42</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,9 +18,9 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [951a7f49](https://github.com/RVCK-Project/rvck/commit/951a7f4955b45b9915dde730407a34e76d87f2db) | 2026-12-13 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
-| [2db27959](https://github.com/RVCK-Project/rvck/commit/2db27959c6d41aeec31ad5c301ceeb386adb6597) | 2026-12-13 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
-| [019ca0c9](https://github.com/RVCK-Project/rvck/commit/019ca0c90016f848866e15c037cd216ea8d70047) | 2026-12-13 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [cac50a96](https://github.com/RVCK-Project/rvck/commit/cac50a9609b6e2e115bcd756fd6a2ac12ceb0dd5) | 2026-12-19 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
+| [01e8745a](https://github.com/RVCK-Project/rvck/commit/01e8745aeed4315426b5e71290816af716224f44) | 2026-12-19 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
+| [2f604b06](https://github.com/RVCK-Project/rvck/commit/2f604b06dec7876cd8fc8dd125c2d5c9c3f78112) | 2026-12-19 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
 | [20e1e365](https://github.com/RVCK-Project/rvck/commit/20e1e365c8a7574e56d04fdd321a5425e8fa43be) | 2026-08-26 | Zongmin Zhou | riscv: ptrace: Zero-initialize regset buffers before copyin |
 | [858a6a49](https://github.com/RVCK-Project/rvck/commit/858a6a496d3d01aa070b6b7047d5cf0f75f817de) | 2026-11-13 | Lv Yating | riscv: Add LeapRise Technology to the vendor list |
 | [e33b8b66](https://github.com/RVCK-Project/rvck/commit/e33b8b66e0e0fa07f4d51154fbf263b4aa7ec24f) | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Counter delegation ISA extensions description |
@@ -627,5 +627,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-13 23:56:05*
-*数据来源: 主分支 rvck-6.6@b8382457*
+*本页面最后更新于 2026-12-19 20:46:42*
+*数据来源: 主分支 rvck-6.6@86ff7b55*

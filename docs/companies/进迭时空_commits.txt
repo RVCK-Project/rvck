@@ -1,9 +1,10 @@
 # 进迭时空 提交列表（纯文本视图）
-# 共 169 个提交
-# 生成时间: 2026-12-13 23:56:05
+# 共 170 个提交
+# 生成时间: 2026-12-19 20:46:42
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
+5024de26 | 2026-12-17 | Chunyan Zhang | riscv: spacemit: Rename SOC_SPACEMIT to ARCH_SPACEMIT
 b54aadc1 | 2026-12-03 | Chunyan Zhang | riscv: rvck_defconfig: enable K3 pinctrl
 03d793a7 | 2026-05-21 | Yixun Lan | riscv: dts: spacemit: k3: Add pwm support
 5639780f | 2026-04-28 | Yixun Lan | pwm: pxa: Add optional bus clock
