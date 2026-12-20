@@ -1,12 +1,52 @@
 # 中兴通讯 提交列表（纯文本视图）
-# 共 598 个提交
-# 生成时间: 2026-12-19 20:46:42
+# 共 638 个提交
+# 生成时间: 2026-12-21 00:06:29
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
-cac50a96 | 2026-12-19 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches
-01e8745a | 2026-12-19 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit
-2f604b06 | 2026-12-19 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config
+f2a3ead2 | 2026-12-21 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches
+b42063c8 | 2026-12-21 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit
+2621529e | 2026-12-21 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config
+baa49018 | 2023-09-07 | Song Shuai | riscv: kexec: Remove -fPIE for PURGATORY_CFLAGS
+ea05220a | 2023-09-07 | Song Shuai | riscv: kexec: Cleanup riscv_kexec_relocate
+96b05ed9 | 2025-06-06 | Kuan-Wei Chiu | riscv: optimize gcd() performance on RISC-V without Zbb extension
+88dd130d | 2025-06-06 | Kuan-Wei Chiu | riscv: optimize gcd() code size when CONFIG_RISCV_ISA_ZBB is disabled
+5f060eb5 | 2025-06-06 | Kuan-Wei Chiu | lib/math/gcd: use static key to select implementation at runtime
+a4132297 | 2024-07-09 | Jesse Taube | RISC-V: Use Zkr to seed KASLR base address
+3e7b0f38 | 2024-07-09 | Jesse Taube | RISC-V: pi: Add kernel/pi/pi.h
+4eecfc5b | 2024-07-09 | Jesse Taube | RISC-V: lib: Add pi aliases for string functions
+1abb6167 | 2024-07-09 | Jesse Taube | RISC-V: pi: Force hidden visibility for all symbol references
+439c6f2c | 2026-10-15 | Heinrich Schuchardt | KVM: riscv: selftest: add Zicclsm, Ziccamoa, Ziccif, Za64rs
+56bbefd8 | 2026-10-15 | Heinrich Schuchardt | RISC-V: KVM: Allow Zicclsm, Ziccamoa, Ziccif, Za64rs in guest
+eb07f678 | 2026-09-20 | Andrew Jones | riscv: Add a getter for user PMLEN support
+b6601edd | 2026-09-20 | Qingwei Hu | riscv: Add Zic64b to cpufeature and hwprobe
+04e11deb | 2026-09-20 | Guodong Xu | dt-bindings: riscv: Add Zic64b extension description
+6b58b298 | 2026-09-20 | Guodong Xu | dt-bindings: riscv: Require block-size for Zicbom, Zicbop, and Zicboz
+bc8ccb67 | 2026-09-20 | Andrew Jones | riscv: Add B to hwcap and hwprobe
+7f8512c1 | 2026-08-07 | Jesse Taube | RISC-V: hwprobe: Use BIT macro to avoid warnings
+9812b5df | 2026-08-07 | Andrew Jones | riscv: Add Ziccamoa, Ziccif, Ziccrse, and Za64rs to cpufeature and hwprobe
+9b7c97ed | 2026-08-07 | Jesse Taube | riscv: Add Zicclsm to cpufeature and hwprobe
+3000bf07 | 2026-08-07 | Charlie Jenkins | riscv: Standardize extension capitalization
+c1465647 | 2026-04-30 | Hui Wang | riscv: cpufeature: Drop this_hwcap clear in T-Head vector workaround
+3247e4b0 | 2026-05-06 | Hui Wang | riscv: cpufeature: Use pre-defined ISA ext macros to index isa2hwcap
+43174d8e | 2025-03-12 | Conor Dooley | RISC-V: add f & d extension validation checks
+e4f6f3e5 | 2025-03-12 | Conor Dooley | RISC-V: add vector crypto extension validation checks
+4b0a2c78 | 2025-03-12 | Conor Dooley | RISC-V: add vector extension validation checks
+1d7ac1b9 | 2026-07-01 | Guodong Xu | riscv: hwprobe.rst: Document EXT_ZICFISS and EXT_ZICFILP
+7fa2ef38 | 2024-09-25 | Nam Cao | Documentation: riscv: Fix typo MIMPLID -> MIMPID
+7ec889e4 | 2026-07-01 | Andrew Jones | riscv: hwprobe.rst: Make indentation consistent
+e3b58125 | 2026-10-27 | Gao Rui | riscv: hwprobe.rst: remove duplicated CPUPERF_0 description
+29a2998f | 2026-07-01 | Guodong Xu | dt-bindings: riscv: sort multi-letter Z extensions alphanumerically
+5dbdabb0 | 2026-01-25 | Guodong Xu | dt-bindings: riscv: Add Supm extension description
+211c0bc1 | 2026-01-05 | Rob Herring (Arm) | dt-bindings: riscv: extensions: Drop unnecessary select schema
+3e7ef29c | 2026-01-10 | Guodong Xu | dt-bindings: riscv: Add Sha and its comprised extensions
+2b4c2e46 | 2026-01-10 | Guodong Xu | dt-bindings: riscv: Add Ssccptr, Sscounterenw, Sstvala, Sstvecd, Ssu64xl
+8378cc7b | 2024-07-26 | Yong-Xuan Wang | dt-bindings: riscv: Add Svade and Svadu Entries
+8c5fa251 | 2026-01-10 | Guodong Xu | dt-bindings: riscv: Add descriptions for Za64rs, Ziccamoa, Ziccif, and Zicclsm
+78ee704f | 2026-01-10 | Guodong Xu | dt-bindings: riscv: Add B ISA extension description
+561d77ec | 2025-12-25 | Guodong Xu | dt-bindings: riscv: update ratified version of h, svinval, svnapot, svpbmt
+64fa6996 | 2026-12-11 | Gao Rui | dt-bindings: riscv: Reorder Ziccrse to match upstream extension ordering
+d4eac5cf | 2026-10-27 | Gao Rui | dt-bindings: riscv: Drop duplicate Zacas description
 20e1e365 | 2026-08-26 | Zongmin Zhou | riscv: ptrace: Zero-initialize regset buffers before copyin
 858a6a49 | 2026-11-13 | Lv Yating | riscv: Add LeapRise Technology to the vendor list
 e33b8b66 | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Counter delegation ISA extensions description

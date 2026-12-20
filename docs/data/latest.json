@@ -1,8 +1,8 @@
 {
-  "total_commits": 2188,
-  "commits_with_company": 2075,
-  "total_insertions": 1786708,
-  "total_deletions": 124637,
+  "total_commits": 2228,
+  "commits_with_company": 2115,
+  "total_insertions": 1787888,
+  "total_deletions": 125130,
   "companies": {
     "超睿科技": {
       "count": 96,
@@ -3910,15 +3910,15 @@
       ]
     },
     "中兴通讯": {
-      "count": 598,
-      "insertions": 41030,
-      "deletions": 9549,
+      "count": 638,
+      "insertions": 42210,
+      "deletions": 10042,
       "commits": [
         {
-          "hash": "cac50a9609b6e2e115bcd756fd6a2ac12ceb0dd5",
+          "hash": "f2a3ead29e995f518cddb59ae625484a1ef214be",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-12-19 20:47:40 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -3932,10 +3932,10 @@
           ]
         },
         {
-          "hash": "01e8745aeed4315426b5e71290816af716224f44",
+          "hash": "b42063c8fb3d0275df55ef607e702cd29bd3416d",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-12-19 20:47:40 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -3948,10 +3948,10 @@
           ]
         },
         {
-          "hash": "2f604b06dec7876cd8fc8dd125c2d5c9c3f78112",
+          "hash": "2621529e6812031858fc2b3a3a5e936e0d9b9834",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-12-19 20:47:38 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -3961,6 +3961,612 @@
             "Signed-off-by: yechao-w <wang.yechao255@zte.com.cn>",
             "Signed-off-by: Yanteng Si <si.yanteng@linux.dev>",
             "Mayuresh Chitale <mchitale@ventanamicro.com>"
+          ]
+        },
+        {
+          "hash": "baa490181c036685bdd1eac831a618cc41c85318",
+          "author_name": "Song Shuai",
+          "author_email": "songshuaishuai@tinylab.org",
+          "date": "2023-09-07 18:33:04 +0800",
+          "subject": "riscv: kexec: Remove -fPIE for PURGATORY_CFLAGS",
+          "insertions": 4,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Song Shuai <songshuaishuai@tinylab.org>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Song Shuai <songshuaishuai@tinylab.org>"
+          ]
+        },
+        {
+          "hash": "ea05220abc6633140bc64d35a7724cb10bc91673",
+          "author_name": "Song Shuai",
+          "author_email": "songshuaishuai@tinylab.org",
+          "date": "2023-09-07 18:33:02 +0800",
+          "subject": "riscv: kexec: Cleanup riscv_kexec_relocate",
+          "insertions": 23,
+          "deletions": 29,
+          "signatures": [
+            "Signed-off-by: Song Shuai <songshuaishuai@tinylab.org>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Song Shuai <songshuaishuai@tinylab.org>"
+          ]
+        },
+        {
+          "hash": "96b05ed908e8d7d8e94293dedba0e95505c03d8f",
+          "author_name": "Kuan-Wei Chiu",
+          "author_email": "visitorckw@gmail.com",
+          "date": "2025-06-06 21:47:58 +0800",
+          "subject": "riscv: optimize gcd() performance on RISC-V without Zbb extension",
+          "insertions": 5,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Yu-Chun Lin <eleanor15x@gmail.com>",
+            "Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>",
+            "Signed-off-by: Andrew Morton <akpm@linux-foundation.org>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Kuan-Wei Chiu <visitorckw@gmail.com>"
+          ]
+        },
+        {
+          "hash": "88dd130d8509d44a613f3f1b2e7e528ccfd185d7",
+          "author_name": "Kuan-Wei Chiu",
+          "author_email": "visitorckw@gmail.com",
+          "date": "2025-06-06 21:47:57 +0800",
+          "subject": "riscv: optimize gcd() code size when CONFIG_RISCV_ISA_ZBB is disabled",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Yu-Chun Lin <eleanor15x@gmail.com>",
+            "Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>",
+            "Signed-off-by: Andrew Morton <akpm@linux-foundation.org>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Kuan-Wei Chiu <visitorckw@gmail.com>"
+          ]
+        },
+        {
+          "hash": "5f060eb5ccdbb6b28faa6e3d58f4ad0056b89071",
+          "author_name": "Kuan-Wei Chiu",
+          "author_email": "visitorckw@gmail.com",
+          "date": "2025-06-06 21:47:56 +0800",
+          "subject": "lib/math/gcd: use static key to select implementation at runtime",
+          "insertions": 18,
+          "deletions": 12,
+          "signatures": [
+            "Signed-off-by: Yu-Chun Lin <eleanor15x@gmail.com>",
+            "Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>",
+            "Signed-off-by: Andrew Morton <akpm@linux-foundation.org>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Kuan-Wei Chiu <visitorckw@gmail.com>"
+          ]
+        },
+        {
+          "hash": "a4132297e98655523f577fe67bf0f210f920a276",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2024-07-09 13:39:37 -0400",
+          "subject": "RISC-V: Use Zkr to seed KASLR base address",
+          "insertions": 199,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "3e7b0f385bd343f06837e8c9f5ac385a62a4f1af",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2024-07-09 13:39:36 -0400",
+          "subject": "RISC-V: pi: Add kernel/pi/pi.h",
+          "insertions": 20,
+          "deletions": 14,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "4eecfc5bf5db3d6a0d605b5249d89ad959512bef",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2024-07-09 13:39:35 -0400",
+          "subject": "RISC-V: lib: Add pi aliases for string functions",
+          "insertions": 4,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "1abb61679e1de08f8709355b224adbf4e2855e93",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2024-07-09 13:39:34 -0400",
+          "subject": "RISC-V: pi: Force hidden visibility for all symbol references",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "439c6f2ce0ab0d4e6c99d93dc7c48bbf9cb9a437",
+          "author_name": "Heinrich Schuchardt",
+          "author_email": "heinrich.schuchardt@canonical.com",
+          "date": "2026-10-15 00:42:39 +0200",
+          "subject": "KVM: riscv: selftest: add Zicclsm, Ziccamoa, Ziccif, Za64rs",
+          "insertions": 16,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>",
+            "Signed-off-by: Anup Patel <anup@brainfault.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Heinrich Schuchardt <heinrich.schuchardt@canonical.com>"
+          ]
+        },
+        {
+          "hash": "56bbefd801b2ac7018a9a06b15f1adfb60ee3ea2",
+          "author_name": "Heinrich Schuchardt",
+          "author_email": "heinrich.schuchardt@canonical.com",
+          "date": "2026-10-15 00:42:38 +0200",
+          "subject": "RISC-V: KVM: Allow Zicclsm, Ziccamoa, Ziccif, Za64rs in guest",
+          "insertions": 14,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>",
+            "Signed-off-by: Anup Patel <anup@brainfault.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Heinrich Schuchardt <heinrich.schuchardt@canonical.com>"
+          ]
+        },
+        {
+          "hash": "eb07f6780340090a999b761e6071bced87e6b96c",
+          "author_name": "Andrew Jones",
+          "author_email": "andrew.jones@oss.qualcomm.com",
+          "date": "2026-09-20 03:18:28 -0400",
+          "subject": "riscv: Add a getter for user PMLEN support",
+          "insertions": 16,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Andrew Jones <andrew.jones@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "b6601eddcda4b742cb25f8996a2b4ce0c9d21a37",
+          "author_name": "Qingwei Hu",
+          "author_email": "qingwei.hu@bytedance.com",
+          "date": "2026-09-20 03:18:24 -0400",
+          "subject": "riscv: Add Zic64b to cpufeature and hwprobe",
+          "insertions": 26,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Qingwei Hu <qingwei.hu@bytedance.com>",
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Qingwei Hu <qingwei.hu@bytedance.com>"
+          ]
+        },
+        {
+          "hash": "04e11deb97af96b42cb6f962a4f926622c5a2c45",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong.xu@oss.qualcomm.com",
+          "date": "2026-09-20 03:18:23 -0400",
+          "subject": "dt-bindings: riscv: Add Zic64b extension description",
+          "insertions": 22,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong.xu@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "6b58b298b89a6e2e044ef938d9042c43e4c78a30",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong.xu@oss.qualcomm.com",
+          "date": "2026-09-20 03:18:22 -0400",
+          "subject": "dt-bindings: riscv: Require block-size for Zicbom, Zicbop, and Zicboz",
+          "insertions": 32,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong.xu@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "bc8ccb6794e10103645f1af0ba49c1da71dd1550",
+          "author_name": "Andrew Jones",
+          "author_email": "andrew.jones@oss.qualcomm.com",
+          "date": "2026-09-20 03:18:21 -0400",
+          "subject": "riscv: Add B to hwcap and hwprobe",
+          "insertions": 16,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Andrew Jones <andrew.jones@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "7f8512c14ea8f930d43453d0c228423d7a85b066",
+          "author_name": "Jesse Taube",
+          "author_email": "jtaubepe@redhat.com",
+          "date": "2026-08-07 19:24:34 -0600",
+          "subject": "RISC-V: hwprobe: Use BIT macro to avoid warnings",
+          "insertions": 79,
+          "deletions": 78,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jtaubepe@redhat.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Jesse Taube <jtaubepe@redhat.com>"
+          ]
+        },
+        {
+          "hash": "9812b5df5157ecbd146107cbc03e6e242b98edf9",
+          "author_name": "Andrew Jones",
+          "author_email": "andrew.jones@oss.qualcomm.com",
+          "date": "2026-08-07 19:24:33 -0600",
+          "subject": "riscv: Add Ziccamoa, Ziccif, Ziccrse, and Za64rs to cpufeature and hwprobe",
+          "insertions": 30,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Andrew Jones <andrew.jones@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "9b7c97ed3d244306a0985759407974a83fccd54a",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2026-08-07 19:24:33 -0600",
+          "subject": "riscv: Add Zicclsm to cpufeature and hwprobe",
+          "insertions": 8,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "3000bf075a49b9a95cc29b9f42777cd6936a5409",
+          "author_name": "Charlie Jenkins",
+          "author_email": "charlie@rivosinc.com",
+          "date": "2026-08-07 19:24:33 -0600",
+          "subject": "riscv: Standardize extension capitalization",
+          "insertions": 69,
+          "deletions": 68,
+          "signatures": [
+            "Signed-off-by: Charlie Jenkins <thecharlesjenkins@gmail.com>",
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Charlie Jenkins <charlie@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "c14656474cc20ec4fdb5412b72433db2f43e4271",
+          "author_name": "Hui Wang",
+          "author_email": "hui.wang@canonical.com",
+          "date": "2026-04-30 12:53:50 +0800",
+          "subject": "riscv: cpufeature: Drop this_hwcap clear in T-Head vector workaround",
+          "insertions": 1,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Hui Wang <hui.wang@canonical.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Hui Wang <hui.wang@canonical.com>"
+          ]
+        },
+        {
+          "hash": "3247e4b00cb63fbdb44bed90ea647b84df89f98b",
+          "author_name": "Hui Wang",
+          "author_email": "hui.wang@canonical.com",
+          "date": "2026-05-06 21:21:52 +0800",
+          "subject": "riscv: cpufeature: Use pre-defined ISA ext macros to index isa2hwcap",
+          "insertions": 8,
+          "deletions": 8,
+          "signatures": [
+            "Signed-off-by: Hui Wang <hui.wang@canonical.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Hui Wang <hui.wang@canonical.com>"
+          ]
+        },
+        {
+          "hash": "43174d8e07725b3f93df094ba17e47d6a72a143f",
+          "author_name": "Conor Dooley",
+          "author_email": "conor.dooley@microchip.com",
+          "date": "2025-03-12 13:11:46 +0000",
+          "subject": "RISC-V: add f & d extension validation checks",
+          "insertions": 29,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Alexandre Ghiti <alexghiti@rivosinc.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Conor Dooley <conor.dooley@microchip.com>"
+          ]
+        },
+        {
+          "hash": "e4f6f3e5954a32f32a7fc7ec1307edb8a6d3a8da",
+          "author_name": "Conor Dooley",
+          "author_email": "conor.dooley@microchip.com",
+          "date": "2025-03-12 13:11:45 +0000",
+          "subject": "RISC-V: add vector crypto extension validation checks",
+          "insertions": 33,
+          "deletions": 16,
+          "signatures": [
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Alexandre Ghiti <alexghiti@rivosinc.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Conor Dooley <conor.dooley@microchip.com>"
+          ]
+        },
+        {
+          "hash": "4b0a2c789bb281f80874be9de005e7236ee0bccf",
+          "author_name": "Conor Dooley",
+          "author_email": "conor.dooley@microchip.com",
+          "date": "2025-03-12 13:11:44 +0000",
+          "subject": "RISC-V: add vector extension validation checks",
+          "insertions": 43,
+          "deletions": 20,
+          "signatures": [
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Alexandre Ghiti <alexghiti@rivosinc.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Conor Dooley <conor.dooley@microchip.com>"
+          ]
+        },
+        {
+          "hash": "1d7ac1b9688b633f65808faa62089e6e5169e31f",
+          "author_name": "Guodong Xu",
+          "author_email": "docular.xu@gmail.com",
+          "date": "2026-07-01 08:52:16 -0400",
+          "subject": "riscv: hwprobe.rst: Document EXT_ZICFISS and EXT_ZICFILP",
+          "insertions": 10,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <docular.xu@gmail.com>"
+          ]
+        },
+        {
+          "hash": "7fa2ef388af84ff5741ab0d15322a6c22e50929f",
+          "author_name": "Nam Cao",
+          "author_email": "namcao@linutronix.de",
+          "date": "2024-09-25 16:25:32 +0200",
+          "subject": "Documentation: riscv: Fix typo MIMPLID -> MIMPID",
+          "insertions": 1,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Nam Cao <namcao@linutronix.de>",
+            "Signed-off-by: Alexandre Ghiti <alexghiti@rivosinc.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Nam Cao <namcao@linutronix.de>"
+          ]
+        },
+        {
+          "hash": "7ec889e42773eb47f950c58d3e51883a4ba7fcd3",
+          "author_name": "Andrew Jones",
+          "author_email": "andrew.jones@oss.qualcomm.com",
+          "date": "2026-07-01 08:52:15 -0400",
+          "subject": "riscv: hwprobe.rst: Make indentation consistent",
+          "insertions": 92,
+          "deletions": 92,
+          "signatures": [
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Andrew Jones <andrew.jones@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "e3b58125e87fdf842613a3befb277ad792a3a42d",
+          "author_name": "Gao Rui",
+          "author_email": "gao.rui@zte.com.cn",
+          "date": "2026-10-27 15:11:18 +0800",
+          "subject": "riscv: hwprobe.rst: remove duplicated CPUPERF_0 description",
+          "insertions": 24,
+          "deletions": 26,
+          "signatures": [
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Gao Rui <gao.rui@zte.com.cn>"
+          ]
+        },
+        {
+          "hash": "29a2998fe5ddb0bbb8a1f016c3669ba5417c9fbd",
+          "author_name": "Guodong Xu",
+          "author_email": "docular.xu@gmail.com",
+          "date": "2026-07-01 08:52:14 -0400",
+          "subject": "dt-bindings: riscv: sort multi-letter Z extensions alphanumerically",
+          "insertions": 92,
+          "deletions": 92,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <docular.xu@gmail.com>"
+          ]
+        },
+        {
+          "hash": "5dbdabb013124f398403cdd7a1b1d20fd52c6aa5",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-25 09:36:06 +0800",
+          "subject": "dt-bindings: riscv: Add Supm extension description",
+          "insertions": 27,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "211c0bc1c494af802a1e7601e58f4e24829d7814",
+          "author_name": "Rob Herring (Arm)",
+          "author_email": "robh@kernel.org",
+          "date": "2026-01-05 15:29:09 -0600",
+          "subject": "dt-bindings: riscv: extensions: Drop unnecessary select schema",
+          "insertions": 0,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Rob Herring (Arm) <robh@kernel.org>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Rob Herring (Arm) <robh@kernel.org>"
+          ]
+        },
+        {
+          "hash": "3e7ef29cb944a4652d58685797c67039f0067c36",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-10 13:18:21 +0800",
+          "subject": "dt-bindings: riscv: Add Sha and its comprised extensions",
+          "insertions": 57,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "2b4c2e462e90d5e1b2167a4b116be3d773f6fc41",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-10 13:18:20 +0800",
+          "subject": "dt-bindings: riscv: Add Ssccptr, Sscounterenw, Sstvala, Sstvecd, Ssu64xl",
+          "insertions": 32,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "8378cc7bd338df8d0e50e0730fe28087399140f6",
+          "author_name": "Yong-Xuan Wang",
+          "author_email": "yongxuan.wang@sifive.com",
+          "date": "2024-07-26 16:49:27 +0800",
+          "subject": "dt-bindings: riscv: Add Svade and Svadu Entries",
+          "insertions": 28,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Yong-Xuan Wang <yongxuan.wang@sifive.com>",
+            "Signed-off-by: Anup Patel <anup@brainfault.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Yong-Xuan Wang <yongxuan.wang@sifive.com>"
+          ]
+        },
+        {
+          "hash": "8c5fa251631a0124b4bb9724db381da20f3a03a4",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-10 13:18:19 +0800",
+          "subject": "dt-bindings: riscv: Add descriptions for Za64rs, Ziccamoa, Ziccif, and Zicclsm",
+          "insertions": 49,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "78ee704f4ccf596f02e317d1fadc29ecc04cc468",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-10 13:18:18 +0800",
+          "subject": "dt-bindings: riscv: Add B ISA extension description",
+          "insertions": 31,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "561d77ecb34ab53807d1ed51819c80b9ca6a1f8a",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2025-12-25 14:24:20 +0800",
+          "subject": "dt-bindings: riscv: update ratified version of h, svinval, svnapot, svpbmt",
+          "insertions": 11,
+          "deletions": 8,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "64fa6996c8633cc237d82aeb1f3ef59527f875e1",
+          "author_name": "Gao Rui",
+          "author_email": "gao.rui@zte.com.cn",
+          "date": "2026-12-11 20:15:14 +0800",
+          "subject": "dt-bindings: riscv: Reorder Ziccrse to match upstream extension ordering",
+          "insertions": 6,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Gao Rui <gao.rui@zte.com.cn>"
+          ]
+        },
+        {
+          "hash": "d4eac5cf6556388c4b064e31f1814e908ecc3d0e",
+          "author_name": "Gao Rui",
+          "author_email": "gao.rui@zte.com.cn",
+          "date": "2026-10-27 10:17:32 +0800",
+          "subject": "dt-bindings: riscv: Drop duplicate Zacas description",
+          "insertions": 3,
+          "deletions": 8,
+          "signatures": [
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Gao Rui <gao.rui@zte.com.cn>"
           ]
         },
         {
@@ -13371,10 +13977,10 @@
       "deletions": 20474,
       "commits": [
         {
-          "hash": "880c18c2b22c408b3deb46ae95dcd9bc307a12cd",
+          "hash": "54f260cb5914bd7d6dc40da443b036b61c0e2ddd",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-12-19 20:47:39 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -13386,10 +13992,10 @@
           ]
         },
         {
-          "hash": "c96e59bb123c00a1acb04f89434e7a79c4f207fd",
+          "hash": "fcb45d32901fa46df3a0edb164920a7369ffb226",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-19 20:47:39 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -13402,10 +14008,10 @@
           ]
         },
         {
-          "hash": "05802d3d636d0e39ca628c4317c580de3a0e24d6",
+          "hash": "d16a6661e9e21d15f17b4bc5c2474b45a5fe3ca5",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-19 20:47:38 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -33250,7 +33856,7 @@
       ]
     }
   ],
-  "total_contribution": 2255,
+  "total_contribution": 2295,
   "companies_contribution": {
     "超睿科技": {
       "count": 98,
@@ -33258,10 +33864,10 @@
       "deletions": 877,
       "commits": [
         {
-          "hash": "880c18c2b22c408b3deb46ae95dcd9bc307a12cd",
+          "hash": "54f260cb5914bd7d6dc40da443b036b61c0e2ddd",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-12-19 20:47:39 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -37186,15 +37792,15 @@
       ]
     },
     "中兴通讯": {
-      "count": 598,
-      "insertions": 41030,
-      "deletions": 9549,
+      "count": 638,
+      "insertions": 42210,
+      "deletions": 10042,
       "commits": [
         {
-          "hash": "cac50a9609b6e2e115bcd756fd6a2ac12ceb0dd5",
+          "hash": "f2a3ead29e995f518cddb59ae625484a1ef214be",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-12-19 20:47:40 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -37208,10 +37814,10 @@
           ]
         },
         {
-          "hash": "01e8745aeed4315426b5e71290816af716224f44",
+          "hash": "b42063c8fb3d0275df55ef607e702cd29bd3416d",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-12-19 20:47:40 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -37224,10 +37830,10 @@
           ]
         },
         {
-          "hash": "2f604b06dec7876cd8fc8dd125c2d5c9c3f78112",
+          "hash": "2621529e6812031858fc2b3a3a5e936e0d9b9834",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-12-19 20:47:38 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -37237,6 +37843,612 @@
             "Signed-off-by: yechao-w <wang.yechao255@zte.com.cn>",
             "Signed-off-by: Yanteng Si <si.yanteng@linux.dev>",
             "Mayuresh Chitale <mchitale@ventanamicro.com>"
+          ]
+        },
+        {
+          "hash": "baa490181c036685bdd1eac831a618cc41c85318",
+          "author_name": "Song Shuai",
+          "author_email": "songshuaishuai@tinylab.org",
+          "date": "2023-09-07 18:33:04 +0800",
+          "subject": "riscv: kexec: Remove -fPIE for PURGATORY_CFLAGS",
+          "insertions": 4,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Song Shuai <songshuaishuai@tinylab.org>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Song Shuai <songshuaishuai@tinylab.org>"
+          ]
+        },
+        {
+          "hash": "ea05220abc6633140bc64d35a7724cb10bc91673",
+          "author_name": "Song Shuai",
+          "author_email": "songshuaishuai@tinylab.org",
+          "date": "2023-09-07 18:33:02 +0800",
+          "subject": "riscv: kexec: Cleanup riscv_kexec_relocate",
+          "insertions": 23,
+          "deletions": 29,
+          "signatures": [
+            "Signed-off-by: Song Shuai <songshuaishuai@tinylab.org>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Song Shuai <songshuaishuai@tinylab.org>"
+          ]
+        },
+        {
+          "hash": "96b05ed908e8d7d8e94293dedba0e95505c03d8f",
+          "author_name": "Kuan-Wei Chiu",
+          "author_email": "visitorckw@gmail.com",
+          "date": "2025-06-06 21:47:58 +0800",
+          "subject": "riscv: optimize gcd() performance on RISC-V without Zbb extension",
+          "insertions": 5,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Yu-Chun Lin <eleanor15x@gmail.com>",
+            "Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>",
+            "Signed-off-by: Andrew Morton <akpm@linux-foundation.org>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Kuan-Wei Chiu <visitorckw@gmail.com>"
+          ]
+        },
+        {
+          "hash": "88dd130d8509d44a613f3f1b2e7e528ccfd185d7",
+          "author_name": "Kuan-Wei Chiu",
+          "author_email": "visitorckw@gmail.com",
+          "date": "2025-06-06 21:47:57 +0800",
+          "subject": "riscv: optimize gcd() code size when CONFIG_RISCV_ISA_ZBB is disabled",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Yu-Chun Lin <eleanor15x@gmail.com>",
+            "Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>",
+            "Signed-off-by: Andrew Morton <akpm@linux-foundation.org>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Kuan-Wei Chiu <visitorckw@gmail.com>"
+          ]
+        },
+        {
+          "hash": "5f060eb5ccdbb6b28faa6e3d58f4ad0056b89071",
+          "author_name": "Kuan-Wei Chiu",
+          "author_email": "visitorckw@gmail.com",
+          "date": "2025-06-06 21:47:56 +0800",
+          "subject": "lib/math/gcd: use static key to select implementation at runtime",
+          "insertions": 18,
+          "deletions": 12,
+          "signatures": [
+            "Signed-off-by: Yu-Chun Lin <eleanor15x@gmail.com>",
+            "Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>",
+            "Signed-off-by: Andrew Morton <akpm@linux-foundation.org>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Kuan-Wei Chiu <visitorckw@gmail.com>"
+          ]
+        },
+        {
+          "hash": "a4132297e98655523f577fe67bf0f210f920a276",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2024-07-09 13:39:37 -0400",
+          "subject": "RISC-V: Use Zkr to seed KASLR base address",
+          "insertions": 199,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "3e7b0f385bd343f06837e8c9f5ac385a62a4f1af",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2024-07-09 13:39:36 -0400",
+          "subject": "RISC-V: pi: Add kernel/pi/pi.h",
+          "insertions": 20,
+          "deletions": 14,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "4eecfc5bf5db3d6a0d605b5249d89ad959512bef",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2024-07-09 13:39:35 -0400",
+          "subject": "RISC-V: lib: Add pi aliases for string functions",
+          "insertions": 4,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "1abb61679e1de08f8709355b224adbf4e2855e93",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2024-07-09 13:39:34 -0400",
+          "subject": "RISC-V: pi: Force hidden visibility for all symbol references",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Palmer Dabbelt <palmer@rivosinc.com>",
+            "Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "439c6f2ce0ab0d4e6c99d93dc7c48bbf9cb9a437",
+          "author_name": "Heinrich Schuchardt",
+          "author_email": "heinrich.schuchardt@canonical.com",
+          "date": "2026-10-15 00:42:39 +0200",
+          "subject": "KVM: riscv: selftest: add Zicclsm, Ziccamoa, Ziccif, Za64rs",
+          "insertions": 16,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>",
+            "Signed-off-by: Anup Patel <anup@brainfault.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Heinrich Schuchardt <heinrich.schuchardt@canonical.com>"
+          ]
+        },
+        {
+          "hash": "56bbefd801b2ac7018a9a06b15f1adfb60ee3ea2",
+          "author_name": "Heinrich Schuchardt",
+          "author_email": "heinrich.schuchardt@canonical.com",
+          "date": "2026-10-15 00:42:38 +0200",
+          "subject": "RISC-V: KVM: Allow Zicclsm, Ziccamoa, Ziccif, Za64rs in guest",
+          "insertions": 14,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>",
+            "Signed-off-by: Anup Patel <anup@brainfault.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Heinrich Schuchardt <heinrich.schuchardt@canonical.com>"
+          ]
+        },
+        {
+          "hash": "eb07f6780340090a999b761e6071bced87e6b96c",
+          "author_name": "Andrew Jones",
+          "author_email": "andrew.jones@oss.qualcomm.com",
+          "date": "2026-09-20 03:18:28 -0400",
+          "subject": "riscv: Add a getter for user PMLEN support",
+          "insertions": 16,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Andrew Jones <andrew.jones@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "b6601eddcda4b742cb25f8996a2b4ce0c9d21a37",
+          "author_name": "Qingwei Hu",
+          "author_email": "qingwei.hu@bytedance.com",
+          "date": "2026-09-20 03:18:24 -0400",
+          "subject": "riscv: Add Zic64b to cpufeature and hwprobe",
+          "insertions": 26,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Qingwei Hu <qingwei.hu@bytedance.com>",
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Qingwei Hu <qingwei.hu@bytedance.com>"
+          ]
+        },
+        {
+          "hash": "04e11deb97af96b42cb6f962a4f926622c5a2c45",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong.xu@oss.qualcomm.com",
+          "date": "2026-09-20 03:18:23 -0400",
+          "subject": "dt-bindings: riscv: Add Zic64b extension description",
+          "insertions": 22,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong.xu@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "6b58b298b89a6e2e044ef938d9042c43e4c78a30",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong.xu@oss.qualcomm.com",
+          "date": "2026-09-20 03:18:22 -0400",
+          "subject": "dt-bindings: riscv: Require block-size for Zicbom, Zicbop, and Zicboz",
+          "insertions": 32,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong.xu@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "bc8ccb6794e10103645f1af0ba49c1da71dd1550",
+          "author_name": "Andrew Jones",
+          "author_email": "andrew.jones@oss.qualcomm.com",
+          "date": "2026-09-20 03:18:21 -0400",
+          "subject": "riscv: Add B to hwcap and hwprobe",
+          "insertions": 16,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Andrew Jones <andrew.jones@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "7f8512c14ea8f930d43453d0c228423d7a85b066",
+          "author_name": "Jesse Taube",
+          "author_email": "jtaubepe@redhat.com",
+          "date": "2026-08-07 19:24:34 -0600",
+          "subject": "RISC-V: hwprobe: Use BIT macro to avoid warnings",
+          "insertions": 79,
+          "deletions": 78,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jtaubepe@redhat.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Jesse Taube <jtaubepe@redhat.com>"
+          ]
+        },
+        {
+          "hash": "9812b5df5157ecbd146107cbc03e6e242b98edf9",
+          "author_name": "Andrew Jones",
+          "author_email": "andrew.jones@oss.qualcomm.com",
+          "date": "2026-08-07 19:24:33 -0600",
+          "subject": "riscv: Add Ziccamoa, Ziccif, Ziccrse, and Za64rs to cpufeature and hwprobe",
+          "insertions": 30,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Andrew Jones <andrew.jones@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "9b7c97ed3d244306a0985759407974a83fccd54a",
+          "author_name": "Jesse Taube",
+          "author_email": "jesse@rivosinc.com",
+          "date": "2026-08-07 19:24:33 -0600",
+          "subject": "riscv: Add Zicclsm to cpufeature and hwprobe",
+          "insertions": 8,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Jesse Taube <jesse@rivosinc.com>",
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Jesse Taube <jesse@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "3000bf075a49b9a95cc29b9f42777cd6936a5409",
+          "author_name": "Charlie Jenkins",
+          "author_email": "charlie@rivosinc.com",
+          "date": "2026-08-07 19:24:33 -0600",
+          "subject": "riscv: Standardize extension capitalization",
+          "insertions": 69,
+          "deletions": 68,
+          "signatures": [
+            "Signed-off-by: Charlie Jenkins <thecharlesjenkins@gmail.com>",
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Charlie Jenkins <charlie@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "c14656474cc20ec4fdb5412b72433db2f43e4271",
+          "author_name": "Hui Wang",
+          "author_email": "hui.wang@canonical.com",
+          "date": "2026-04-30 12:53:50 +0800",
+          "subject": "riscv: cpufeature: Drop this_hwcap clear in T-Head vector workaround",
+          "insertions": 1,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Hui Wang <hui.wang@canonical.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Hui Wang <hui.wang@canonical.com>"
+          ]
+        },
+        {
+          "hash": "3247e4b00cb63fbdb44bed90ea647b84df89f98b",
+          "author_name": "Hui Wang",
+          "author_email": "hui.wang@canonical.com",
+          "date": "2026-05-06 21:21:52 +0800",
+          "subject": "riscv: cpufeature: Use pre-defined ISA ext macros to index isa2hwcap",
+          "insertions": 8,
+          "deletions": 8,
+          "signatures": [
+            "Signed-off-by: Hui Wang <hui.wang@canonical.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Hui Wang <hui.wang@canonical.com>"
+          ]
+        },
+        {
+          "hash": "43174d8e07725b3f93df094ba17e47d6a72a143f",
+          "author_name": "Conor Dooley",
+          "author_email": "conor.dooley@microchip.com",
+          "date": "2025-03-12 13:11:46 +0000",
+          "subject": "RISC-V: add f & d extension validation checks",
+          "insertions": 29,
+          "deletions": 2,
+          "signatures": [
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Alexandre Ghiti <alexghiti@rivosinc.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Conor Dooley <conor.dooley@microchip.com>"
+          ]
+        },
+        {
+          "hash": "e4f6f3e5954a32f32a7fc7ec1307edb8a6d3a8da",
+          "author_name": "Conor Dooley",
+          "author_email": "conor.dooley@microchip.com",
+          "date": "2025-03-12 13:11:45 +0000",
+          "subject": "RISC-V: add vector crypto extension validation checks",
+          "insertions": 33,
+          "deletions": 16,
+          "signatures": [
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Alexandre Ghiti <alexghiti@rivosinc.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Conor Dooley <conor.dooley@microchip.com>"
+          ]
+        },
+        {
+          "hash": "4b0a2c789bb281f80874be9de005e7236ee0bccf",
+          "author_name": "Conor Dooley",
+          "author_email": "conor.dooley@microchip.com",
+          "date": "2025-03-12 13:11:44 +0000",
+          "subject": "RISC-V: add vector extension validation checks",
+          "insertions": 43,
+          "deletions": 20,
+          "signatures": [
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Alexandre Ghiti <alexghiti@rivosinc.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Conor Dooley <conor.dooley@microchip.com>"
+          ]
+        },
+        {
+          "hash": "1d7ac1b9688b633f65808faa62089e6e5169e31f",
+          "author_name": "Guodong Xu",
+          "author_email": "docular.xu@gmail.com",
+          "date": "2026-07-01 08:52:16 -0400",
+          "subject": "riscv: hwprobe.rst: Document EXT_ZICFISS and EXT_ZICFILP",
+          "insertions": 10,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <docular.xu@gmail.com>"
+          ]
+        },
+        {
+          "hash": "7fa2ef388af84ff5741ab0d15322a6c22e50929f",
+          "author_name": "Nam Cao",
+          "author_email": "namcao@linutronix.de",
+          "date": "2024-09-25 16:25:32 +0200",
+          "subject": "Documentation: riscv: Fix typo MIMPLID -> MIMPID",
+          "insertions": 1,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Nam Cao <namcao@linutronix.de>",
+            "Signed-off-by: Alexandre Ghiti <alexghiti@rivosinc.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Nam Cao <namcao@linutronix.de>"
+          ]
+        },
+        {
+          "hash": "7ec889e42773eb47f950c58d3e51883a4ba7fcd3",
+          "author_name": "Andrew Jones",
+          "author_email": "andrew.jones@oss.qualcomm.com",
+          "date": "2026-07-01 08:52:15 -0400",
+          "subject": "riscv: hwprobe.rst: Make indentation consistent",
+          "insertions": 92,
+          "deletions": 92,
+          "signatures": [
+            "Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>",
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Andrew Jones <andrew.jones@oss.qualcomm.com>"
+          ]
+        },
+        {
+          "hash": "e3b58125e87fdf842613a3befb277ad792a3a42d",
+          "author_name": "Gao Rui",
+          "author_email": "gao.rui@zte.com.cn",
+          "date": "2026-10-27 15:11:18 +0800",
+          "subject": "riscv: hwprobe.rst: remove duplicated CPUPERF_0 description",
+          "insertions": 24,
+          "deletions": 26,
+          "signatures": [
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Gao Rui <gao.rui@zte.com.cn>"
+          ]
+        },
+        {
+          "hash": "29a2998fe5ddb0bbb8a1f016c3669ba5417c9fbd",
+          "author_name": "Guodong Xu",
+          "author_email": "docular.xu@gmail.com",
+          "date": "2026-07-01 08:52:14 -0400",
+          "subject": "dt-bindings: riscv: sort multi-letter Z extensions alphanumerically",
+          "insertions": 92,
+          "deletions": 92,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <docular.xu@gmail.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <docular.xu@gmail.com>"
+          ]
+        },
+        {
+          "hash": "5dbdabb013124f398403cdd7a1b1d20fd52c6aa5",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-25 09:36:06 +0800",
+          "subject": "dt-bindings: riscv: Add Supm extension description",
+          "insertions": 27,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "211c0bc1c494af802a1e7601e58f4e24829d7814",
+          "author_name": "Rob Herring (Arm)",
+          "author_email": "robh@kernel.org",
+          "date": "2026-01-05 15:29:09 -0600",
+          "subject": "dt-bindings: riscv: extensions: Drop unnecessary select schema",
+          "insertions": 0,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Rob Herring (Arm) <robh@kernel.org>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Rob Herring (Arm) <robh@kernel.org>"
+          ]
+        },
+        {
+          "hash": "3e7ef29cb944a4652d58685797c67039f0067c36",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-10 13:18:21 +0800",
+          "subject": "dt-bindings: riscv: Add Sha and its comprised extensions",
+          "insertions": 57,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "2b4c2e462e90d5e1b2167a4b116be3d773f6fc41",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-10 13:18:20 +0800",
+          "subject": "dt-bindings: riscv: Add Ssccptr, Sscounterenw, Sstvala, Sstvecd, Ssu64xl",
+          "insertions": 32,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "8378cc7bd338df8d0e50e0730fe28087399140f6",
+          "author_name": "Yong-Xuan Wang",
+          "author_email": "yongxuan.wang@sifive.com",
+          "date": "2024-07-26 16:49:27 +0800",
+          "subject": "dt-bindings: riscv: Add Svade and Svadu Entries",
+          "insertions": 28,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Yong-Xuan Wang <yongxuan.wang@sifive.com>",
+            "Signed-off-by: Anup Patel <anup@brainfault.org>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Yong-Xuan Wang <yongxuan.wang@sifive.com>"
+          ]
+        },
+        {
+          "hash": "8c5fa251631a0124b4bb9724db381da20f3a03a4",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-10 13:18:19 +0800",
+          "subject": "dt-bindings: riscv: Add descriptions for Za64rs, Ziccamoa, Ziccif, and Zicclsm",
+          "insertions": 49,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "78ee704f4ccf596f02e317d1fadc29ecc04cc468",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2026-01-10 13:18:18 +0800",
+          "subject": "dt-bindings: riscv: Add B ISA extension description",
+          "insertions": 31,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "561d77ecb34ab53807d1ed51819c80b9ca6a1f8a",
+          "author_name": "Guodong Xu",
+          "author_email": "guodong@riscstar.com",
+          "date": "2025-12-25 14:24:20 +0800",
+          "subject": "dt-bindings: riscv: update ratified version of h, svinval, svnapot, svpbmt",
+          "insertions": 11,
+          "deletions": 8,
+          "signatures": [
+            "Signed-off-by: Guodong Xu <guodong@riscstar.com>",
+            "Signed-off-by: Conor Dooley <conor.dooley@microchip.com>",
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Guodong Xu <guodong@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "64fa6996c8633cc237d82aeb1f3ef59527f875e1",
+          "author_name": "Gao Rui",
+          "author_email": "gao.rui@zte.com.cn",
+          "date": "2026-12-11 20:15:14 +0800",
+          "subject": "dt-bindings: riscv: Reorder Ziccrse to match upstream extension ordering",
+          "insertions": 6,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Gao Rui <gao.rui@zte.com.cn>"
+          ]
+        },
+        {
+          "hash": "d4eac5cf6556388c4b064e31f1814e908ecc3d0e",
+          "author_name": "Gao Rui",
+          "author_email": "gao.rui@zte.com.cn",
+          "date": "2026-10-27 10:17:32 +0800",
+          "subject": "dt-bindings: riscv: Drop duplicate Zacas description",
+          "insertions": 3,
+          "deletions": 8,
+          "signatures": [
+            "Signed-off-by: Gao Rui <gao.rui@zte.com.cn>",
+            "Gao Rui <gao.rui@zte.com.cn>"
           ]
         },
         {
@@ -46647,10 +47859,10 @@
       "deletions": 25820,
       "commits": [
         {
-          "hash": "880c18c2b22c408b3deb46ae95dcd9bc307a12cd",
+          "hash": "54f260cb5914bd7d6dc40da443b036b61c0e2ddd",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-12-19 20:47:39 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -46662,10 +47874,10 @@
           ]
         },
         {
-          "hash": "c96e59bb123c00a1acb04f89434e7a79c4f207fd",
+          "hash": "fcb45d32901fa46df3a0edb164920a7369ffb226",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-19 20:47:39 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -46678,10 +47890,10 @@
           ]
         },
         {
-          "hash": "05802d3d636d0e39ca628c4317c580de3a0e24d6",
+          "hash": "d16a6661e9e21d15f17b4bc5c2474b45a5fe3ca5",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-19 20:47:38 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -57200,10 +58412,10 @@
       "deletions": 64949,
       "commits": [
         {
-          "hash": "c96e59bb123c00a1acb04f89434e7a79c4f207fd",
+          "hash": "fcb45d32901fa46df3a0edb164920a7369ffb226",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-19 20:47:39 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -57216,10 +58428,10 @@
           ]
         },
         {
-          "hash": "05802d3d636d0e39ca628c4317c580de3a0e24d6",
+          "hash": "d16a6661e9e21d15f17b4bc5c2474b45a5fe3ca5",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-19 20:47:38 +0800",
+          "date": "2026-12-21 00:07:23 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -67629,8 +68841,8 @@
       ]
     }
   },
-  "generated_at": "2026-12-19 20:46:42",
+  "generated_at": "2026-12-21 00:06:29",
   "main_branch": "rvck-6.6",
-  "main_commit": "86ff7b55",
+  "main_commit": "4b82f0e0",
   "start_tag": "v6.6.163"
 }

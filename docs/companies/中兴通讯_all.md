@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 598</li>
-<li><strong>统计时间</strong>: 2026-12-19 20:46:42</li>
+<li><strong>贡献提交数</strong>: 638</li>
+<li><strong>统计时间</strong>: 2026-12-21 00:06:29</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,9 +18,49 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [cac50a96](https://github.com/RVCK-Project/rvck/commit/cac50a9609b6e2e115bcd756fd6a2ac12ceb0dd5) | 2026-12-19 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
-| [01e8745a](https://github.com/RVCK-Project/rvck/commit/01e8745aeed4315426b5e71290816af716224f44) | 2026-12-19 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
-| [2f604b06](https://github.com/RVCK-Project/rvck/commit/2f604b06dec7876cd8fc8dd125c2d5c9c3f78112) | 2026-12-19 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [f2a3ead2](https://github.com/RVCK-Project/rvck/commit/f2a3ead29e995f518cddb59ae625484a1ef214be) | 2026-12-21 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
+| [b42063c8](https://github.com/RVCK-Project/rvck/commit/b42063c8fb3d0275df55ef607e702cd29bd3416d) | 2026-12-21 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
+| [2621529e](https://github.com/RVCK-Project/rvck/commit/2621529e6812031858fc2b3a3a5e936e0d9b9834) | 2026-12-21 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [baa49018](https://github.com/RVCK-Project/rvck/commit/baa490181c036685bdd1eac831a618cc41c85318) | 2023-09-07 | Song Shuai | riscv: kexec: Remove -fPIE for PURGATORY_CFLAGS |
+| [ea05220a](https://github.com/RVCK-Project/rvck/commit/ea05220abc6633140bc64d35a7724cb10bc91673) | 2023-09-07 | Song Shuai | riscv: kexec: Cleanup riscv_kexec_relocate |
+| [96b05ed9](https://github.com/RVCK-Project/rvck/commit/96b05ed908e8d7d8e94293dedba0e95505c03d8f) | 2025-06-06 | Kuan-Wei Chiu | riscv: optimize gcd() performance on RISC-V without Zbb extension |
+| [88dd130d](https://github.com/RVCK-Project/rvck/commit/88dd130d8509d44a613f3f1b2e7e528ccfd185d7) | 2025-06-06 | Kuan-Wei Chiu | riscv: optimize gcd() code size when CONFIG_RISCV_ISA_ZBB is disabled |
+| [5f060eb5](https://github.com/RVCK-Project/rvck/commit/5f060eb5ccdbb6b28faa6e3d58f4ad0056b89071) | 2025-06-06 | Kuan-Wei Chiu | lib/math/gcd: use static key to select implementation at runtime |
+| [a4132297](https://github.com/RVCK-Project/rvck/commit/a4132297e98655523f577fe67bf0f210f920a276) | 2024-07-09 | Jesse Taube | RISC-V: Use Zkr to seed KASLR base address |
+| [3e7b0f38](https://github.com/RVCK-Project/rvck/commit/3e7b0f385bd343f06837e8c9f5ac385a62a4f1af) | 2024-07-09 | Jesse Taube | RISC-V: pi: Add kernel/pi/pi.h |
+| [4eecfc5b](https://github.com/RVCK-Project/rvck/commit/4eecfc5bf5db3d6a0d605b5249d89ad959512bef) | 2024-07-09 | Jesse Taube | RISC-V: lib: Add pi aliases for string functions |
+| [1abb6167](https://github.com/RVCK-Project/rvck/commit/1abb61679e1de08f8709355b224adbf4e2855e93) | 2024-07-09 | Jesse Taube | RISC-V: pi: Force hidden visibility for all symbol references |
+| [439c6f2c](https://github.com/RVCK-Project/rvck/commit/439c6f2ce0ab0d4e6c99d93dc7c48bbf9cb9a437) | 2026-10-15 | Heinrich Schuchardt | KVM: riscv: selftest: add Zicclsm, Ziccamoa, Ziccif, Za64rs |
+| [56bbefd8](https://github.com/RVCK-Project/rvck/commit/56bbefd801b2ac7018a9a06b15f1adfb60ee3ea2) | 2026-10-15 | Heinrich Schuchardt | RISC-V: KVM: Allow Zicclsm, Ziccamoa, Ziccif, Za64rs in guest |
+| [eb07f678](https://github.com/RVCK-Project/rvck/commit/eb07f6780340090a999b761e6071bced87e6b96c) | 2026-09-20 | Andrew Jones | riscv: Add a getter for user PMLEN support |
+| [b6601edd](https://github.com/RVCK-Project/rvck/commit/b6601eddcda4b742cb25f8996a2b4ce0c9d21a37) | 2026-09-20 | Qingwei Hu | riscv: Add Zic64b to cpufeature and hwprobe |
+| [04e11deb](https://github.com/RVCK-Project/rvck/commit/04e11deb97af96b42cb6f962a4f926622c5a2c45) | 2026-09-20 | Guodong Xu | dt-bindings: riscv: Add Zic64b extension description |
+| [6b58b298](https://github.com/RVCK-Project/rvck/commit/6b58b298b89a6e2e044ef938d9042c43e4c78a30) | 2026-09-20 | Guodong Xu | dt-bindings: riscv: Require block-size for Zicbom, Zicbop, and Zicboz |
+| [bc8ccb67](https://github.com/RVCK-Project/rvck/commit/bc8ccb6794e10103645f1af0ba49c1da71dd1550) | 2026-09-20 | Andrew Jones | riscv: Add B to hwcap and hwprobe |
+| [7f8512c1](https://github.com/RVCK-Project/rvck/commit/7f8512c14ea8f930d43453d0c228423d7a85b066) | 2026-08-07 | Jesse Taube | RISC-V: hwprobe: Use BIT macro to avoid warnings |
+| [9812b5df](https://github.com/RVCK-Project/rvck/commit/9812b5df5157ecbd146107cbc03e6e242b98edf9) | 2026-08-07 | Andrew Jones | riscv: Add Ziccamoa, Ziccif, Ziccrse, and Za64rs to cpufeature and hwprobe |
+| [9b7c97ed](https://github.com/RVCK-Project/rvck/commit/9b7c97ed3d244306a0985759407974a83fccd54a) | 2026-08-07 | Jesse Taube | riscv: Add Zicclsm to cpufeature and hwprobe |
+| [3000bf07](https://github.com/RVCK-Project/rvck/commit/3000bf075a49b9a95cc29b9f42777cd6936a5409) | 2026-08-07 | Charlie Jenkins | riscv: Standardize extension capitalization |
+| [c1465647](https://github.com/RVCK-Project/rvck/commit/c14656474cc20ec4fdb5412b72433db2f43e4271) | 2026-04-30 | Hui Wang | riscv: cpufeature: Drop this_hwcap clear in T-Head vector workaround |
+| [3247e4b0](https://github.com/RVCK-Project/rvck/commit/3247e4b00cb63fbdb44bed90ea647b84df89f98b) | 2026-05-06 | Hui Wang | riscv: cpufeature: Use pre-defined ISA ext macros to index isa2hwcap |
+| [43174d8e](https://github.com/RVCK-Project/rvck/commit/43174d8e07725b3f93df094ba17e47d6a72a143f) | 2025-03-12 | Conor Dooley | RISC-V: add f & d extension validation checks |
+| [e4f6f3e5](https://github.com/RVCK-Project/rvck/commit/e4f6f3e5954a32f32a7fc7ec1307edb8a6d3a8da) | 2025-03-12 | Conor Dooley | RISC-V: add vector crypto extension validation checks |
+| [4b0a2c78](https://github.com/RVCK-Project/rvck/commit/4b0a2c789bb281f80874be9de005e7236ee0bccf) | 2025-03-12 | Conor Dooley | RISC-V: add vector extension validation checks |
+| [1d7ac1b9](https://github.com/RVCK-Project/rvck/commit/1d7ac1b9688b633f65808faa62089e6e5169e31f) | 2026-07-01 | Guodong Xu | riscv: hwprobe.rst: Document EXT_ZICFISS and EXT_ZICFILP |
+| [7fa2ef38](https://github.com/RVCK-Project/rvck/commit/7fa2ef388af84ff5741ab0d15322a6c22e50929f) | 2024-09-25 | Nam Cao | Documentation: riscv: Fix typo MIMPLID -\> MIMPID |
+| [7ec889e4](https://github.com/RVCK-Project/rvck/commit/7ec889e42773eb47f950c58d3e51883a4ba7fcd3) | 2026-07-01 | Andrew Jones | riscv: hwprobe.rst: Make indentation consistent |
+| [e3b58125](https://github.com/RVCK-Project/rvck/commit/e3b58125e87fdf842613a3befb277ad792a3a42d) | 2026-10-27 | Gao Rui | riscv: hwprobe.rst: remove duplicated CPUPERF_0 description |
+| [29a2998f](https://github.com/RVCK-Project/rvck/commit/29a2998fe5ddb0bbb8a1f016c3669ba5417c9fbd) | 2026-07-01 | Guodong Xu | dt-bindings: riscv: sort multi-letter Z extensions alphanumerically |
+| [5dbdabb0](https://github.com/RVCK-Project/rvck/commit/5dbdabb013124f398403cdd7a1b1d20fd52c6aa5) | 2026-01-25 | Guodong Xu | dt-bindings: riscv: Add Supm extension description |
+| [211c0bc1](https://github.com/RVCK-Project/rvck/commit/211c0bc1c494af802a1e7601e58f4e24829d7814) | 2026-01-05 | Rob Herring (Arm) | dt-bindings: riscv: extensions: Drop unnecessary select schema |
+| [3e7ef29c](https://github.com/RVCK-Project/rvck/commit/3e7ef29cb944a4652d58685797c67039f0067c36) | 2026-01-10 | Guodong Xu | dt-bindings: riscv: Add Sha and its comprised extensions |
+| [2b4c2e46](https://github.com/RVCK-Project/rvck/commit/2b4c2e462e90d5e1b2167a4b116be3d773f6fc41) | 2026-01-10 | Guodong Xu | dt-bindings: riscv: Add Ssccptr, Sscounterenw, Sstvala, Sstvecd, Ssu64xl |
+| [8378cc7b](https://github.com/RVCK-Project/rvck/commit/8378cc7bd338df8d0e50e0730fe28087399140f6) | 2024-07-26 | Yong-Xuan Wang | dt-bindings: riscv: Add Svade and Svadu Entries |
+| [8c5fa251](https://github.com/RVCK-Project/rvck/commit/8c5fa251631a0124b4bb9724db381da20f3a03a4) | 2026-01-10 | Guodong Xu | dt-bindings: riscv: Add descriptions for Za64rs, Ziccamoa, Ziccif, and Zicclsm |
+| [78ee704f](https://github.com/RVCK-Project/rvck/commit/78ee704f4ccf596f02e317d1fadc29ecc04cc468) | 2026-01-10 | Guodong Xu | dt-bindings: riscv: Add B ISA extension description |
+| [561d77ec](https://github.com/RVCK-Project/rvck/commit/561d77ecb34ab53807d1ed51819c80b9ca6a1f8a) | 2025-12-25 | Guodong Xu | dt-bindings: riscv: update ratified version of h, svinval, svnapot, svpbmt |
+| [64fa6996](https://github.com/RVCK-Project/rvck/commit/64fa6996c8633cc237d82aeb1f3ef59527f875e1) | 2026-12-11 | Gao Rui | dt-bindings: riscv: Reorder Ziccrse to match upstream extension ordering |
+| [d4eac5cf](https://github.com/RVCK-Project/rvck/commit/d4eac5cf6556388c4b064e31f1814e908ecc3d0e) | 2026-10-27 | Gao Rui | dt-bindings: riscv: Drop duplicate Zacas description |
 | [20e1e365](https://github.com/RVCK-Project/rvck/commit/20e1e365c8a7574e56d04fdd321a5425e8fa43be) | 2026-08-26 | Zongmin Zhou | riscv: ptrace: Zero-initialize regset buffers before copyin |
 | [858a6a49](https://github.com/RVCK-Project/rvck/commit/858a6a496d3d01aa070b6b7047d5cf0f75f817de) | 2026-11-13 | Lv Yating | riscv: Add LeapRise Technology to the vendor list |
 | [e33b8b66](https://github.com/RVCK-Project/rvck/commit/e33b8b66e0e0fa07f4d51154fbf263b4aa7ec24f) | 2026-08-07 | Atish Patra | dt-bindings: riscv: add Counter delegation ISA extensions description |
@@ -618,7 +658,7 @@
 | [9484507d](https://github.com/RVCK-Project/rvck/commit/9484507d345adbd27e71197ef77cd689044ef09f) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for Svadu FWFT features |
 ---
 
-**共 598 条提交（显示全部）**
+**共 638 条提交（显示全部）**
 
 [分页显示](中兴通讯.md) | [纯文本视图](中兴通讯_commits.txt)
 ## 🔙 返回
@@ -627,5 +667,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-19 20:46:42*
-*数据来源: 主分支 rvck-6.6@86ff7b55*
+*本页面最后更新于 2026-12-21 00:06:29*
+*数据来源: 主分支 rvck-6.6@4b82f0e0*

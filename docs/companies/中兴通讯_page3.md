@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 598</li>
-<li><strong>统计时间</strong>: 2026-12-19 20:46:42</li>
+<li><strong>贡献提交数</strong>: 638</li>
+<li><strong>统计时间</strong>: 2026-12-21 00:06:29</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,6 +18,46 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [d7795859](https://github.com/RVCK-Project/rvck/commit/d77958596781a0660b9a3153e6f04e616346bad4) | 2025-12-30 | hu.yuye | Revert "mango pci hack:broadcast when no MSI source known" |
+| [925bfbe2](https://github.com/RVCK-Project/rvck/commit/925bfbe2c3b2ad1e537490227b1c9f4898589473) | 2025-12-22 | Clément Léger | riscv: uaccess: do not do misaligned accesses in get/put_user() |
+| [2dfd4ae3](https://github.com/RVCK-Project/rvck/commit/2dfd4ae31b0f0adfb4967813ae86e9b0522b2d63) | 2025-12-22 | Alexandre Ghiti | riscv: make unsafe user copy routines use existing assembly routines |
+| [e73a2ff8](https://github.com/RVCK-Project/rvck/commit/e73a2ff8c207b8ac1922576217138925d4de713c) | 2025-12-22 | Jisheng Zhang | riscv: uaccess: use 'asm_goto_output' for get_user() |
+| [93d6d899](https://github.com/RVCK-Project/rvck/commit/93d6d899bc7be0fc949da453aa972f26898c861e) | 2025-12-22 | Jisheng Zhang | riscv: uaccess: use 'asm goto' for put_user() |
+| [c61c3f07](https://github.com/RVCK-Project/rvck/commit/c61c3f07d4807cdba5a5e9c8873e6b9745fce176) | 2025-12-22 | Jisheng Zhang | riscv: uaccess: use input constraints for ptr of __put_user() |
+| [18cc3fe4](https://github.com/RVCK-Project/rvck/commit/18cc3fe4cdbf5584224fa845da49f5dedcdb6d4d) | 2025-12-22 | Jisheng Zhang | riscv: implement user_access_begin() and families |
+| [49707f3f](https://github.com/RVCK-Project/rvck/commit/49707f3fb64d3a1b767a247bef52e582292cce33) | 2011-12-08 | Tejun Heo | Revert "mm: Modify __find_max_addr for memory hole" |
+| [401e488b](https://github.com/RVCK-Project/rvck/commit/401e488bec5c23751f26245ac938198746347f09) | 2021-12-06 | Alexandre Ghiti | Revert "riscv: mm: Clear compilation warning about last_cpupid" |
+| [ae0540ab](https://github.com/RVCK-Project/rvck/commit/ae0540abc9c4ce5d62cd4312cbc76cbffa5eb966) | 2025-11-12 | shenlin | perf vendor events riscv: add lrw core JSON file with metric support |
+| [46d6c56a](https://github.com/RVCK-Project/rvck/commit/46d6c56ac961b11d28e936e12944eb1f3f77d522) | 2025-11-11 | Fei Liu | i2c: Add driver for the LRW I2C |
+| [7e12b58c](https://github.com/RVCK-Project/rvck/commit/7e12b58c14fbe36ecfc943f2d62abb5ea34beef9) | 2025-09-29 | Fei Liu | dt-bindings: i2c: Add binding for LRW I2C |
+| [dbd21722](https://github.com/RVCK-Project/rvck/commit/dbd21722184d2aa3611e8fa98d762b44514e914c) | 2025-11-12 | Jie Feng | drivers/perf: add LRW DDR PMU support |
+| [4879ccad](https://github.com/RVCK-Project/rvck/commit/4879ccad9d80d63a089ecbec2ce069601a5822f8) | 2025-09-04 | Wenhong Liu | serial: Add driver for the LRW UART |
+| [304b88fc](https://github.com/RVCK-Project/rvck/commit/304b88fc09eac03478286e8afebdd7aa79343699) | 2025-09-04 | Wenhong Liu | dt-bindings: serial: Add binding for LRW UART |
+| [90a8b238](https://github.com/RVCK-Project/rvck/commit/90a8b238315adab770fc5372ed1e324122a431f6) | 2025-10-16 | Wenhong Liu | riscv: defconfig: remove CONFIG_CMDLINE and CONFIG_CMDLINE_EXTEND as mainline do... |
+| [ac404110](https://github.com/RVCK-Project/rvck/commit/ac40411059eff7ba466bfa2e7eb942047ced42d5) | 2025-08-27 | Himanshu Chauhan | riscv: Enable APEI and NMI safe cmpxchg options required for RAS |
+| [2ebf5195](https://github.com/RVCK-Project/rvck/commit/2ebf5195dc55e037118b0e20e4d0b1ca17f543cb) | 2025-08-27 | Himanshu Chauhan | riscv: Add config option to enable APEI SSE handler |
+| [dd213a73](https://github.com/RVCK-Project/rvck/commit/dd213a736804620efb3e5267804a74283236b88d) | 2025-08-27 | Himanshu Chauhan | riscv: Introduce HEST SSE notification handlers |
+| [09052466](https://github.com/RVCK-Project/rvck/commit/090524663eddea4a01a21e2c1d106df523bb6e6b) | 2025-08-27 | Himanshu Chauhan | riscv: Add RISC-V entries in processor type and ISA strings |
+| [bf0e3022](https://github.com/RVCK-Project/rvck/commit/bf0e30229fc014307d4c3cbaf1ccc99febf8f16c) | 2025-08-27 | Himanshu Chauhan | riscv: Add functions to register ghes having SSE notification |
+| [9cd40b3b](https://github.com/RVCK-Project/rvck/commit/9cd40b3bf3111b25328be3ec53f8e004fde29c1c) | 2025-08-27 | Himanshu Chauhan | riscv: conditionally compile GHES NMI spool function |
+| [93b5a440](https://github.com/RVCK-Project/rvck/commit/93b5a440afdc2c1c9c13f262ae4551330b79314e) | 2025-08-27 | Himanshu Chauhan | riscv: Add fixmap indices for GHES IRQ and SSE contexts |
+| [f2605e45](https://github.com/RVCK-Project/rvck/commit/f2605e451abfc7297692bf18e3539d07093f69e7) | 2025-08-27 | Himanshu Chauhan | acpi: Introduce SSE in HEST notification types |
+| [242bc2c0](https://github.com/RVCK-Project/rvck/commit/242bc2c03152a19fb17553be62335242febd4866) | 2025-08-27 | Himanshu Chauhan | riscv: Define arch_apei_get_mem_attribute for RISC-V |
+| [2a2bfb40](https://github.com/RVCK-Project/rvck/commit/2a2bfb40f3680f6cb9881f34ca8ee640f86caa91) | 2025-08-27 | Himanshu Chauhan | riscv: Define ioremap_cache for RISC-V |
+| [0d39c1c2](https://github.com/RVCK-Project/rvck/commit/0d39c1c2deb105d36713369b4a0ed611368ee9aa) | 2025-08-27 | Clément Léger | selftests/riscv: add SSE test module |
+| [76a54bef](https://github.com/RVCK-Project/rvck/commit/76a54bef24ea4364200d2e402dc229000d313c28) | 2025-08-27 | Clément Léger | perf: RISC-V: add support for SSE event |
+| [3416b71e](https://github.com/RVCK-Project/rvck/commit/3416b71e1db397fa75117ab727ad4e488d0367a9) | 2025-08-27 | Clément Léger | drivers: firmware: add riscv SSE support |
+| [1f54fc81](https://github.com/RVCK-Project/rvck/commit/1f54fc81b0173476a51734346fdc162da4c81ad7) | 2025-08-27 | Clément Léger | riscv: add support for SBI Supervisor Software Events extension |
+| [25e1d145](https://github.com/RVCK-Project/rvck/commit/25e1d14591ce5509ffcb3436a959f00c2afdf8ec) | 2025-08-08 | Clément Léger | riscv: add SBI SSE extension definitions |
+| [ae39883a](https://github.com/RVCK-Project/rvck/commit/ae39883aa421f1ee04e62827825c43b63c7cc82a) | 2025-10-14 | Sunil V L | iommu/riscv: Add ACPI support |
+| [5329fabd](https://github.com/RVCK-Project/rvck/commit/5329fabdb124516057651846fe689ee6582b4475) | 2025-10-14 | Sunil V L | ACPI: scan: Add support for RISC-V in acpi_iommu_configure_id() |
+| [11884da3](https://github.com/RVCK-Project/rvck/commit/11884da3e8d3c937ac14bf3617a3d4e84058f01b) | 2025-10-14 | Sunil V L | ACPI: RISC-V: Add support for RIMT |
+| [7eb3b371](https://github.com/RVCK-Project/rvck/commit/7eb3b3715d2f68c15954f3d6a2a5ac4b3872fd29) | 2025-10-13 | Sunil V L | ACPICA: actbl2: Add definitions for RIMT |
+| [ccdf6e53](https://github.com/RVCK-Project/rvck/commit/ccdf6e53d119f8123372818dd6c15bcae7db3ffe) | 2025-09-20 | shenlin | perf vendor events riscv: add lrw core JSON file |
+| [76391330](https://github.com/RVCK-Project/rvck/commit/763913304d8b948a81084a639f51edb7155321c8) | 2025-04-21 | Guo Ren | riscv: xchg: Prefetch the destination word for sc.w |
+| [9d9e7dc4](https://github.com/RVCK-Project/rvck/commit/9d9e7dc4086f97c60fd95b8e8a6f064ca5c37a56) | 2025-04-21 | Guo Ren | riscv: Add ARCH_HAS_PREFETCH[W] support with Zicbop |
+| [5aec4942](https://github.com/RVCK-Project/rvck/commit/5aec49423bc78404fe0c0efe9786d5df735d5739) | 2025-04-21 | Alexandre Ghiti | riscv: Add support for Zicbop |
+| [33bc62a4](https://github.com/RVCK-Project/rvck/commit/33bc62a4f6c1fa9cd6e54ca011c3e7ff52073717) | 2025-04-21 | Alexandre Ghiti | riscv: Introduce Zicbop instructions |
 | [89e1c17a](https://github.com/RVCK-Project/rvck/commit/89e1c17a4ac2ab877eb382627ff826964eff9090) | 2025-02-26 | Yunhui Cui | RISC-V: Enable cbo.clean/flush in usermode |
 | [7be0a631](https://github.com/RVCK-Project/rvck/commit/7be0a6315874275ba7b1ba3e1c12db75bc3ca543) | 2024-08-14 | Samuel Holland | riscv: Add support for per-thread envcfg CSR values |
 | [8da273bb](https://github.com/RVCK-Project/rvck/commit/8da273bbea332740d445186b0d134529127bf0e0) | 2024-06-19 | Clément Léger | RISC-V: KVM: Allow Zaamo/Zalrsc extensions for Guest/VM |
@@ -178,49 +218,11 @@
 | [062ee0a6](https://github.com/RVCK-Project/rvck/commit/062ee0a67d8f631dbab2d56fc3a8c609110a7cba) | 2023-09-13 | Jason Gunthorpe | iommu: Add IOMMU_DOMAIN_PLATFORM |
 | [3befa927](https://github.com/RVCK-Project/rvck/commit/3befa92714fe80a9cb5521158917af716047829c) | 2023-09-13 | Jason Gunthorpe | iommu: Add iommu_ops-\>identity_domain |
 | [9f6a5e6c](https://github.com/RVCK-Project/rvck/commit/9f6a5e6ca51f33d47079ce6852e6aac41cdf38f4) | 2025-07-29 | gaorui | Revert "iommu: Handle race with default domain setup" |
-| [4dbabe73](https://github.com/RVCK-Project/rvck/commit/4dbabe73fd34e5459a49030dcbfce532bd24617b) | 2024-04-09 | Baoquan He | kexec: fix the unexpected kexec_dprintk() macro |
-| [9074ec58](https://github.com/RVCK-Project/rvck/commit/9074ec5864674a6887a285e5f16f6f93e2a4bfb7) | 2024-07-30 | Sunil V L | kexec_file, parisc: print out debugging message if required |
-| [7a71237f](https://github.com/RVCK-Project/rvck/commit/7a71237fa1aea63dba22e9ab797cb7bd5ace58e0) | 2023-12-13 | Baoquan He | kexec_file, power: print out debugging message if required |
-| [fac3f3f9](https://github.com/RVCK-Project/rvck/commit/fac3f3f992bd968392126edbb8810e2cdfaf8cc2) | 2023-12-13 | Baoquan He | kexec_file, riscv: print out debugging message if required |
-| [289e94dd](https://github.com/RVCK-Project/rvck/commit/289e94dd424281f65fe6a6c91d53b6cbcac20d62) | 2023-12-13 | Baoquan He | kexec_file, arm64: print out debugging message if required |
-| [b8508c7e](https://github.com/RVCK-Project/rvck/commit/b8508c7e33a4956314f01f097671908838b116f9) | 2023-12-13 | Baoquan He | kexec_file, x86: print out debugging message if required |
-| [4db2f931](https://github.com/RVCK-Project/rvck/commit/4db2f9316f4862e43ce6dfa90d540536441053cc) | 2023-12-13 | Baoquan He | kexec_file: print out debugging message if required |
-| [f71d92df](https://github.com/RVCK-Project/rvck/commit/f71d92df4318d115ef11b35041bcd5906579dbbb) | 2023-12-13 | Baoquan He | kexec_file: add kexec_file flag to control debug printing |
-| [4228c2d7](https://github.com/RVCK-Project/rvck/commit/4228c2d7f8c0706fe09c9acd3a6d73cc2ebe82f5) | 2025-04-03 | Radim Krčmář | KVM: RISC-V: reset smstateen CSRs |
-| [46cfb4e5](https://github.com/RVCK-Project/rvck/commit/46cfb4e51d332a53c196cc5afb84ea3ace1a1d8e) | 2023-12-24 | Anup Patel | RISC-V: KVM: Fix indentation in kvm_riscv_vcpu_set_reg_csr() |
-| [69de41eb](https://github.com/RVCK-Project/rvck/commit/69de41ebbb5dfabe46fed545628ed3d0e60a82ec) | 2023-09-13 | Mayuresh Chitale | RISCV: KVM: Add sstateen0 to ONE_REG |
-| [168f4107](https://github.com/RVCK-Project/rvck/commit/168f41073fd2521272ebc179464d06352720421d) | 2023-09-13 | Mayuresh Chitale | RISCV: KVM: Add sstateen0 context save/restore |
-| [60c4e32d](https://github.com/RVCK-Project/rvck/commit/60c4e32d0ca1438a94dfd9c74590f3a66c7ee1ea) | 2023-09-13 | Mayuresh Chitale | RISCV: KVM: Add senvcfg context save/restore |
-| [e096291f](https://github.com/RVCK-Project/rvck/commit/e096291fd4b35f7ed150c89be61dd6c59fe94d51) | 2023-09-13 | Mayuresh Chitale | RISC-V: KVM: Enable Smstateen accesses |
-| [c193c38e](https://github.com/RVCK-Project/rvck/commit/c193c38e1cb10b43d814c312ff2fea0d9d8479cf) | 2024-07-30 | Sunil V L | serial: 8250_platform: Enable generic 16550A platform devices |
-| [4a0a6a6a](https://github.com/RVCK-Project/rvck/commit/4a0a6a6a3e771193f7b730d38dc41e9f3604c6c3) | 2025-04-09 | Song Shuai | riscv: kexec_file: Support loading Image binary file |
-| [dc1a9443](https://github.com/RVCK-Project/rvck/commit/dc1a94435490d170a0c2f610af214c4218f67a41) | 2025-07-25 | gaorui | riscv: kexec_file: Split the loading of kernel and others |
-| [38feea45](https://github.com/RVCK-Project/rvck/commit/38feea45edead7c8be2974bf1198e5abbe8772cb) | 2025-07-25 | gaorui | Revert "riscv: kexec: Add image loader for kexec file" |
-| [86773eb6](https://github.com/RVCK-Project/rvck/commit/86773eb6cd3ce94096acd11e4559fc6906898205) | 2023-11-30 | Samuel Ortiz | RISC-V: Implement archrandom when Zkr is available |
-| [a8a5d23d](https://github.com/RVCK-Project/rvck/commit/a8a5d23db33d7cbb8b62b2ddbc366e6146987c12) | 2024-02-08 | Sunil V L | cpufreq: Move CPPC configs to common Kconfig and add RISC-V |
-| [afd83adc](https://github.com/RVCK-Project/rvck/commit/afd83adc16760053f8aec1cae7d18c1765a939f8) | 2024-02-08 | Sunil V L | ACPI: RISC-V: Add CPPC driver |
-| [fcfec8f2](https://github.com/RVCK-Project/rvck/commit/fcfec8f2634a20eeac4f4948e67de2e55f6531f0) | 2024-06-17 | Yunhui Cui | RISC-V: Select ACPI PPTT drivers |
-| [846c2df2](https://github.com/RVCK-Project/rvck/commit/846c2df2645b5da454d3a902976bd65456c548e7) | 2024-05-02 | Sia Jee Heng | RISC-V: ACPI: Enable SPCR table for console output on RISC-V |
-| [6e1312e1](https://github.com/RVCK-Project/rvck/commit/6e1312e10cdcb28420e328981fb53b84f50fde20) | 2024-07-18 | Ryo Takakura | RISC-V: Enable IPI CPU Backtrace |
-| [824d4d64](https://github.com/RVCK-Project/rvck/commit/824d4d64431dd5427809d7c2f69313023f85f631) | 2024-06-13 | Haibo Xu | riscv: dmi: Add SMBIOS/DMI support |
-| [6545ab55](https://github.com/RVCK-Project/rvck/commit/6545ab55055219f9dfa48500f034e24666fc84ba) | 2024-06-13 | Haibo Xu | ACPI: NUMA: replace pr_info with pr_debug in arch_acpi_numa_init |
-| [f616fbb5](https://github.com/RVCK-Project/rvck/commit/f616fbb5db2bdc80067946a8d94f52a875d80184) | 2025-04-25 | gaorui | ACPI: NUMA: change the ACPI_NUMA to a hidden option |
-| [6a531515](https://github.com/RVCK-Project/rvck/commit/6a531515465b4929095af71fee9c4bf33a071124) | 2025-04-25 | gaorui | ACPI: NUMA: Make some NUMA-related functions available for RISC-V |
-| [b0caec5b](https://github.com/RVCK-Project/rvck/commit/b0caec5bf70c968b40d7b0f20f794111f7c7d508) | 2024-06-13 | Haibo Xu | ACPI: NUMA: Add handler for SRAT RINTC affinity structure |
-| [7c370a68](https://github.com/RVCK-Project/rvck/commit/7c370a68d36514f3590de3e7e72aa999a888147c) | 2024-06-13 | Haibo Xu | ACPI: RISCV: Add NUMA support based on SRAT and SLIT |
-| [788a6000](https://github.com/RVCK-Project/rvck/commit/788a600021ff165dff36e7a439577f5ac6df32da) | 2024-01-17 | Haibo Xu | ACPICA: SRAT: Add RISC-V RINTC affinity structure |
-| [9158d379](https://github.com/RVCK-Project/rvck/commit/9158d37932d750c3a085f350f44a1c698b7530e5) | 2026-07-13 | Inochi Amaoto | KVM: riscv: selftests: add Zicfiss/Zicfilp extension to get-reg-list test |
-| [0367a5ed](https://github.com/RVCK-Project/rvck/commit/0367a5edb5d6921bd723f0b0cdc48c7d6007d44e) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for control-flow integrity FWFT features |
-| [2598fb9c](https://github.com/RVCK-Project/rvck/commit/2598fb9c7c1eb90b53976181845fa0782b6c31c3) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Handle software-check exits for VCPU |
-| [41425f51](https://github.com/RVCK-Project/rvck/commit/41425f51550f0ac29045dc3454c0c1f500fbc49c) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add ssp context save/restore |
-| [98b6159e](https://github.com/RVCK-Project/rvck/commit/98b6159e06de00e99e376f03020df6746f32a248) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Allow Zicfiss/Zicfilp extensions for Guest/VM |
-| [73834c1f](https://github.com/RVCK-Project/rvck/commit/73834c1f001d71892ce6e81894e90932562d173c) | 2026-07-13 | Inochi Amaoto | KVM: riscv: selftests: add Svadu FWFT extension to get-reg-list test |
-| [9484507d](https://github.com/RVCK-Project/rvck/commit/9484507d345adbd27e71197ef77cd689044ef09f) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for Svadu FWFT features |
 ---
 
-**共 598 条提交，显示 401-598**
+**共 638 条提交，显示 401-600**
 
-[1](中兴通讯.md) [2](中兴通讯_page2.md) **[3]**
+[1](中兴通讯.md) [2](中兴通讯_page2.md) **[3]** [4](中兴通讯_page4.md)
 
 [显示全部](中兴通讯_all.md) | [纯文本视图](中兴通讯_commits.txt)
 ## 🔙 返回
@@ -229,5 +231,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-19 20:46:42*
-*数据来源: 主分支 rvck-6.6@86ff7b55*
+*本页面最后更新于 2026-12-21 00:06:29*
+*数据来源: 主分支 rvck-6.6@4b82f0e0*
