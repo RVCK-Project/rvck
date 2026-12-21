@@ -106,6 +106,8 @@ static unsigned long dup_addr_show;
 
 bool dup_pgd_mapping_check(unsigned long start, unsigned long end)
 {
+	unsigned long last = end > start ? end - 1 : start;
+
 	/* Only the PGD entry that holds the kernel text needs special
 	 * handling; any range outside it can keep using swapper_pg_dir's
 	 * entry verbatim. Note the ktext slot is NOT ktext-only under
@@ -113,9 +115,12 @@ bool dup_pgd_mapping_check(unsigned long start, unsigned long end)
 	 * arch_sync_kernel_mappings below) - which is exactly why the
 	 * whole slot gets the private-subtree treatment and this check
 	 * filters by slot, not by the ktext span.
+	 *
+	 * pgd_populate_kernel()/p4d_populate_kernel() notify with
+	 * end == start; treat that as the single address @start.
 	 */
 	if (pgd_index(start) > KTEXT_PGD_INDEX ||
-	    pgd_index(end - 1) < KTEXT_PGD_INDEX)
+	    pgd_index(last) < KTEXT_PGD_INDEX)
 		return false;
 
 	/* A caller range may span several PGD slots; the replay helpers
@@ -201,15 +206,21 @@ static int dup_pte(int nid, pmd_t *dst_pmdp, pmd_t *src_pmdp,
 		   unsigned long start, unsigned long end)
 {
 	pte_t *src_ptep, *dst_ptep;
-	unsigned long addr = start;
+	unsigned long addr;
 
 	if (pmd_none(READ_ONCE(*dst_pmdp)) || pmd_leaf(READ_ONCE(*dst_pmdp))) {
 		dst_ptep = dup_page_alloc_node(nid);
 		if (!dst_ptep)
 			return -ENOMEM;
 		pmd_populate_kernel(&init_mm, dst_pmdp, dst_ptep);
+		/* A new PTE table must be filled for the whole PMD: the
+		 * source PMD may just have been split from a huge leaf, so
+		 * entries outside the replayed sub-range are live too. */
+		start = ALIGN_DOWN(start, PMD_SIZE);
+		end = start + PMD_SIZE;
 	}
 
+	addr = start;
 	dst_ptep = pte_offset_kernel(dst_pmdp, start);
 	src_ptep = pte_offset_kernel(src_pmdp, start);
 	do {
@@ -253,14 +264,23 @@ static int dup_pmd(int nid, pud_t *dst_pudp, pud_t *src_pudp,
 		   unsigned long start, unsigned long end)
 {
 	pmd_t *src_pmdp, *dst_pmdp;
-	unsigned long next, addr = start;
+	unsigned long next, addr;
 
 	if (pud_none(READ_ONCE(*dst_pudp)) || pud_leaf(READ_ONCE(*dst_pudp))) {
 		dst_pmdp = dup_page_alloc_node(nid);
 		if (!dst_pmdp)
 			return -ENOMEM;
 		pud_populate(&init_mm, dst_pudp, dst_pmdp);
+		/* Filling a fresh PMD table must cover the complete PUD
+		 * entry: a 1G leaf split, or a sibling PMD mapping outside
+		 * the replayed sub-range, would otherwise stay missing.
+		 * Under SV39 the PUD is folded and dst_pudp is the
+		 * pre-populated synthetic root, so this path never runs
+		 * there and PMD-granular replays stay PMD-granular. */
+		start = ALIGN_DOWN(start, PUD_SIZE);
+		end = start + PUD_SIZE;
 	}
+	addr = start;
 	dst_pmdp = pmd_offset(dst_pudp, start);
 	src_pmdp = pmd_offset(src_pudp, start);
 	do {
@@ -308,14 +328,20 @@ static int dup_pud(int nid, p4d_t *dst_p4dp, p4d_t *src_p4dp,
 		   unsigned long start, unsigned long end)
 {
 	pud_t *src_pudp, *dst_pudp;
-	unsigned long next, addr = start;
+	unsigned long next, addr;
 
 	if (p4d_none(READ_ONCE(*dst_p4dp))) {
 		dst_pudp = dup_page_alloc_node(nid);
 		if (!dst_pudp)
 			return -ENOMEM;
 		p4d_populate(&init_mm, dst_p4dp, dst_pudp);
+		/* Filling a fresh PUD table must cover the complete P4D
+		 * entry (SV57 only; under SV48/SV39 the P4D is folded and
+		 * this branch does not allocate). */
+		start = ALIGN_DOWN(start, P4D_SIZE);
+		end = start + P4D_SIZE;
 	}
+	addr = start;
 	dst_pudp = pud_offset(dst_p4dp, start);
 	src_pudp = pud_offset(src_p4dp, start);
 	do {
@@ -435,18 +461,16 @@ static int dup_page_tables(int nid, unsigned long start, unsigned long end)
  * replicate the subtree into dup_pgt[nid].dup_pgd (dup_page_tables above).
  * ======================================================================= */
 
-int dup_pgd_copy(int nid, unsigned long start, unsigned long end)
+int dup_pgd_copy(int nid)
 {
 	struct dup_pgtable_data *dpgt = &dup_pgt[nid];
+	unsigned long start, end;
 
 	/* Reuse nodes never allocate a subtree (create_dup_pgd skips them)
-	 * and reservation-failed nodes have none: both are normal states,
-	 * not worth a warning per call. Real alloc failures logged once in
-	 * create_dup_pgd(). */
-	if (!dpgt->dup_pgd)
-		return 0;
-
-	if (!dup_pgd_mapping_check(start, end))
+	 * and reservation-failed or failed-load nodes have none: all are
+	 * normal states, not worth a warning per call. Real alloc failures
+	 * logged once in create_dup_pgd(). */
+	if (!dpgt->dup_pgd || !atomic_read(&dpgt->ktext_loaded))
 		return 0;
 
 	/* The dup subtree REPLACES the whole PGD slot (hardware walks it as
@@ -473,32 +497,30 @@ int dup_pgd_copy(int nid, unsigned long start, unsigned long end)
 	return dup_page_tables(nid, start, end);
 }
 
-int dup_pgd_copy_lock(int nid, unsigned long start, unsigned long end)
+int dup_pgd_copy_lock(int nid)
 {
 	struct dup_pgtable_data *dpgt = &dup_pgt[nid];
 	unsigned long flags;
 	int rc;
 
 	/* Same normal-state rationale as dup_pgd_copy: reuse nodes and
-	 * reservation-failed nodes legitimately have no subtree. */
-	if (!dpgt->dup_pgd)
-		return 0;
-
-	if (!dup_pgd_mapping_check(start, end))
+	 * reservation-failed/failed-load nodes legitimately have no subtree. */
+	if (!dpgt->dup_pgd || !atomic_read(&dpgt->ktext_loaded))
 		return 0;
 
 	spin_lock_irqsave(&dpgt->pgd_lock, flags);
-	rc = dup_pgd_copy(nid, start, end);
+	rc = dup_pgd_copy(nid);
 	if (!rc)
 		dpgt->resync_pending = false;
 	spin_unlock_irqrestore(&dpgt->pgd_lock, flags);
 	return rc;
 }
 
-/* Range-limited replay: only the PUD entries touched by [start, end) within
+/* Range-limited replay: only the PMD entries touched by [start, end) within
  * the ktext PGD slot need to be re-walked; callers such as vmalloc pass the
  * exact mapped/unmapped range. A range may span several PGD slots, so clamp
- * it to the one slot the dup subtree replaces. */
+ * it to the one slot the dup subtree replaces. The caller has already
+ * filtered the range with dup_pgd_mapping_check(). */
 static int dup_pgd_copy_range(int nid, unsigned long start, unsigned long end)
 {
 	struct dup_pgtable_data *dpgt = &dup_pgt[nid];
@@ -508,9 +530,6 @@ static int dup_pgd_copy_range(int nid, unsigned long start, unsigned long end)
 	if (!dpgt->dup_pgd)
 		return 0;
 
-	if (!dup_pgd_mapping_check(start, end))
-		return 0;
-
 	if (start < slot_start)
 		start = slot_start;
 	if (slot_end && end > slot_end)
@@ -518,12 +537,12 @@ static int dup_pgd_copy_range(int nid, unsigned long start, unsigned long end)
 	if (end <= start)
 		return 0;
 
-	/* Round outward to a PUD boundary. A vmalloc/vunmap may split or
-	 * rebuild a huge (1G) leaf; the walkers copy leaf entries by range,
-	 * so replaying only the sub-range of that entry would leave the
-	 * other PTEs/PMDs of the split entry zero in the dst tree. */
-	start = ALIGN_DOWN(start, PUD_SIZE);
-	end = ALIGN(end, PUD_SIZE);
+	/* Round outward to a PMD boundary so the walkers always handle whole
+	 * PMD entries. If replay has to allocate a lower-level table (or
+	 * replace a huge leaf), dup_pte/dup_pmd/dup_pud expand the copy to
+	 * the full parent entry so sibling mappings are not left behind. */
+	start = ALIGN_DOWN(start, PMD_SIZE);
+	end = ALIGN(end, PMD_SIZE);
 	if (slot_end && end > slot_end)
 		end = slot_end;
 
@@ -544,16 +563,12 @@ static int dup_pgd_sync_kernel_range(int nid, unsigned long start,
 	unsigned long flags;
 	int rc;
 
-	if (!dpgt->dup_pgd)
-		return 0;
-
-	if (!dup_pgd_mapping_check(start, end))
+	if (!dpgt->dup_pgd || !atomic_read(&dpgt->ktext_loaded))
 		return 0;
 
 	spin_lock_irqsave(&dpgt->pgd_lock, flags);
 	if (dpgt->resync_pending) {
-		rc = dup_pgd_copy(nid, (unsigned long)_text,
-				  (unsigned long)_text + DUP_KTEXT_SIZE);
+		rc = dup_pgd_copy(nid);
 		if (!rc)
 			dpgt->resync_pending = false;
 	} else {
@@ -1232,8 +1247,7 @@ void dup_update_ktext_all(void)
 		 * its ktext PGD entry points at the dup subtree root (fixed page),
 		 * so the new PTE perms are seen automatically. */
 		dup_update_ktext_node(i);
-		dup_pgd_copy(i, (unsigned long)_text,
-			     (unsigned long)_text + DUP_KTEXT_SIZE);
+		dup_pgd_copy(i);
 	}
 }
 
@@ -1254,8 +1268,7 @@ void dup_pgd_sync_perms(void)
 	 * the final permissions; the ktext leaves land on the same replica
 	 * PFNs as before, so nothing else changes. */
 	for_each_online_node(i)
-		dup_pgd_copy_lock(i, (unsigned long)_text,
-				  (unsigned long)_text + DUP_KTEXT_SIZE);
+		dup_pgd_copy_lock(i);
 }
 
 /* =========================================================================
@@ -1333,6 +1346,14 @@ static void create_dup_pgd(int nid)
 	 * delta). Nothing can ever point at it (the per-mm predicate
 	 * excludes the node), but do not build it in the first place. */
 	if (!dpgt->ktext_paddr)
+		return;
+
+	/* A node whose replica text failed to load (kmalloc/vmap failure)
+	 * must never get a subtree: the walker would redirect ktext leaves
+	 * to an unpopulated replica. Keep dup_pgd NULL so all copy/sync
+	 * paths turn into a no-op for this node, matching the reuse and
+	 * reservation-failed cases. */
+	if (!atomic_read(&dpgt->ktext_loaded))
 		return;
 
 	/* Mirror node: hardware never walks a private subtree here (per-mm
@@ -1444,8 +1465,7 @@ static void mapping_dup_pgd(int nid)
 	if (!dup_pgt[nid].dup_pgd)
 		return;
 
-	dup_pgd_copy(nid, (unsigned long)_text,
-		     (unsigned long)_text + DUP_KTEXT_SIZE);
+	dup_pgd_copy(nid);
 }
 
 /* =========================================================================
@@ -1650,7 +1670,7 @@ __setup("dup_dbg=", dup_dbg_setup);
  * arch_sync_kernel_mappings(start, end) whenever its walkers modified page
  * tables, gated by ARCH_PAGE_TABLE_SYNC_MASK (defined in asm/pgtable.h).
  * The replay is range-limited: dup_pgd_sync_kernel_range() re-walks only
- * the PUD entries overlapping the [start, end) range the caller modified
+ * the PMD entries overlapping the [start, end) range the caller modified
  * (clamped to the ktext slot), copying new entries (leaves redirected into
  * the replica only inside the ktext span) and clearing removed ones
  * (dup_p4d/pud/pmd/pte level clears). A failed range replay records
@@ -1666,16 +1686,20 @@ void arch_sync_kernel_mappings(unsigned long start, unsigned long end)
 	if (!static_branch_unlikely(&dupktext_reserved))
 		return;
 
-	/* Only the ktext PGD slot is replaced by dup subtrees; everything
-	 * else is served by the shared swapper entries in every table. */
-	if (!dup_pgd_mapping_check(start, end))
-		return;
+	/* pgd_populate_kernel() and p4d_populate_kernel() call this hook with
+	 * end == start to report a newly linked top-level table; turn that
+	 * into a one-byte range so the replay still visits the changed entry. */
+	if (end <= start)
+		end = start + 1;
 
 	/* Only the ktext PGD slot is replaced by dup subtrees; everything
 	 * else is served by the shared swapper entries in every table. A
 	 * failed replay leaves the affected entries stale; the next sync
 	 * re-walks the whole slot because resync_pending was recorded -
 	 * warn so the window is at least visible. */
+	if (!dup_pgd_mapping_check(start, end))
+		return;
+
 	for_each_online_node(nid) {
 		int rc = dup_pgd_sync_kernel_range(nid, start, end);
 

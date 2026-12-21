@@ -269,7 +269,7 @@ static void dupktext_kick_compensate(void)
 | 补偿目标是 **current 的 mm** | 谁在跑补谁：正在运行的任务自己持有 `mm_users`，**无需 mmgrab/mmdrop 额外引用计数**，不引入新的生命周期风险。 |
 | 补偿是**幂等**的 | `queue_build` 内部用 `node_state` 的 `test_and_set` 去重，同一 node 至多一个构建者；标志不清除导致每次调度重复进来，也只是白查几个 load。 |
 | 标志**永不清除**（sticky） | 有意的权衡：发生过丢弃的 CPU 此后每次调度多付几次 load 检查，换取"饥饿在结构上不可能"；从未丢弃的系统零开销。 |
-| 谓词照常把关 | `ktext_loaded && kernel_pgd` 等条件不放松，镜像 node、非法状态一律不补。 |
+| 谓词照常把关 | `ktext_loaded && dup_pgd` 等条件不放松，镜像 node、非法状态一律不补。 |
 
 ---
 

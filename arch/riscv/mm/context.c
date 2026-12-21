@@ -272,6 +272,9 @@ static void set_mm_noasid(struct mm_struct *mm, unsigned int cpu)
 {
 	pgd_t *pgd = dupktext_switch_pgd(mm, cpu);
 
+	/* Switch the page table. Without ASIDs, normal switches only need to
+	 * flush ASID 0 and can keep GLOBAL entries; a dup-table transition
+	 * changes GLOBAL ktext mappings, so it needs a full local TLB flush. */
 	csr_write(CSR_SATP, virt_to_pfn(pgd) | satp_mode);
 	if (dupktext_switch_commit(mm, pgd))
 		local_flush_tlb_all();

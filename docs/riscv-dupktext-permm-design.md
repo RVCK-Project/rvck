@@ -1,7 +1,7 @@
 # RISC-V dupktext 设计文档（per-mm per-node PGD · 放置驱动 + lazy 建表）
 
 > 定位：dupktext 的**唯一架构**。早期曾评估过 per-CPU 影子 PGD 形态，已裁决弃用，理由：单 SATP 下影子表需在每次调度时同步用户半，开销与正确性都不可接受。
-> 架构：**放置驱动（placement-driven）**——不看亲和性预测，只看**实际运行 node**：每个 mm 出生即带载体（~200B）；首次落到某副本 node 的 CPU 时经 per-CPU 待办槽异步建该 node 的 PGD（内核半=本 node 模板，用户半与 `mm->pgd` 同值、下层物理页共享），switch_mm 纯选表零拷贝。镜像 node 与预留失败 node 永不建表（`mm->pgd` 本就最优）。表的存在精确等于"该 mm 实际到访过的副本 node 集合"，零浪费、零预测。
+> 架构：**放置驱动（placement-driven）**——不看亲和性预测，只看**实际运行 node**：每个 mm 出生即带载体（~200B）；首次落到某副本 node 的 CPU 时经 per-CPU 待办槽异步建该 node 的 PGD（内核半=init_mm.pgd 内核半直拷、ktext 槽指向本 node 的 dup 子树，用户半与 `mm->pgd` 同值、下层物理页共享），switch_mm 纯选表零拷贝。镜像 node 与预留失败 node 永不建表（`mm->pgd` 本就最优）。表的存在精确等于"该 mm 实际到访过的副本 node 集合"，零浪费、零预测。
 > 原则：最小实现——建表延迟一拍（本次用 `mm->pgd` 安全过渡）；同步 hook 只看"表是否存在"，与任何判定标志解耦；选表/建表触发全部由实际落点驱动，无 best-effort 边界。
 > 状态：**已实现**（v3.1）· 数据层、per-mm 载体与建表、switch_mm 选表、通用内核接线、/proc 观测均已落地并通过 QEMU 验证；勘误与缺陷修复记录见 §10/§11。
 
@@ -64,7 +64,7 @@ struct dupktext_mm {
 
 | 节点属性 | node_pgd[i] | node_state | 说明 |
 |---|---|---|---|
-| 副本 node（就绪） | 独立分配的 PGD 页（内核半=本 node 模板，用户半=快照） | READY | 真本地化 |
+| 副本 node（就绪） | 独立分配的 PGD 页（内核半=init_mm.pgd 内核半直拷，ktext 槽指向本 node dup 子树，用户半=快照） | READY | 真本地化 |
 | 未就绪 / 建设中 | NULL / 已填但 select 不选中 | NONE / BUILDING | select 回退 `mm->pgd` |
 
 增量内存 = 每 mm 一个 `dupktext_mm`（~200B，开启即有）+ Σ(各 mm) × 其**实际到访过**的副本 node 数 × 4KB。单 node 服务器全系统为 0（数据层不激活）。绑死镜像 node 的进程只付 200B 载体、零表。
@@ -77,8 +77,8 @@ struct dupktext_mm {
 /* per-node 谓词（boot 后只读）：该 node 有自己的本地副本、值得建表 */
 bool dup_node_wants_table(int nid)
 {
-    return ktext_loaded[nid] && !reuse[nid];
-    /* 镜像 node 取指本就本地（mm->pgd 直达）；预留失败 node 无副本可重定向 */
+    /* ktext 已加载且 dup 子树根存在（镜像 node 不分配子树；预留失败 node 无副本） */
+    return atomic_read(&dup_pgt[nid].ktext_loaded) && dup_pgt[nid].dup_pgd;
 }
 
 /* 载体出生：mm_init 尾（fork/exec/mm_alloc 三路必经，可睡眠，先于 mm 可见） */
@@ -129,10 +129,10 @@ static inline pgd_t *dupktext_select(struct mm_struct *mm, unsigned int cpu)
 ```c
 static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
 {
-    /* 守卫：数据层就绪（ktext_loaded）、槽位仍为 NONE、模板存在
-     * （kernel_pgd——镜像 node 从不分配模板，此守卫连同 select 谓词
+    /* 守卫：数据层就绪（ktext_loaded）、槽位仍为 NONE、ktext 子树根存在
+     * （dup_pgd——镜像 node 从不分配子树，此守卫连同 select 谓词
      * 双保险保证镜像 node 永不建表） */
-    if (!dup_pgt[nid].ktext_loaded || !dup_pgt[nid].kernel_pgd)
+    if (!atomic_read(&dup_pgt[nid].ktext_loaded) || !dup_pgt[nid].dup_pgd)
         goto clear;                     /* 不建：下次切换自然重试 */
     if (state != NONE)
         goto clear;
@@ -152,19 +152,24 @@ static void dupktext_build_one(struct dupktext_mm *d, unsigned int nid)
      * 它可能比 forward 钩子已提交的项更旧（RVWMO 下两 load 观测可乱序）；
      * 只有新采样且 present 的项才写，其值与 forward 写同值同向、两两可交换，
      * 窗口内无任何写者可覆盖他人（详见下条封闭性）。n≠m 比较仅为省冗余写。 */
-    for (i = 0; i < PTRS_PER_PGD; i++) {
-        if (i == KTEXT_PGD_INDEX)
-            pgd[i] = dup_pgt[nid].kernel_pgd[i];       /* 本 node 子树链接 */
-        else if (i < USER_PTRS_PER_PGD) {
-            m = READ_ONCE(mm->pgd[i]);  n = READ_ONCE(pgd[i]);
-            if (!pgd_present(m))
-                continue;               /* 未安装：让给 forward 钩子 */
-            if (n.pgd != m.pgd)
-                set_pgd(pgd + i, m);
-        } else
-            pgd[i] = READ_ONCE(init_mm.pgd[i]);  /* 内核半：init_mm 为权威源
-                                （mm->pgd 内核半 lazy，含 stale-PRESENT 项） */
+    for (i = 0; i < USER_PTRS_PER_PGD; i++) {
+        m = READ_ONCE(mm->pgd[i]);  n = READ_ONCE(pgd[i]);
+        if (!(m.pgd & _PAGE_PRESENT))
+            continue;               /* 未安装：让给 forward 钩子 */
+        if (n.pgd != m.pgd) {
+            spin_lock_irqsave(&dup_pgt[nid].pgd_lock, flags);
+            m = READ_ONCE(mm->pgd[i]);
+            set_pgd(pgd + i, m);
+            spin_unlock_irqrestore(&dup_pgt[nid].pgd_lock, flags);
+        }
     }
+    /* 内核半：init_mm 为权威源（mm->pgd 内核半 lazy，含 stale-PRESENT 项），
+     * 随后把唯一的 node 特化槽 ktext 指向本 node 的 dup 子树根 */
+    for (i = USER_PTRS_PER_PGD; i < PTRS_PER_PGD; i++)
+        set_pgd(pgd + i, READ_ONCE(init_mm.pgd[i]));
+    set_pgd(pgd + KTEXT_PGD_INDEX,
+            __pgd((virt_to_pfn(dup_pgt[nid].dup_pgd) << _PAGE_PFN_SHIFT) |
+                  _PAGE_TABLE));
     mmap_read_unlock(mm);
     atomic_set_release(&d->node_state[nid], DUPKTEXT_READY);  /* 此后 select 起用本表 */
 clear:
@@ -183,7 +188,7 @@ clear:
 
 ## 4. 关闭（缺省即关闭，opt-in 模型）
 
-特性编译进内核但缺省静止（off）；须 boot 参数 `dupktext=on` 显式开启（`auto` 为非法参数：warn 并保持 off）。无运行时关闭接口——关闭手段就是不传参数（或显式 off）后重启：预留必须发生在 memblock 窗口内（副本 PA 的 2MB 相位对齐连续内存在 memblock 交给 buddy 后不可再得，见 §10），运行期必然开不了也关不掉。`mm` 退出时 `dupktext_mm_exit` 释放其全部表页是唯一的表生命周期终点；数据层（副本/模板/子树）与内核半模板开启后常驻。
+特性编译进内核但缺省静止（off）；须 boot 参数 `dupktext=on` 显式开启（`auto` 为非法参数：warn 并保持 off）。无运行时关闭接口——关闭手段就是不传参数（或显式 off）后重启：预留必须发生在 memblock 窗口内（副本 PA 的 2MB 相位对齐连续内存在 memblock 交给 buddy 后不可再得，见 §10），运行期必然开不了也关不掉。`mm` 退出时 `dupktext_mm_exit` 释放其全部表页是唯一的表生命周期终点；数据层（副本/子树）开启后常驻。
 
 ## 5. switch_mm 快路径（波及 [context.c](../arch/riscv/mm/context.c)）
 
@@ -277,7 +282,7 @@ void dupktext_sync_pgd_clear(struct mm_struct *mm, unsigned long start, unsigned
 | [arch/riscv/mm/dup_pgd.c](../arch/riscv/mm/dup_pgd.c) | 数据层 + per-mm 层全套（载体/建表/选表/sync/退出/kick 槽） | 新增 |
 | [arch/riscv/include/asm/dup_pgd.h](../arch/riscv/include/asm/dup_pgd.h) | `struct dupktext_mm`、声明 | 新增 |
 
-**不波及**：缺页热路径、数据层内部（reserve/副本/模板/维测均在 dup_pgd.c 内闭环）。
+**不波及**：缺页热路径、数据层内部（reserve/副本/子树/维测均在 dup_pgd.c 内闭环）。
 
 ## 9. 明确不做的事
 
@@ -295,11 +300,11 @@ void dupktext_sync_pgd_clear(struct mm_struct *mm, unsigned long start, unsigned
 
 数据层与本设计的接口全部就绪：
 
-- `dup_pgt[nid].kernel_pgd`：per-node 内核半模板，`dupktext_init`（late_initcall）构建，`dup_update_ktext_all` 激活前刷新 —— §3.2 `dupktext_build_one` 的拷贝源。
+- `dup_pgt[nid].dup_pgd`：per-node ktext 子树根（`create_dup_pgd` 分配，镜像 node 不分配）。per-mm 表内核半在 build 时直接拷贝 `init_mm.pgd`，仅 `KTEXT_PGD_INDEX` 槽安装指向本 node 子树的表项；per-node 内核半模板（`kernel_pgd`）已删除。
 - `dup_pgt[nid].ktext_loaded / reuse`：槽位赋值规则（§2）与建表前提的判定输入。
 - patch 镜像（`dup_patch_kernel_text`）、debugfs 维测：不感知表形态，per-mm 表自动受益。
 - **模块文本不做本地化**（既定裁剪）：arm64 原版的 `dup_load_module_text` 未移植——代价是模块取指不走 node 本地副本。
-- **模块/vmalloc 映射必须同步进 dup 子树**（勘误记录）："ktext/vmalloc/modules 各占独立 PGD 项"的假设**仅在 SV57 成立**；SV48 下模块区（`MODULES_VADDR = _end-2G`，即 `0xffffffff00000000`..`_end`）与 ktext 同在最后一个 PGD 项（index 511）。dup 子树整槽接管且下层为私有拷贝，boot 后 insmod/rmmod 的映射变化只进 swapper 不进子树 → node CPU 走陈旧条目（残留 present 项不 fault，`vmalloc_fault()` 自愈链对子树无效）→ 读到已回收物理页（module_put WARN、嵌套 Oops、死锁）。修复三件套：① `ARCH_PAGE_TABLE_SYNC_MASK`（asm/pgtable.h）+ `arch_sync_kernel_mappings()`（dup_pgd.c，vmalloc map/unmap 路径现成汇聚点）整槽重拷进各 node 子树；② dup walker 补**清除方向**（源条目 vunmap 消失时同步清拷贝）；③ per-mm node 表内核半在 build 时对账 `init_mm.pgd`（`mm->pgd` 内核半本身是 lazy 的，只能以 init_mm 为权威源）。
+- **模块/vmalloc 映射必须同步进 dup 子树**（勘误记录）："ktext/vmalloc/modules 各占独立 PGD 项"的假设**仅在 SV57 成立**；SV48 下模块区（`MODULES_VADDR = _end-2G`，即 `0xffffffff00000000`..`_end`）与 ktext 同在最后一个 PGD 项（index 511）。dup 子树整槽接管且下层为私有拷贝，boot 后 insmod/rmmod 的映射变化只进 swapper 不进子树 → node CPU 走陈旧条目（残留 present 项不 fault，`vmalloc_fault()` 自愈链对子树无效）→ 读到已回收物理页（module_put WARN、嵌套 Oops、死锁）。修复三件套：① `ARCH_PAGE_TABLE_SYNC_MASK`（asm/pgtable.h）+ `arch_sync_kernel_mappings()`（dup_pgd.c，vmalloc map/unmap 路径现成汇聚点）→ `dup_pgd_sync_kernel_range()`/`dup_pgd_copy_range()`：只重放调用范围（钳到 ktext PGD 槽并向外对齐 PUD 边界，避免大页拆分只重放半个叶子）触及的 PUD 项到各 node 子树，失败记 `resync_pending`，下次 sync 全槽重走；replay walker（`dup_p4d/pmd/pud/pte`）跳过同值写、目标已 none 时跳过 clear，目标为 huge leaf 而源为表时仍拆分；② dup walker 补**清除方向**（源条目 vunmap 消失时同步清拷贝）；③ per-mm node 表内核半在 build 时对账 `init_mm.pgd`（`mm->pgd` 内核半本身是 lazy 的，只能以 init_mm 为权威源）。
 - **副本相位约束（硬约束）**：副本叶子 PA 必须与原始叶子**同相位 2MB 对齐**（预留 `round_up(phase + DUP_KTEXT_SIZE, PMD_SIZE)`，头部 pad 一并镜像）——相位偏移会使硬件 walk 直接 fault；这也是 §4"运行期开不了"的根因（memblock 窗口一过，2MB 对齐连续内存不可再得）。
 
 ## 11. 历史缺陷记录：缺页兜底（已随死路径一并移除）
@@ -310,7 +315,7 @@ void dupktext_sync_pgd_clear(struct mm_struct *mm, unsigned long start, unsigned
 
 ## 12. 历史缺陷记录：debugfs/oops 页表走链几何错误（已修复）
 
-`dup_pte_walk()` 对**真 PGD 根**（node 的 `kernel_pgd` 模板、`swapper_pg_dir`）误用了"合成根项"技巧（根项指向被走根页自身）。该技巧的几何只对 **dup 子树根**成立——子树根挂在 ktext PGD 项下当**下一级表**（SV57=p4d / SV48=pud / SV39=pmd），按那一级的 index 寻址；对真根它把根页当成下一级表索引：SV48 下读根页[510]（第 510 个 PGD 槽，空）而非沿根页[511]下链 → pud/pmd/pte 恒 0，且打印的 pgd/p4d=根页自身 PFN（看似合法 PA，具误导性）。QEMU 时代 ondbg 探针只测了 addr write 错误路径（EINVAL/E2BIG），从未校验正链，故一直未暴露。受影响观测面：debugfs `addr` 两行 + oops `show_dup_pte` 的 master 行（node 行走子树根，本就正确）。
+`dup_pte_walk()` 对**真 PGD 根**（`swapper_pg_dir`；per-mm 表内核半现已直接取自 `init_mm.pgd`，仅 ktext 槽合成走 dup 子树根）误用了"合成根项"技巧（根项指向被走根页自身）。该技巧的几何只对 **dup 子树根**成立——子树根挂在 ktext PGD 项下当**下一级表**（SV57=p4d / SV48=pud / SV39=pmd），按那一级的 index 寻址；对真根它把根页当成下一级表索引：SV48 下读根页[510]（第 510 个 PGD 槽，空）而非沿根页[511]下链 → pud/pmd/pte 恒 0，且打印的 pgd/p4d=根页自身 PFN（看似合法 PA，具误导性）。QEMU 时代 ondbg 探针只测了 addr write 错误路径（EINVAL/E2BIG），从未校验正链，故一直未暴露。受影响观测面：debugfs `addr` 两行 + oops `show_dup_pte` 的 master 行（node 行走子树根，本就正确）。debugfs `dupktext_addr_show` 现按 `pgd_index(addr) == KTEXT_PGD_INDEX` 选择 dup 子树根（合成根几何），其余地址走 `swapper_pg_dir` 标准链（真根几何）。
 
 修复：`dup_pte_walk(pgt, subtree, addr, ...)` 显式区分几何——真根走标准 `pgd_offset_pgd`→`p4d/pud_offset` 链（SV39/48/57 的运行时折叠由 `pgtable_l4/l5_enabled` 处理），子树根保留合成根项。连带修 layout `Linear` 行：原代码打 `[PAGE_OFFSET, VMALLOC_END]`（SV48 下二者相等 → 退化区间），改为 `[PAGE_OFFSET, PAGE_OFFSET + max_pfn<<PAGE_SHIFT]`。
 
@@ -318,4 +323,4 @@ void dupktext_sync_pgd_clear(struct mm_struct *mm, unsigned long start, unsigned
 
 ---
 
-*文档版本：2026-09-16 v3.3（现行设计）· 本文档是 dupktext 唯一主设计 · v3.0 精简为现行架构+bug 记录 → v3.1 判定层删除：载体随 mm 生（mm_init）、建表由实际落点驱动（select→kick 槽，唯一触发）、cross_node/recalc/亲和性 hook 全删 → v3.2 code-review 轮：死缺页兜底链移除（§11）、cpu_index 包装内联、`dup_node_span` 遍历上界（§2）、T4 丢弃补偿（§3.2）→ v3.3 观测修复：dup_pte_walk 真根/子树根几何区分（§12）、Linear 行实端、/proc 观测格式注记（R|B）· 勘误与缺陷修复记录见 §10/§11/§12*
+*文档版本：2026-12-17 v3.4（现行设计）· v3.4 配合 `152acb893ab1`：range-limited replay（PUD 对齐 + `resync_pending` 回退）、replay walker skip same-value/redundant clear、删除 per-node `kernel_pgd` 模板（§3/§10/§12 同步） · 本文档是 dupktext 唯一主设计 · v3.0 精简为现行架构+bug 记录 → v3.1 判定层删除：载体随 mm 生（mm_init）、建表由实际落点驱动（select→kick 槽，唯一触发）、cross_node/recalc/亲和性 hook 全删 → v3.2 code-review 轮：死缺页兜底链移除（§11）、cpu_index 包装内联、`dup_node_span` 遍历上界（§2）、T4 丢弃补偿（§3.2）→ v3.3 观测修复：dup_pte_walk 真根/子树根几何区分（§12）、Linear 行实端、/proc 观测格式注记（R|B）· 勘误与缺陷修复记录见 §10/§11/§12*

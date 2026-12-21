@@ -488,7 +488,7 @@ config NODES_SHIFT
 config DUPKTEXT
 	bool "Enable NUMA ktext replicas (dupktext)"
 	depends on NUMA && 64BIT && MMU
-	default n
+	default y
 	help
 	  This creates a per-NUMA-node copy of the kernel text (and module
 	  text) in each node's local memory, and switches each CPU's active

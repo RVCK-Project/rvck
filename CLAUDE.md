@@ -32,8 +32,8 @@ make CROSS_COMPILE=/tools/riscv64_gcc14.3.0_glibc2.38.0_fp/bin/riscv64-unknown-l
 
 **两层结构**：
 
-1. **数据层**（[arch/riscv/mm/dup_pgd.c](arch/riscv/mm/dup_pgd.c) 前半）：boot 时为每个 node 建 ktext 副本与内核半模板 `dup_pgt[nid].kernel_pgd`；text patch 镜像（`dup_patch_kernel_text`，ftrace/static_key 生效到副本）；模块文本同步。
-2. **per-mm 层**（dup_pgd.c 中段 + 通用文件接线）：`mm->dupktext` 载体（`struct dupktext_mm`，见 [arch/riscv/include/asm/dup_pgd.h](arch/riscv/include/asm/dup_pgd.h)），**随 mm 生**（`mm_init` 尾 `dupktext_mm_init`，~200B，失败=NULL 降级）。建表由**实际落点**驱动，无亲和性判定：select 在"NONE 且有本地副本的非镜像 node"上记 per-CPU kick 槽 → `finish_task_switch` 排空 → workqueue 异步建该 node PGD（内核半=本 node 模板 + init_mm 对账、用户半快照 `mm->pgd`、下层物理页共享）；`switch_mm` 里 `dupktext_select(mm, cpu)` 纯选表零拷贝。槽位状态机 NONE→BUILDING→READY（枚举序保证 `>= READY` 判可用，**不可重排**；镜像 node 无槽位——select 永久回退 `mm->pgd`）。
+1. **数据层**（[arch/riscv/mm/dup_pgd.c](arch/riscv/mm/dup_pgd.c) 前半）：boot 时为每个 node 建 ktext 副本与 dup 子树 `dup_pgt[nid].dup_pgd`（镜像 node 不分配）；text patch 镜像（`dup_patch_kernel_text`，ftrace/static_key 生效到副本）；模块/vmalloc 映射变化经 `arch_sync_kernel_mappings` 按范围限定的 PUD 对齐重放进入各 node 子树（失败记 `resync_pending`，下次 sync 全槽重走；walker 跳过同值写与目标已 none 的 clear）。
+2. **per-mm 层**（dup_pgd.c 中段 + 通用文件接线）：`mm->dupktext` 载体（`struct dupktext_mm`，见 [arch/riscv/include/asm/dup_pgd.h](arch/riscv/include/asm/dup_pgd.h)），**随 mm 生**（`mm_init` 尾 `dupktext_mm_init`，~200B，失败=NULL 降级）。建表由**实际落点**驱动，无亲和性判定：select 在"NONE 且有本地副本的非镜像 node"上记 per-CPU kick 槽 → `finish_task_switch` 排空 → workqueue 异步建该 node PGD（内核半=init_mm.pgd 内核半直拷 + ktext 槽指向本 node `dup_pgd` 子树、用户半快照 `mm->pgd`、下层物理页共享）；`switch_mm` 里 `dupktext_select(mm, cpu)` 纯选表零拷贝。槽位状态机 NONE→BUILDING→READY（枚举序保证 `>= READY` 判可用，**不可重排**；镜像 node 无槽位——select 永久回退 `mm->pgd`）。
 
 **接线点分布**（改这些文件时注意 dupktext 路径）：
 

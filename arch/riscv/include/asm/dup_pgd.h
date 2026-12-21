@@ -121,19 +121,21 @@ DECLARE_STATIC_KEY_FALSE(dupktext_reserved);
  */
 #define KTEXT_PGD_INDEX	pgd_index((unsigned long)_text)
 
-/* Returns true if [start, end] overlaps the ktext PGD entry; dup page-table
- * synchronization only needs to act on such ranges.
+/* Returns true if [start, end) overlaps the ktext PGD entry; dup page-table
+ * synchronization only needs to act on such ranges. A zero-length range
+ * (end <= start) is treated as the single address @start, matching the
+ * pgd_populate_kernel()/p4d_populate_kernel() sync notifications.
  */
 bool dup_pgd_mapping_check(unsigned long start, unsigned long end);
 
 /* Mapping sync ------------------------------------------------------------
  *
- * Copy the kernel-half PGD subtree for [start, end] from swapper_pg_dir into
- * every per-node dup page table. Used by arch_sync_kernel_mappings() and the
- * dup page-fault fallback.
+ * Copy the whole ktext PGD slot from swapper_pg_dir into the per-node dup
+ * subtree. Range-limited sync goes through arch_sync_kernel_mappings();
+ * these are the full-slot copy and its locking wrapper.
  */
-int dup_pgd_copy(int nid, unsigned long start, unsigned long end);
-int dup_pgd_copy_lock(int nid, unsigned long start, unsigned long end);
+int dup_pgd_copy(int nid);
+int dup_pgd_copy_lock(int nid);
 
 /* Text-patch sync ---------------------------------------------------------
  *
