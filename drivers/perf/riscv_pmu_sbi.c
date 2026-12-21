@@ -1734,14 +1734,27 @@ static int get_deleg_fixed_hw_idx(struct cpu_hw_events *cpuc, struct perf_event 
 
 	/* event_base is 0 on the delegation path; match via the original perf attrs. */
 	if (guest_events) {
-		if (event->attr.type != PERF_TYPE_HARDWARE)
+		/*
+		 * Guest cycles/instret may arrive as RAW (config=0x1/0x2)
+		 * or HARDWARE depending on the vendor event table.
+		 */
+		if (event->attr.type == PERF_TYPE_HARDWARE) {
+			if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
+				idx = 0; /* CY counter */
+			else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
+				idx = 2; /* IR counter */
+			else
+				return -EINVAL;
+		} else if (event->attr.type == PERF_TYPE_RAW) {
+			if (event->attr.config == 0x1)
+				idx = 0; /* CY counter */
+			else if (event->attr.config == 0x2)
+				idx = 2; /* IR counter */
+			else
+				return -EINVAL;
+		} else {
 			return -EINVAL;
-		if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
-			idx = 0; /* CY counter */
-		else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
-			idx = 2; /* IR counter */
-		else
-			return -EINVAL;
+		}
 	} else if (event->attr.config2 & RISCV_PMU_CYCLE_FIXED_CTR_MASK) {
 		idx = 0; /* CY counter */
 	} else if (event->attr.config2 & RISCV_PMU_INSTRUCTION_FIXED_CTR_MASK) {
@@ -1760,6 +1773,7 @@ static int get_deleg_fixed_hw_idx(struct cpu_hw_events *cpuc, struct perf_event 
 static int get_deleg_next_hpm_hw_idx(struct cpu_hw_events *cpuc, struct perf_event *event)
 {
 	u32 hw_ctr_mask = 0, temp_mask = 0;
+	u32 guest_pin_mask = 0;
 	u32 type = event->attr.type;
 	u64 config = event->attr.config;
 	int ret;
@@ -1796,6 +1810,24 @@ static int get_deleg_next_hpm_hw_idx(struct cpu_hw_events *cpuc, struct perf_eve
 
 	if (temp_mask)
 		hw_ctr_mask &= temp_mask;
+
+	/*
+	 * A guest event pinned via config3 (RISCV_PMU_CONFIG3_GUEST_CTR_MASK)
+	 * must land on the physical counter matching its virtual number, so
+	 * guest direct CSR reads hit the right counter. The pin is best-effort:
+	 * if the pinned counter is unavailable, fall through to the original
+	 * selection. KVM clears config3 when another user owns it, so a zero
+	 * mask simply means "no pin request".
+	 */
+	if (event->attr.config1 & RISCV_PMU_CONFIG1_GUEST_EVENTS)
+		guest_pin_mask = event->attr.config3 & RISCV_PMU_CONFIG3_GUEST_CTR_MASK;
+	if (guest_pin_mask) {
+		if (hw_ctr_mask & guest_pin_mask) {
+			hw_ctr_mask &= guest_pin_mask;
+			return __ffs(hw_ctr_mask);
+		}
+		/* Pinned counter unavailable: fall through. */
+	}
 
 	if (!hw_ctr_mask)
 		return -EINVAL;
@@ -1839,7 +1871,13 @@ static int rvpmu_deleg_ctr_get_idx(struct perf_event *event)
 	u64 priv_filter;
 	int idx;
 
-	if (!is_sampling_event(event)) {
+	/*
+	 * Count cycles/instret guest events on the fixed CY/IR counters
+	 * (idx 0/2) to keep the guest virtual counter numbers identical to
+	 * the physical ones.
+	 */
+	if (!is_sampling_event(event) ||
+	    (event->attr.config1 & RISCV_PMU_CONFIG1_GUEST_EVENTS)) {
 		idx = get_deleg_fixed_hw_idx(cpuc, event);
 		if (idx == 0 || idx == 2) {
 			/* Priv mode filter bits are only available if smcntrpmf is present */

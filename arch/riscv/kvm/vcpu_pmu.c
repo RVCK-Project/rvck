@@ -768,6 +768,16 @@ int kvm_riscv_vcpu_pmu_ctr_cfg_match(struct kvm_vcpu *vcpu, unsigned long ctr_ba
 		if (flags & SBI_PMU_CFG_FLAG_AUTO_START)
 			kvpmu->fw_event[event_code].started = true;
 	} else {
+		/*
+		 * config3 is reserved for the guest pin channel (see
+		 * RISCV_PMU_CONFIG3_GUEST_CTR_MASK).
+		 */
+		if (attr.config3) {
+			sbiret = SBI_ERR_NOT_SUPPORTED;
+			goto out;
+		}
+		if (ctr_idx >= 3 && ctr_idx < RISCV_KVM_MAX_HW_CTRS)
+			attr.config3 = BIT(ctr_idx);
 		ret = kvm_pmu_create_perf_event(pmc, &attr, flags, eidx, evtdata);
 		if (ret) {
 			sbiret = SBI_ERR_NOT_SUPPORTED;

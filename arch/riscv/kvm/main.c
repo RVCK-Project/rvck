@@ -32,8 +32,12 @@ int kvm_arch_hardware_enable(void)
 	csr_write(CSR_HEDELEG, KVM_HEDELEG_DEFAULT);
 	csr_write(CSR_HIDELEG, KVM_HIDELEG_DEFAULT);
 
-	/* VS should access only the time counter directly. Everything else should trap */
-	csr_write(CSR_HCOUNTEREN, 0x02);
+	/*
+	 * With counter delegation, the host programs the counters on
+	 * behalf of the guest. Allow VS to directly read all the counter
+	 * CSRs instead of trapping to the hypervisor.
+	 */
+	csr_write(CSR_HCOUNTEREN, 0xFFFFFFFF);
 
 	csr_write(CSR_HVIP, 0);
 
