@@ -12,6 +12,8 @@
 #include <linux/fwnode.h>
 #include <asm/csr.h>
 
+struct irq_domain;
+
 #define IMSIC_MMIO_PAGE_SHIFT		12
 #define IMSIC_MMIO_PAGE_SZ		BIT(IMSIC_MMIO_PAGE_SHIFT)
 #define IMSIC_MMIO_PAGE_LE		0x00
@@ -73,15 +75,44 @@ struct imsic_global_config {
 	struct imsic_local_config __percpu	*local;
 };
 
+/* Physical supervisor interrupt file and identity programmed into an MRIF PTE. */
+struct imsic_mrif_notice {
+	phys_addr_t addr;
+	unsigned int id;
+	unsigned int cpu;
+	unsigned int irq;
+};
+
 #ifdef CONFIG_RISCV_IMSIC
 
+int imsic_alloc_mrif_notice(struct imsic_mrif_notice *notice);
+void imsic_free_mrif_notice(const struct imsic_mrif_notice *notice);
+
 const struct imsic_global_config *imsic_get_global_config(void);
+struct irq_domain *imsic_get_base_domain(void);
+bool imsic_dev_has_imsic_msi_parent(struct device *dev);
 
 #else
+
+static inline int imsic_alloc_mrif_notice(struct imsic_mrif_notice *notice)
+{
+	return -ENODEV;
+}
+static inline void imsic_free_mrif_notice(const struct imsic_mrif_notice *notice) { }
 
 static inline const struct imsic_global_config *imsic_get_global_config(void)
 {
 	return NULL;
+}
+
+static inline struct irq_domain *imsic_get_base_domain(void)
+{
+	return NULL;
+}
+
+static inline bool imsic_dev_has_imsic_msi_parent(struct device *dev)
+{
+	return false;
 }
 
 #endif
@@ -92,5 +123,71 @@ struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev);
 #else
 static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev) { return NULL; }
 #endif
+
+#if defined(CONFIG_RISCV_IOMMU) && defined(CONFIG_RISCV_IMSIC)
+bool riscv_iommu_irq_supports_mrif(unsigned int irq);
+#else
+static inline bool riscv_iommu_irq_supports_mrif(unsigned int irq) { return false; }
+#endif
+
+enum riscv_iommu_ir_cmd {
+	RISCV_IOMMU_IR_INVALID_CMD,
+	RISCV_IOMMU_IR_FORWARD,
+	RISCV_IOMMU_IR_UPDATE_TARGET,
+	RISCV_IOMMU_IR_SUSPEND,
+};
+
+enum riscv_iommu_ir_target_type {
+	RISCV_IOMMU_IR_TARGET_INVALID,
+	RISCV_IOMMU_IR_TARGET_IMSIC,
+	RISCV_IOMMU_IR_TARGET_MRIF,
+};
+
+struct riscv_iommu_ir_target {
+	u64 gpa;
+	enum riscv_iommu_ir_target_type type;
+	union {
+		u64 hpa;
+		struct {
+			u64 mrif_hpa;
+			u64 notice_hpa;
+			u32 notice_id;
+		};
+	};
+};
+
+/*
+ * FORWARD enables forwarding for one IRQ and provides the complete target array
+ * so the first forwarded IRQ can initialize the domain MSI table. Only the
+ * destination at target_index must be supported by the domain.
+ *
+ * Before withdrawing a target, issue SUSPEND for each IRQ routed to it.
+ * This keeps the binding and restores host delivery if the domain cannot
+ * use the new target. UPDATE_TARGET then replaces or clears the shared
+ * entry, including in tables with no IRQ routed to this target. The caller
+ * must quiesce all MSI producers using the table when changing both words of a
+ * live MRIF PTE because the update temporarily invalidates the entry. A NULL
+ * vcpu_info restores the host MSI before disabling forwarding. If its pinned
+ * host CPU is offline, the table is blocked and -EHOSTDOWN is returned.
+ *
+ * A well-formed request which is incompatible with the producer or current
+ * domain configuration returns -EOPNOTSUPP, allowing the caller to fall back
+ * to host delivery. Invalid payloads return -EINVAL and operational errors are
+ * propagated.
+ */
+struct riscv_iommu_ir_vcpu_info {
+	enum riscv_iommu_ir_cmd cmd;
+	const void *owner;
+	u64 msi_addr_mask;
+	u64 msi_addr_pattern;
+	union {
+		struct {
+			const struct riscv_iommu_ir_target *targets;
+			unsigned int nr_targets;
+			unsigned int target_index;
+		};
+		struct riscv_iommu_ir_target target;
+	};
+};
 
 #endif

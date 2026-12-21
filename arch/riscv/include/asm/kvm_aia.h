@@ -12,9 +12,20 @@
 
 #include <linux/jump_label.h>
 #include <linux/kvm_types.h>
+#include <linux/workqueue.h>
+#include <linux/xarray.h>
 #include <asm/csr.h>
 
+struct riscv_iommu_ir_target;
+struct kvm_kernel_irqfd;
+
 struct kvm_aia {
+	/*
+	 * Map each bound irqfd to its target vCPU under kvm->irqfds.lock.
+	 * Keep the binding while delivery is suspended on VFIO.
+	 */
+	struct xarray	irqfd_forwarding;
+
 	/* In-kernel irqchip created */
 	bool		in_kernel;
 
@@ -47,6 +58,13 @@ struct kvm_aia {
 
 	/* Internal state of APLIC */
 	void		*aplic_state;
+
+	/* IOMMU interrupt forwarding targets */
+	struct riscv_iommu_ir_target *targets;
+	unsigned int	nr_targets;
+	bool		notices_prepared;
+	struct work_struct vm_dead_work;
+	struct list_head producers;	/* Protected by kvm->irqfds.lock */
 };
 
 struct kvm_vcpu_aia_csr {
@@ -87,8 +105,17 @@ DECLARE_STATIC_KEY_FALSE(kvm_riscv_aia_available);
 
 extern struct kvm_device_ops kvm_riscv_aia_device_ops;
 
-void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu);
+bool kvm_riscv_vcpu_aia_imsic_has_interrupt(struct kvm_vcpu *vcpu);
+void kvm_riscv_vcpu_aia_imsic_load(struct kvm_vcpu *vcpu, int cpu);
+void kvm_riscv_vcpu_aia_imsic_put(struct kvm_vcpu *vcpu);
+void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu, int expected_cpu);
 int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu *vcpu);
+void kvm_riscv_aia_prepare_notices(struct kvm *kvm, unsigned int irq);
+void kvm_riscv_aia_free_notices(struct kvm *kvm);
+int kvm_riscv_aia_notice_offline(unsigned int cpu);
+void kvm_riscv_aia_stop_vm(struct kvm *kvm, const char *operation, int err);
+int kvm_riscv_irqfd_forward(struct kvm_kernel_irqfd *irqfd);
+int kvm_riscv_irqfd_unforward(struct kvm_kernel_irqfd *irqfd);
 
 #define KVM_RISCV_AIA_IMSIC_TOPEI	(ISELECT_MASK + 1)
 int kvm_riscv_vcpu_aia_imsic_rmw(struct kvm_vcpu *vcpu, unsigned long isel,
@@ -161,7 +188,6 @@ void kvm_riscv_aia_destroy_vm(struct kvm *kvm);
 int kvm_riscv_aia_alloc_hgei(int cpu, struct kvm_vcpu *owner,
 			     void __iomem **hgei_va, phys_addr_t *hgei_pa);
 void kvm_riscv_aia_free_hgei(int cpu, int hgei);
-void kvm_riscv_aia_wakeon_hgei(struct kvm_vcpu *owner, bool enable);
 
 void kvm_riscv_aia_enable(void);
 void kvm_riscv_aia_disable(void);
