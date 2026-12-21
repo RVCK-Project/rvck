@@ -14,6 +14,10 @@
 #include <asm/kvm_vcpu_pmu.h>
 #include <asm/kvm_vcpu_sbi.h>
 
+#ifdef CONFIG_KVM_DSM_IRQ_FORWARD
+#include "dsm.h"
+#endif
+
 static int kvm_sbi_ext_time_handler(struct kvm_vcpu *vcpu, struct kvm_run *run,
 				    struct kvm_vcpu_sbi_return *retdata)
 {
@@ -85,6 +89,13 @@ static int kvm_sbi_ext_ipi_handler(struct kvm_vcpu *vcpu, struct kvm_run *run,
 		kvm_riscv_vcpu_pmu_incr_fw(tmp, SBI_PMU_FW_IPI_RCVD);
 	}
 
+#ifdef CONFIG_KVM_DSM_IRQ_FORWARD
+	if (!ret && kvm_riscv_dsm_enabled(&vcpu->kvm->arch)) {
+		kvm_dsm_forward_ipi(vcpu, run, hmask, hbase);
+		retdata->uexit = true;
+		return 0;
+	}
+#endif
 	if (hbase != -1UL && (hmask ^ sentmask))
 		retdata->err_val = SBI_ERR_INVALID_PARAM;
 

@@ -13,8 +13,27 @@
 #include <linux/kvm_host.h>
 #include <asm/kvm_mmu.h>
 
+#ifdef CONFIG_KVM_DSM
+#include "dsm.h"
+#endif
+
 const struct _kvm_stats_desc kvm_vm_stats_desc[] = {
 	KVM_GENERIC_VM_STATS()
+#ifdef CONFIG_KVM_DSM
+	, STATS_DESC_COUNTER(VM, dsm_pf_fast_read)
+	, STATS_DESC_COUNTER(VM, dsm_pf_fast_write)
+	, STATS_DESC_COUNTER(VM, dsm_pf_slow_read)
+	, STATS_DESC_COUNTER(VM, dsm_pf_slow_write)
+	, STATS_DESC_COUNTER(VM, dsm_pf_remote_fetch)
+	, STATS_DESC_CUMULATIVE(VM, dsm_pf_page_bytes, KVM_STATS_UNIT_BYTES,
+				KVM_STATS_BASE_POW2, 0)
+	, STATS_DESC_COUNTER(VM, dsm_owner_acquire)
+	, STATS_DESC_COUNTER(VM, dsm_invalidate_sent)
+	, STATS_DESC_COUNTER(VM, dsm_req_read)
+	, STATS_DESC_COUNTER(VM, dsm_req_write)
+	, STATS_DESC_COUNTER(VM, dsm_req_invalidate)
+	, STATS_DESC_COUNTER(VM, dsm_req_retry)
+#endif
 };
 static_assert(ARRAY_SIZE(kvm_vm_stats_desc) ==
 		sizeof(struct kvm_vm_stat) / sizeof(u64));
@@ -52,6 +71,11 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
 void kvm_arch_destroy_vm(struct kvm *kvm)
 {
 	kvm_destroy_vcpus(kvm);
+
+#ifdef CONFIG_KVM_DSM
+	if (kvm_riscv_dsm_enabled(&kvm->arch))
+		kvm_dsm_free(kvm);
+#endif
 
 	kvm_riscv_aia_destroy_vm(kvm);
 }
@@ -191,6 +215,11 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
 	case KVM_CAP_SET_GUEST_DEBUG:
 		r = 1;
 		break;
+#ifdef CONFIG_KVM_DSM
+	case KVM_CAP_RISCV_DSM:
+		r = 1;
+		break;
+#endif
 	case KVM_CAP_NR_VCPUS:
 		r = min_t(unsigned int, num_online_cpus(), KVM_MAX_VCPUS);
 		break;
@@ -226,5 +255,9 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
 
 int kvm_arch_vm_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
 {
+#ifdef CONFIG_KVM_DSM
+	return kvm_vm_ioctl_dsm(filp->private_data, ioctl, arg);
+#else
 	return -EINVAL;
+#endif
 }
