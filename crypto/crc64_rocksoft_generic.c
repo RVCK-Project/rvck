@@ -19,7 +19,7 @@ static int chksum_update(struct shash_desc *desc, const u8 *data,
 {
 	u64 *crc = shash_desc_ctx(desc);
 
-	*crc = crc64_rocksoft_generic(*crc, data, length);
+	*crc = crc64_nvme(*crc, data, length);
 
 	return 0;
 }
@@ -34,7 +34,7 @@ static int chksum_final(struct shash_desc *desc, u8 *out)
 
 static int __chksum_finup(u64 crc, const u8 *data, unsigned int len, u8 *out)
 {
-	crc = crc64_rocksoft_generic(crc, data, len);
+	crc = crc64_nvme(crc, data, len);
 	put_unaligned_le64(crc, out);
 	return 0;
 }
