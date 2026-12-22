@@ -490,10 +490,12 @@ config DUPKTEXT
 	depends on NUMA && 64BIT && MMU
 	default y
 	help
-	  This creates a per-NUMA-node copy of the kernel text (and module
-	  text) in each node's local memory, and switches each CPU's active
-	  page table (via SATP) so that instruction fetches of kernel text
-	  hit the local node's physical replica instead of crossing nodes.
+	  This creates a per-NUMA-node copy of the kernel text in each
+	  non-image node's local memory (the node holding the kernel image
+	  reuses the original copy), and switches each CPU's active page
+	  table (via SATP) so that instruction fetches of kernel text hit
+	  the local node's physical replica instead of crossing nodes.
+	  Module text is not duplicated.
 
 	  This reduces remote-node memory access latency for kernel code on
 	  multi-node RISC-V systems.

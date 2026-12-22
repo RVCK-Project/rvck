@@ -2,9 +2,9 @@
 /*
  * dup page tables for NUMA node
  *
- * Per-node replica of the kernel text and module text, plus the per-mm
- * per-node pgd selection that lets each CPU's instruction fetches hit its own
- * node's local physical copy.
+ * Per-node replica of the kernel text, plus the per-mm per-node pgd
+ * selection that lets each CPU's instruction fetches hit its own node's
+ * local physical copy.
  */
 
 #include <asm/dup_pgd.h>
@@ -202,6 +202,33 @@ static bool dup_addr_in_ktext(int nid, unsigned long addr,
 	       addr < (unsigned long)_text + DUP_KTEXT_SIZE;
 }
 
+/*
+ * A ktext leaf must continue to map the running kernel image to this
+ * node's replica.  The source leaf is still expected to describe the
+ * original image; a changed PFN means the source mapping was replaced by
+ * something else (for example the original page on a mirror node) and
+ * must not be propagated into the replica subtree.
+ */
+static bool dup_ktext_source_pa_valid(int nid, unsigned long addr,
+				      phys_addr_t src_pa)
+{
+	phys_addr_t expected;
+
+	if (addr >= (unsigned long)_text)
+		expected = __pa_symbol(_text) +
+			   (addr - (unsigned long)_text);
+	else
+		expected = __pa_symbol(_text) -
+			   ((unsigned long)_text - addr);
+
+	if (unlikely(src_pa != expected)) {
+		pr_warn_once("dup-pgt: node %d ktext mapping %px has unexpected source PA %pa (expected %pa); keeping existing replica mapping\n",
+			     nid, (void *)addr, &src_pa, &expected);
+		return false;
+	}
+	return true;
+}
+
 static int dup_pte(int nid, pmd_t *dst_pmdp, pmd_t *src_pmdp,
 		   unsigned long start, unsigned long end)
 {
@@ -227,6 +254,11 @@ static int dup_pte(int nid, pmd_t *dst_pmdp, pmd_t *src_pmdp,
 		pte_t pte = READ_ONCE(*src_ptep);
 
 		if (pte_none(pte)) {
+			if (dup_addr_in_ktext(nid, addr, PAGE_SIZE)) {
+				pr_warn_once("dup-pgt: node %d ktext PTE %px unexpectedly cleared; keeping existing replica mapping\n",
+					     nid, (void *)addr);
+				continue;
+			}
 			/* Source entry went away (vunmap/vfree): drop the
 			 * copy too, or the subtree keeps a stale present
 			 * entry pointing at a freed page - walked silently,
@@ -242,6 +274,9 @@ static int dup_pte(int nid, pmd_t *dst_pmdp, pmd_t *src_pmdp,
 				phys_addr_t replica;
 				pgprot_t prot;
 
+				if (!dup_ktext_source_pa_valid(nid, addr,
+						(phys_addr_t)pte_pfn(pte) << PAGE_SHIFT))
+					continue;
 				replica = dup_ktext_to_replica_pa(nid,
 						(phys_addr_t)pte_pfn(pte) << PAGE_SHIFT);
 				prot = pte_pgprot(pte);
@@ -288,6 +323,11 @@ static int dup_pmd(int nid, pud_t *dst_pudp, pud_t *src_pudp,
 
 		next = pmd_addr_end(addr, end);
 		if (pmd_none(pmd)) {
+			if (dup_addr_in_ktext(nid, addr, PMD_SIZE)) {
+				pr_warn_once("dup-pgt: node %d ktext PMD %px unexpectedly cleared; keeping existing replica mapping\n",
+					     nid, (void *)addr);
+				continue;
+			}
 			/* Source went away (vunmap): drop the copy as well,
 			 * same rationale as the pte-level clear above. */
 			if (!pmd_none(READ_ONCE(*dst_pmdp)))
@@ -307,6 +347,9 @@ static int dup_pmd(int nid, pud_t *dst_pudp, pud_t *src_pudp,
 				phys_addr_t replica;
 				pgprot_t prot;
 
+				if (!dup_ktext_source_pa_valid(nid, addr,
+						(phys_addr_t)pmd_pfn(pmd) << PAGE_SHIFT))
+					continue;
 				replica = dup_ktext_to_replica_pa(nid,
 						(phys_addr_t)pmd_pfn(pmd) << PAGE_SHIFT);
 				prot = __pgprot(pmd_val(pmd) & ~_PAGE_PFN_MASK);
@@ -349,6 +392,11 @@ static int dup_pud(int nid, p4d_t *dst_p4dp, p4d_t *src_p4dp,
 
 		next = pud_addr_end(addr, end);
 		if (pud_none(pud)) {
+			if (dup_addr_in_ktext(nid, addr, PUD_SIZE)) {
+				pr_warn_once("dup-pgt: node %d ktext PUD %px unexpectedly cleared; keeping existing replica mapping\n",
+					     nid, (void *)addr);
+				continue;
+			}
 			/* Source went away (vunmap): drop the copy as well,
 			 * same rationale as the pte-level clear above. */
 			if (!pud_none(READ_ONCE(*dst_pudp)))
@@ -357,12 +405,18 @@ static int dup_pud(int nid, p4d_t *dst_p4dp, p4d_t *src_p4dp,
 		}
 
 		if (pud_leaf(pud)) {
-			/* 1G block mapping: a 1G leaf is always far larger
-			 * than the ktext span (12M here, <=512M by the
-			 * single-PGD-entry feasibility check), so redirecting
-			 * it wholesale can never be right - share verbatim.
-			 * (It cannot happen for the kernel image today: the
-			 * image is mapped with 2M leaves.) */
+			/* A 1G leaf covering ktext cannot be redirected
+			 * wholesale (it is larger than the ktext span and
+			 * would also redirect unrelated mappings), so keep
+			 * any existing replica mapping and warn instead of
+			 * exposing the original page on this node.  The
+			 * kernel image is mapped with 2M leaves, so this is
+			 * not expected in practice. */
+			if (dup_addr_in_ktext(nid, addr, PUD_SIZE)) {
+				pr_warn_once("dup-pgt: node %d ktext covered by a 1G leaf %px; keeping existing replica mapping\n",
+					     nid, (void *)addr);
+				continue;
+			}
 			if (pud_val(READ_ONCE(*dst_pudp)) != pud_val(pud))
 				set_pud(dst_pudp, pud);
 		} else {
@@ -398,6 +452,11 @@ static int dup_p4d(int nid, pgd_t *dst_pgdp, pgd_t *src_pgdp,
 	do {
 		next = p4d_addr_end(addr, end);
 		if (p4d_none(READ_ONCE(*src_p4dp))) {
+			if (dup_addr_in_ktext(nid, addr, P4D_SIZE)) {
+				pr_warn_once("dup-pgt: node %d ktext P4D %px unexpectedly cleared; keeping existing replica mapping\n",
+					     nid, (void *)addr);
+				continue;
+			}
 			/* Source went away (vunmap): drop the copy as well,
 			 * same rationale as the pte-level clear above. */
 			if (!p4d_none(READ_ONCE(*dst_p4dp)))
@@ -444,8 +503,12 @@ static int dup_page_tables(int nid, unsigned long start, unsigned long end)
 	src_pgdp = pgd_offset_k(start);
 	do {
 		next = pgd_addr_end(addr, end);
-		if (pgd_none(READ_ONCE(*src_pgdp)))
+		if (pgd_none(READ_ONCE(*src_pgdp))) {
+			if (dup_addr_in_ktext(nid, addr, PGDIR_SIZE))
+				pr_warn_once("dup-pgt: node %d ktext PGD %px unexpectedly cleared; keeping existing replica mapping\n",
+					     nid, (void *)addr);
 			continue;
+		}
 
 		if (dup_p4d(nid, &root_entry, src_pgdp, addr, next))
 			return -ENOMEM;

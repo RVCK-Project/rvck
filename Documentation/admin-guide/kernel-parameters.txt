@@ -1112,9 +1112,9 @@
 
 	dupktext=	[RISCV]
 			Format: { on | off }
-			The per-NUMA-node replicas of kernel text and
-			module text (CONFIG_DUPKTEXT) stay inert until
-			this parameter selects a mode.
+			The per-NUMA-node replicas of kernel text
+			(CONFIG_DUPKTEXT; module text is not duplicated)
+			stay inert until this parameter selects a mode.
 			off	skip the per-node reservation entirely:
 				no memory is consumed and the feature
 				stays inert (default; cannot be enabled
