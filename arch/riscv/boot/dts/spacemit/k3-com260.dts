@@ -388,3 +388,7 @@
 	};
 };
 
+&combophy {
+	spacemit,apmu = <&syscon_apmu 0x14>;
+	status = "okay";
+};
