@@ -5,6 +5,7 @@
 
 #include <dt-bindings/clock/spacemit,k3-syscon.h>
 #include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/phy/phy.h>
 
 / {
 	compatible = "spacemit,k3";
@@ -1143,19 +1144,57 @@
 			status = "disabled";
 		};
 
-		usb3_portb_u2phy: phy@81500000 {
-			compatible = "spacemit,k3-usb2-phy";
-			reg = <0x0 0x81500000 0x0 0x200>;
-			#phy-cells = <0>;
+		pcie0_rc: pcie@80000000 {
+			compatible = "spacemit,k3-pcie";
+			reg = <0x0 0x80000000 0x0 0x00001000>,
+			      <0x0 0x80300000 0x0 0x00003f20>,
+			      <0x11 0x00000000 0x0 0x00010000>,
+			      <0x0 0x82900000 0x0 0x00001000>,
+			      <0x0 0x80100000 0x0 0x00001000>;
+			reg-names = "dbi", "atu", "config", "link", "dbi2";
+			device_type = "pci";
+			#address-cells = <3>;
+			#size-cells = <2>;
+			bus-range = <0x00 0xff>;
+			clocks = <&syscon_apmu CLK_APMU_PCIE_PORTA_SLV>,
+				 <&syscon_apmu CLK_APMU_PCIE_PORTA_MSTE>,
+				 <&syscon_apmu CLK_APMU_PCIE_PORTA_SLV>;
+			clock-names = "dbi", "mstr", "slv";
+			msi-parent = <&simsic>;
+			ranges = <0x01000000 0x00 0x00010000 0x11 0x00010000 0x0 0x00100000>,
+				 <0x02000000 0x0 0x00110000 0x11 0x00110000 0x0 0x7fef0000>,
+				 <0x43000000 0x18 0x00000000 0x18 0x00000000 0x1 0x00000000>;
+			resets = <&syscon_apmu RESET_APMU_PCIE_PORTA>,
+				 <&syscon_apmu RESET_APMU_PCIE_PORTA>,
+				 <&syscon_apmu RESET_APMU_PCIE_PORTA>;
+			reset-names = "dbi", "mstr", "slv";
+			max-link-speed = <3>;
+			linux,pci-domain = <0>;
+			spacemit,apmu = <&syscon_apmu 0x1f0>;
+			status = "disabled";
+
+			pcie0_port: pcie@0 {
+				device_type = "pci";
+				compatible = "pciclass,0604";
+				reg = <0x0 0x0 0x0 0x0 0x0>;
+				bus-range = <0x01 0xff>;
+				#address-cells = <3>;
+				#size-cells = <2>;
+				ranges;
+			};
+		};
+
+		combophy: phy@81d00000 {
+			compatible = "spacemit,k3-combo-phy";
+			reg = <0x0 0x81d00000 0x0 0x600000>;
+			#phy-cells = <2>;
+			spacemit,apb-spare = <&pll>;
 			status = "disabled";
 		};
 
-		usb3_portb_u3phy: phy@81f00000 {
-			compatible = "spacemit,k3-usb3-phy";
-			spacemit,syscon-apmu = <&syscon_apmu>;
-			spacemit,syscon-apb-spare = <&pll>;
-			reg = <0x0 0x81f00000 0x0 0x200>;
-			combo-usb-bit = <2>;
+		usb3_portb_u2phy: phy@81500000 {
+			compatible = "spacemit,k3-usb2-phy";
+			reg = <0x0 0x81500000 0x0 0x200>;
 			#phy-cells = <0>;
 			status = "disabled";
 		};
@@ -1170,8 +1209,6 @@
 			interrupt-parent = <&saplic>;
 			clocks = <&syscon_apmu CLK_APMU_USB3_PORTB_BUS>;
 			resets = <&syscon_apmu RESET_APMU_USB3_PORTB>;
-			phys = <&usb3_portb_u2phy>, <&usb3_portb_u3phy>;
-			phy-names = "usb2-phy", "usb3-phy";
 			phy_type = "utmi";
 			snps,dis_enblslpm_quirk;
 			snps,dis_u2_susphy_quirk;
