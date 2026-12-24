@@ -1339,7 +1339,7 @@ static DEFINE_SG2044_GATE(CLK_GATE_APB_SPI, clk_gate_apb_spi,
 
 static DEFINE_SG2044_GATE(CLK_GATE_AHB_SPIFMC, clk_gate_ahb_spifmc,
 			  clk_div_top_axi0_parent,
-			  CLK_SET_RATE_PARENT,
+			  CLK_SET_RATE_PARENT | CLK_IS_CRITICAL,
 			  0x004, 5, 0);
 
 static DEFINE_SG2044_GATE(CLK_GATE_APB_I2C, clk_gate_apb_i2c,
