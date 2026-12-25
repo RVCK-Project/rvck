@@ -88,6 +88,10 @@ contrib-stats/
 
 - 检查生成的 JSON 数据文件
 
+- 默认情况下采用贡献数作为统计方式并生成报告。如果要采用提交数作为统计方式并生成报告，可以设置环境变量 `DISPLAY_CONTRIB` 为 0。
+
+  示例：`DISPLAY_CONTRIB=0 python scripts/contrib_stats/company_stats.py --remote-url git@github.com:RVCK-Project/rvck.git`
+
 ### 2.2.3. 自定义配置
 
 - 修改机构配置

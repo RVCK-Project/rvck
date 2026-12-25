@@ -19,6 +19,10 @@ from collections import defaultdict
 from pathlib import Path
 
 DEBUG = os.getenv("DEBUG", "0") == "1"
+# DISPLAY_CONTRIB 环境变量用于控制在打印统计数据时，是按提交数方式显示还是按贡献度方式
+# 0: 采用提交数方式
+# 1: 采用贡献度方式(默认)
+DISPLAY_CONTRIB = os.getenv("DISPLAY_CONTRIB", "1") == "1"
 
 def dprint(*args, **kwargs):
     if DEBUG:
@@ -580,13 +584,13 @@ class ContribStats:
 
 ## 总体统计
 
-### 📊 累计代码修改概览
-
-目前 RVCK 基于统计起始点 `{stats['start_tag']}`，已累计合入 {stats['total_commits']} 个提交，累计合入的提交涉及代码修改：insert 🟢 +{stats.get('total_insertions', 0)} delete 🔴 -{stats.get('total_deletions', 0)} （截至 {stats['generated_at'][:10]}）。
-
 ### 📌 累计贡献概览
+"""
 
+        if DISPLAY_CONTRIB:
+            content += f"""
 目前 RVCK 基于统计起始点 `{stats['start_tag']}`，各机构累计有参与贡献工作量为 {stats['total_contribution']} 条记录（截至 {stats['generated_at'][:10]}），其中，{overview_text_contribution}。
+累计合入的提交涉及代码修改：insert 🟢 +{stats.get('total_insertions', 0)} delete 🔴 -{stats.get('total_deletions', 0)} （截至 {stats['generated_at'][:10]}）。
 
 ## 各机构参与贡献统计
 
@@ -594,19 +598,44 @@ class ContribStats:
 |------|--------|------|------------|----------------------|
 """
 
-        for company, count in sorted_companies_contribution:
-            company_stat = stats['companies_contribution'][company]
-            insertions = company_stat.get('insertions', 0)
-            deletions = company_stat.get('deletions', 0)
-            total_lines = insertions + deletions
-            if stats['total_contribution'] > 0:
-                percentage = (count / stats['total_contribution'] * 100)
-                # 生成简单的进度条
-                bar_length = int(percentage / 2)  # 50个字符对应100%
-                bar = "█" * bar_length + "░" * (50 - bar_length)
-                content += f"| [{company}](companies/{company}.md) | {count} | {percentage:.1f}% | `{bar}` | +{insertions}/-{deletions} ({total_lines}) |\n"
-            else:
-                content += f"| [{company}](companies/{company}.md) | {count} | 0.0% | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` | +{insertions}/-{deletions} ({total_lines}) |\n"
+            for company, count in sorted_companies_contribution:
+                company_stat = stats['companies_contribution'][company]
+                insertions = company_stat.get('insertions', 0)
+                deletions = company_stat.get('deletions', 0)
+                total_lines = insertions + deletions
+                if stats['total_contribution'] > 0:
+                    percentage = (count / stats['total_contribution'] * 100)
+                    # 生成简单的进度条
+                    bar_length = int(percentage / 2)  # 50个字符对应100%
+                    bar = "█" * bar_length + "░" * (50 - bar_length)
+                    content += f"| [{company}](companies/{company}.md) | {count} | {percentage:.1f}% | `{bar}` | +{insertions}/-{deletions} ({total_lines}) |\n"
+                else:
+                    content += f"| [{company}](companies/{company}.md) | {count} | 0.0% | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` | +{insertions}/-{deletions} ({total_lines}) |\n"
+
+        else:
+            content += f"""
+目前 RVCK 基于统计起始点 `{stats['start_tag']}`，已累计合入 {stats['total_commits']} 个提交（截至 {stats['generated_at'][:10]}），其中，{overview_text}。
+累计合入的提交涉及代码修改：insert 🟢 +{stats.get('total_insertions', 0)} delete 🔴 -{stats.get('total_deletions', 0)} （截至 {stats['generated_at'][:10]}）。
+
+## 各机构参与贡献统计
+
+| 机构 | 提交数 | 占比 | 可视化占比 | 代码修改行数 |
+|------|--------|------|------------|--------------|
+"""
+
+            for company, count in sorted_companies:
+                company_stat = stats['companies'][company]
+                insertions = company_stat.get('insertions', 0)
+                deletions = company_stat.get('deletions', 0)
+                total_lines = insertions + deletions
+                if stats['total_commits'] > 0:
+                    percentage = (count / stats['total_commits'] * 100)
+                    # 生成简单的进度条
+                    bar_length = int(percentage / 2)  # 50个字符对应100%
+                    bar = "█" * bar_length + "░" * (50 - bar_length)
+                    content += f"| [{company}](companies/{company}.md) | {count} | {percentage:.1f}% | `{bar}` | +{insertions}/-{deletions} ({total_lines}) |\n"
+                else:
+                    content += f"| [{company}](companies/{company}.md) | {count} | 0.0% | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` | +{insertions}/-{deletions} ({total_lines}) |\n"
 
         content += f"""
 ## 📈 可视化图表
@@ -616,11 +645,23 @@ pie title 各机构贡献占比
 """
 
         # 添加Mermaid饼图数据
-        for company, count in sorted_companies_contribution:
-            if count > 0 and stats['total_contribution'] > 0:
-                # 计算百分比
-                percentage = (count / stats['total_contribution'] * 100)
-                content += f'    "{company} ({count}, {percentage:.1f}%)" : {count}\n'
+        if DISPLAY_CONTRIB:
+            for company, count in sorted_companies_contribution:
+                if count > 0 and stats['total_contribution'] > 0:
+                    # 计算百分比
+                    percentage = (count / stats['total_contribution'] * 100)
+                    content += f'    "{company} ({count}, {percentage:.1f}%)" : {count}\n'
+        else:
+            for company, count in sorted_companies:
+                if count > 0 and stats['total_commits'] > 0:
+                    # 计算百分比
+                    percentage = (count / stats['total_commits'] * 100)
+                    content += f'    "{company} ({count}, {percentage:.1f}%)" : {count}\n'
+
+            # 添加无机构贡献的部分
+            if len(stats['no_company_commits']) > 0 and stats['total_commits'] > 0:
+                no_company_percentage = (len(stats['no_company_commits']) / stats['total_commits'] * 100)
+                content += f'    "其他 ({len(stats["no_company_commits"])}, {no_company_percentage:.1f}%)" : {len(stats["no_company_commits"])}\n'
 
         content += """```
 
@@ -635,7 +676,8 @@ pie title 各机构贡献占比
                 content += f"，特定签名：{', '.join(info['specific_emails'])}"
             content += "\n"
 
-        content += f"""
+        if DISPLAY_CONTRIB:
+            content += f"""
 ### 2.贡献归属规则
 
 贡献统计目前只面向对 RVCK 仓库有贡献的参与机构。
@@ -645,7 +687,19 @@ pie title 各机构贡献占比
 1. 如果提交的 Author 邮箱属于某机构，则该机构的贡献数量增加 1
 2. 如果提交的签名列表中出现的签名邮箱属于某机构，则该机构的贡献数量增加 1
 3. 针对每个提交，同一个机构的贡献如果出现多次则最多计 1 次
+"""
+        else:
+            content += f"""
+### 2.贡献归属规则
 
+贡献统计目前只面向对 RVCK 仓库有贡献的参与机构。
+
+在 RVCK 贡献机构范围中，贡献归属统计基于以下规则：
+
+1. 如果提交的签名列表中出现的签名邮箱属于某机构，则该机构的提交数量增加 1
+2. 针对每个提交，同一个机构的签名如果出现多次则最多计 1 次
+"""
+        content += f"""
 ### 3. 统计范围
 - 主分支: `{stats['main_branch']}`
 - 起始点: {stats['start_tag']}
@@ -657,7 +711,7 @@ pie title 各机构贡献占比
 
 - **统计分支**: `contrib-stats`
 - **统计脚本**: [scripts/contrib_stats/](scripts/contrib_stats/)
-- **更新方式**: 手动/定时触发，脚本更新时自动触发
+- **更新方式**: `contrib-stats` 分支有更新时自动触发统计脚本执行。
 - **原始数据**: [data/latest.json](data/latest.json)
 
 ---
