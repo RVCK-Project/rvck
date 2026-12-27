@@ -24,7 +24,7 @@
 		regulator-boot-on;
 		regulator-min-microvolt = <12000000>;
 		regulator-max-microvolt = <12000000>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	aux_5v: aux_5v {
@@ -35,7 +35,7 @@
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
 		vin-supply = <&p12v>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	aux_3v3: aux_3v3 {
@@ -68,7 +68,7 @@
 		regulator-min-microvolt = <3300000>;
 		regulator-max-microvolt = <3300000>;
 		vin-supply = <&p12v>;
-		status = "disabled";
+		status = "okay";
 	};
 };
 
@@ -96,6 +96,7 @@
 		status = "okay";
 
 		vcc_sys-supply = <&aux_5v>;
+		dcdc5-supply = <&buck5>;
 
 		regulators {
 			compatible = "spacemit,p1,regulator";
@@ -285,6 +286,52 @@
 			bias-disable;
 			drive-strength = <25>;
 			power-source = <1800>;
+		};
+	};
+};
+
+&qspi {
+	pinctrl-names = "default";
+	pinctrl-0 = <&qspi_cfg>;
+	status = "okay";
+
+	flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <26500000>;
+		spi-rx-bus-width = <4>;
+		spi-tx-bus-width = <4>;
+		vcc-supply = <&aldo2>; /* PMIC_VCC1V8_QSPI */
+		m25p,fast-read;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			bootinfo@0 {
+				reg = <0x0 0x20000>;
+			};
+
+			fsbl@20000 {
+				reg = <0x20000 0x80000>;
+			};
+
+			env@a0000 {
+				reg = <0xa0000 0x10000>;
+			};
+
+			esos@b0000 {
+				reg = <0xb0000 0x100000>;
+			};
+
+			opensbi@1b0000 {
+				reg = <0x1b0000 0x60000>;
+			};
+
+			uboot@210000 {
+				reg = <0x210000 0x5f0000>;
+			};
 		};
 	};
 };
