@@ -1,8 +1,8 @@
 {
-  "total_commits": 2228,
-  "commits_with_company": 2115,
-  "total_insertions": 1787888,
-  "total_deletions": 125130,
+  "total_commits": 2247,
+  "commits_with_company": 2134,
+  "total_insertions": 1788139,
+  "total_deletions": 126941,
   "companies": {
     "超睿科技": {
       "count": 96,
@@ -1450,10 +1450,224 @@
       ]
     },
     "进迭时空": {
-      "count": 170,
-      "insertions": 47190,
-      "deletions": 12000,
+      "count": 185,
+      "insertions": 47383,
+      "deletions": 13620,
       "commits": [
+        {
+          "hash": "e7dbfce84a97110587499956501189eb515f6fd4",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-15 17:57:00 +0800",
+          "subject": "riscv: configs: Enable SPI_FSL_QUADSPI for SpacemiT K1 K3 QSPI",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "23cbb18c523c58a2e7e437a4760d35fc1d39b5f0",
+          "author_name": "Andre Heider",
+          "author_email": "a.heider@gmail.com",
+          "date": "2026-05-13 09:19:51 +0200",
+          "subject": "riscv: dts: spacemit: k1-musepi-pro: enable QSPI and add SPI NOR",
+          "insertions": 37,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Andre Heider <a.heider@gmail.com>",
+            "Signed-off-by: Yixun Lan <dlan@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Andre Heider <a.heider@gmail.com>"
+          ]
+        },
+        {
+          "hash": "fbcc455510a85b43cbbf8ba832098d104a7fd11a",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-15 14:08:04 +0800",
+          "subject": "riscv: dts: spacemit: convert K1 QSPI to the fsl-qspi binding",
+          "insertions": 2,
+          "deletions": 17,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "139d39cbc620be16ffacb33b0f8059731efffac2",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-15 12:01:17 +0800",
+          "subject": "riscv: dts: spacemit: enable the K3 Pico PMIC supply path",
+          "insertions": 4,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "1041cb253f162fc16df1759f8392a0f2339274bb",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-10 14:03:52 +0800",
+          "subject": "riscv: dts: spacemit: add qspi for K3",
+          "insertions": 66,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "1aeb68eb546dd6aa84e7713dfff9f194ba8f8dbf",
+          "author_name": "Frieder Schrempf",
+          "author_email": "frieder.schrempf@kontron.de",
+          "date": "2026-09-17 16:10:15 +0200",
+          "subject": "spi: fsl-qspi: Reprogram the clock rate when the operation frequency changes",
+          "insertions": 4,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Frieder Schrempf <frieder.schrempf@kontron.de>"
+          ]
+        },
+        {
+          "hash": "c6fd9f7e025ff1350ba5cc9740c67ea67e0990a2",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:05 -0500",
+          "subject": "spi: fsl-qspi: support the SpacemiT K1 SoC",
+          "insertions": 13,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "b9367e6979231e3401f3981a37f3f6e4c4b35f7d",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:04 -0500",
+          "subject": "spi: fsl-qspi: introduce sfa_size devtype data",
+          "insertions": 12,
+          "deletions": 10,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "e96f07856d076e0ca280a37c39f49d4bab660eac",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:03 -0500",
+          "subject": "spi: fsl-qspi: add a clock disable quirk",
+          "insertions": 17,
+          "deletions": 4,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "85c2aa8a32a0b1df1c512e6c0465c3df6c5d9a5c",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:01 -0500",
+          "subject": "spi: fsl-qspi: add optional reset support",
+          "insertions": 12,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "c3229702bb4c1d40160e32284cfe27dc2bba8c71",
+          "author_name": "Zhengyu He",
+          "author_email": "hezhy472013@gmail.com",
+          "date": "2026-05-21 22:44:45 +0800",
+          "subject": "spi: dt-bindings: fsl-qspi: support SpacemiT K3",
+          "insertions": 3,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Cody Kang <cody.kang.hk@outlook.com>",
+            "Signed-off-by: Zhengyu He <hezhy472013@gmail.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Zhengyu He <hezhy472013@gmail.com>"
+          ]
+        },
+        {
+          "hash": "26bcc076b9a4b1ca825f7afd7463522d977bcad5",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:00 -0500",
+          "subject": "spi: dt-bindings: fsl-qspi: add optional resets",
+          "insertions": 17,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "d64f5af460da6f1df9883039c62b45fa8b4a4c2c",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:29:59 -0500",
+          "subject": "spi: dt-bindings: fsl-qspi: support SpacemiT K1",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "be2e4dd5dec5577e1e0f5e8a2b56c03806a59eae",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-15 15:19:16 +0800",
+          "subject": "Revert \"driver: k1: add qspi driver support for spacemit k1\"",
+          "insertions": 0,
+          "deletions": 1581,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "b110a6184f083b43280f11f7c86c926d35c12a33",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-22 15:05:56 +0800",
+          "subject": "riscv: rvck_defconfig: enable K1 I2C, P1 PMIC and SDHCI drivers",
+          "insertions": 4,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
         {
           "hash": "5024de2620a1cf39c03e3d9855596ef90e1ff04a",
           "author_name": "Chunyan Zhang",
@@ -3910,15 +4124,15 @@
       ]
     },
     "中兴通讯": {
-      "count": 638,
-      "insertions": 42210,
-      "deletions": 10042,
+      "count": 642,
+      "insertions": 42268,
+      "deletions": 10233,
       "commits": [
         {
-          "hash": "5f2b748183bd1ce855eb563004e2526059fa63a0",
+          "hash": "4fd42d0af0c18f7d20534b30bc43820da1605956",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-12-25 16:35:45 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -3932,10 +4146,10 @@
           ]
         },
         {
-          "hash": "735c6f142dd7011d1c2140a242c892ef9af4d5d5",
+          "hash": "7855e5512fa5466cfee73921a128ecdb7399b90b",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-12-25 16:35:45 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -3948,10 +4162,10 @@
           ]
         },
         {
-          "hash": "7ea77d772c7641adead00ae8794ac46805041564",
+          "hash": "4eadd0e32ef1af7cbd1839bf4288d36999dab4b9",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-12-25 16:35:44 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -3961,6 +4175,64 @@
             "Signed-off-by: yechao-w <wang.yechao255@zte.com.cn>",
             "Signed-off-by: Yanteng Si <si.yanteng@linux.dev>",
             "Mayuresh Chitale <mchitale@ventanamicro.com>"
+          ]
+        },
+        {
+          "hash": "eee4ebbab658705f6a9f0936f2642548bd4fcb3e",
+          "author_name": "Lv Yating",
+          "author_email": "lv.yating@zte.com.cn",
+          "date": "2026-12-23 14:08:20 +0800",
+          "subject": "Revert \"drivers: Add ACPI support for thead-c900-aclint-sswi\"",
+          "insertions": 0,
+          "deletions": 175,
+          "signatures": [
+            "Signed-off-by: Lv Yating <lv.yating@zte.com.cn>",
+            "Lv Yating <lv.yating@zte.com.cn>"
+          ]
+        },
+        {
+          "hash": "320c8aa1935293e0a07c27ec06b04d18f637575b",
+          "author_name": "JinRui",
+          "author_email": "jinrui@haiwei.tech",
+          "date": "2026-08-11 08:15:13 +0000",
+          "subject": "riscv: report Zfhmin/Zvfhmin when Zfh/Zvfh are present",
+          "insertions": 42,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: JinRui <jinrui@haiwei.tech>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Ye Zhihao <ye.zhihao1@zte.com.cn>",
+            "JinRui <jinrui@haiwei.tech>"
+          ]
+        },
+        {
+          "hash": "2abcb217047cda7fc8685c8a2ea64ed459afed7d",
+          "author_name": "Clément Léger",
+          "author_email": "cleger@rivosinc.com",
+          "date": "2025-05-27 12:00:00 +0200",
+          "subject": "riscv: cpufeature: add validation for zfa, zfh and zfhmin",
+          "insertions": 3,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Clément Léger <cleger@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Ye Zhihao <ye.zhihao1@zte.com.cn>",
+            "Clément Léger <cleger@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "d1c1f0797fe637e354cbb180b5e790dc3cd881f5",
+          "author_name": "Vivian Wang",
+          "author_email": "wangruikang@iscas.ac.cn",
+          "date": "2026-08-07 19:24:32 -0600",
+          "subject": "riscv: cmpxchg: Use .option arch for Zacas and Zabha",
+          "insertions": 13,
+          "deletions": 7,
+          "signatures": [
+            "Signed-off-by: Vivian Wang <wangruikang@iscas.ac.cn>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Ye Zhihao <ye.zhihao1@zte.com.cn>",
+            "Vivian Wang <wangruikang@iscas.ac.cn>"
           ]
         },
         {
@@ -13977,10 +14249,10 @@
       "deletions": 20474,
       "commits": [
         {
-          "hash": "d8b78761f1951ffed7cd5517420b036bb36fabb0",
+          "hash": "2145e11e573dcaeaf38e44a13dd8122f025395f3",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-12-25 16:35:45 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -13992,10 +14264,10 @@
           ]
         },
         {
-          "hash": "17e767ff341d68288e24f1311c333d11625672a2",
+          "hash": "9aaa581c90d64ddc3199ec1b209d30d047d23a00",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-25 16:35:44 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -14008,10 +14280,10 @@
           ]
         },
         {
-          "hash": "cd779515399db75b082c95df4c62912fd3e08381",
+          "hash": "fbd2fe7d060d09cd5d09910c08db3289ca55b71b",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-25 16:35:44 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -33856,7 +34128,7 @@
       ]
     }
   ],
-  "total_contribution": 2295,
+  "total_contribution": 2315,
   "companies_contribution": {
     "超睿科技": {
       "count": 98,
@@ -33864,10 +34136,10 @@
       "deletions": 877,
       "commits": [
         {
-          "hash": "d8b78761f1951ffed7cd5517420b036bb36fabb0",
+          "hash": "2145e11e573dcaeaf38e44a13dd8122f025395f3",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-12-25 16:35:45 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -35332,10 +35604,224 @@
       ]
     },
     "进迭时空": {
-      "count": 170,
-      "insertions": 47190,
-      "deletions": 12000,
+      "count": 185,
+      "insertions": 47383,
+      "deletions": 13620,
       "commits": [
+        {
+          "hash": "e7dbfce84a97110587499956501189eb515f6fd4",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-15 17:57:00 +0800",
+          "subject": "riscv: configs: Enable SPI_FSL_QUADSPI for SpacemiT K1 K3 QSPI",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "23cbb18c523c58a2e7e437a4760d35fc1d39b5f0",
+          "author_name": "Andre Heider",
+          "author_email": "a.heider@gmail.com",
+          "date": "2026-05-13 09:19:51 +0200",
+          "subject": "riscv: dts: spacemit: k1-musepi-pro: enable QSPI and add SPI NOR",
+          "insertions": 37,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Andre Heider <a.heider@gmail.com>",
+            "Signed-off-by: Yixun Lan <dlan@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Andre Heider <a.heider@gmail.com>"
+          ]
+        },
+        {
+          "hash": "fbcc455510a85b43cbbf8ba832098d104a7fd11a",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-15 14:08:04 +0800",
+          "subject": "riscv: dts: spacemit: convert K1 QSPI to the fsl-qspi binding",
+          "insertions": 2,
+          "deletions": 17,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "139d39cbc620be16ffacb33b0f8059731efffac2",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-15 12:01:17 +0800",
+          "subject": "riscv: dts: spacemit: enable the K3 Pico PMIC supply path",
+          "insertions": 4,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "1041cb253f162fc16df1759f8392a0f2339274bb",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-10 14:03:52 +0800",
+          "subject": "riscv: dts: spacemit: add qspi for K3",
+          "insertions": 66,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "1aeb68eb546dd6aa84e7713dfff9f194ba8f8dbf",
+          "author_name": "Frieder Schrempf",
+          "author_email": "frieder.schrempf@kontron.de",
+          "date": "2026-09-17 16:10:15 +0200",
+          "subject": "spi: fsl-qspi: Reprogram the clock rate when the operation frequency changes",
+          "insertions": 4,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Frieder Schrempf <frieder.schrempf@kontron.de>"
+          ]
+        },
+        {
+          "hash": "c6fd9f7e025ff1350ba5cc9740c67ea67e0990a2",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:05 -0500",
+          "subject": "spi: fsl-qspi: support the SpacemiT K1 SoC",
+          "insertions": 13,
+          "deletions": 1,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "b9367e6979231e3401f3981a37f3f6e4c4b35f7d",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:04 -0500",
+          "subject": "spi: fsl-qspi: introduce sfa_size devtype data",
+          "insertions": 12,
+          "deletions": 10,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "e96f07856d076e0ca280a37c39f49d4bab660eac",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:03 -0500",
+          "subject": "spi: fsl-qspi: add a clock disable quirk",
+          "insertions": 17,
+          "deletions": 4,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "85c2aa8a32a0b1df1c512e6c0465c3df6c5d9a5c",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:01 -0500",
+          "subject": "spi: fsl-qspi: add optional reset support",
+          "insertions": 12,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "c3229702bb4c1d40160e32284cfe27dc2bba8c71",
+          "author_name": "Zhengyu He",
+          "author_email": "hezhy472013@gmail.com",
+          "date": "2026-05-21 22:44:45 +0800",
+          "subject": "spi: dt-bindings: fsl-qspi: support SpacemiT K3",
+          "insertions": 3,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Cody Kang <cody.kang.hk@outlook.com>",
+            "Signed-off-by: Zhengyu He <hezhy472013@gmail.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Zhengyu He <hezhy472013@gmail.com>"
+          ]
+        },
+        {
+          "hash": "26bcc076b9a4b1ca825f7afd7463522d977bcad5",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:30:00 -0500",
+          "subject": "spi: dt-bindings: fsl-qspi: add optional resets",
+          "insertions": 17,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "d64f5af460da6f1df9883039c62b45fa8b4a4c2c",
+          "author_name": "Alex Elder",
+          "author_email": "elder@riscstar.com",
+          "date": "2025-10-27 08:29:59 -0500",
+          "subject": "spi: dt-bindings: fsl-qspi: support SpacemiT K1",
+          "insertions": 1,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Alex Elder <elder@riscstar.com>",
+            "Signed-off-by: Mark Brown <broonie@kernel.org>",
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Alex Elder <elder@riscstar.com>"
+          ]
+        },
+        {
+          "hash": "be2e4dd5dec5577e1e0f5e8a2b56c03806a59eae",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-15 15:19:16 +0800",
+          "subject": "Revert \"driver: k1: add qspi driver support for spacemit k1\"",
+          "insertions": 0,
+          "deletions": 1581,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
+        {
+          "hash": "b110a6184f083b43280f11f7c86c926d35c12a33",
+          "author_name": "Chunyan Zhang",
+          "author_email": "chunyan.zhang@linux.spacemit.com",
+          "date": "2026-12-22 15:05:56 +0800",
+          "subject": "riscv: rvck_defconfig: enable K1 I2C, P1 PMIC and SDHCI drivers",
+          "insertions": 4,
+          "deletions": 0,
+          "signatures": [
+            "Signed-off-by: Chunyan Zhang <chunyan.zhang@linux.spacemit.com>",
+            "Chunyan Zhang <chunyan.zhang@linux.spacemit.com>"
+          ]
+        },
         {
           "hash": "5024de2620a1cf39c03e3d9855596ef90e1ff04a",
           "author_name": "Chunyan Zhang",
@@ -37792,15 +38278,15 @@
       ]
     },
     "中兴通讯": {
-      "count": 638,
-      "insertions": 42210,
-      "deletions": 10042,
+      "count": 642,
+      "insertions": 42268,
+      "deletions": 10233,
       "commits": [
         {
-          "hash": "5f2b748183bd1ce855eb563004e2526059fa63a0",
+          "hash": "4fd42d0af0c18f7d20534b30bc43820da1605956",
           "author_name": "Ben Dooks",
           "author_email": "ben.dooks@codethink.co.uk",
-          "date": "2026-12-25 16:35:45 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] riscv: save the SR_SUM status over switches",
           "insertions": 0,
           "deletions": 0,
@@ -37814,10 +38300,10 @@
           ]
         },
         {
-          "hash": "735c6f142dd7011d1c2140a242c892ef9af4d5d5",
+          "hash": "7855e5512fa5466cfee73921a128ecdb7399b90b",
           "author_name": "Atish Patra",
           "author_email": "atishp@rivosinc.com",
-          "date": "2026-12-25 16:35:45 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit",
           "insertions": 0,
           "deletions": 0,
@@ -37830,10 +38316,10 @@
           ]
         },
         {
-          "hash": "7ea77d772c7641adead00ae8794ac46805041564",
+          "hash": "4eadd0e32ef1af7cbd1839bf4288d36999dab4b9",
           "author_name": "Mayuresh Chitale",
           "author_email": "mchitale@ventanamicro.com",
-          "date": "2026-12-25 16:35:44 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Add kvm_vcpu_config",
           "insertions": 0,
           "deletions": 0,
@@ -37843,6 +38329,64 @@
             "Signed-off-by: yechao-w <wang.yechao255@zte.com.cn>",
             "Signed-off-by: Yanteng Si <si.yanteng@linux.dev>",
             "Mayuresh Chitale <mchitale@ventanamicro.com>"
+          ]
+        },
+        {
+          "hash": "eee4ebbab658705f6a9f0936f2642548bd4fcb3e",
+          "author_name": "Lv Yating",
+          "author_email": "lv.yating@zte.com.cn",
+          "date": "2026-12-23 14:08:20 +0800",
+          "subject": "Revert \"drivers: Add ACPI support for thead-c900-aclint-sswi\"",
+          "insertions": 0,
+          "deletions": 175,
+          "signatures": [
+            "Signed-off-by: Lv Yating <lv.yating@zte.com.cn>",
+            "Lv Yating <lv.yating@zte.com.cn>"
+          ]
+        },
+        {
+          "hash": "320c8aa1935293e0a07c27ec06b04d18f637575b",
+          "author_name": "JinRui",
+          "author_email": "jinrui@haiwei.tech",
+          "date": "2026-08-11 08:15:13 +0000",
+          "subject": "riscv: report Zfhmin/Zvfhmin when Zfh/Zvfh are present",
+          "insertions": 42,
+          "deletions": 6,
+          "signatures": [
+            "Signed-off-by: JinRui <jinrui@haiwei.tech>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Ye Zhihao <ye.zhihao1@zte.com.cn>",
+            "JinRui <jinrui@haiwei.tech>"
+          ]
+        },
+        {
+          "hash": "2abcb217047cda7fc8685c8a2ea64ed459afed7d",
+          "author_name": "Clément Léger",
+          "author_email": "cleger@rivosinc.com",
+          "date": "2025-05-27 12:00:00 +0200",
+          "subject": "riscv: cpufeature: add validation for zfa, zfh and zfhmin",
+          "insertions": 3,
+          "deletions": 3,
+          "signatures": [
+            "Signed-off-by: Clément Léger <cleger@rivosinc.com>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Ye Zhihao <ye.zhihao1@zte.com.cn>",
+            "Clément Léger <cleger@rivosinc.com>"
+          ]
+        },
+        {
+          "hash": "d1c1f0797fe637e354cbb180b5e790dc3cd881f5",
+          "author_name": "Vivian Wang",
+          "author_email": "wangruikang@iscas.ac.cn",
+          "date": "2026-08-07 19:24:32 -0600",
+          "subject": "riscv: cmpxchg: Use .option arch for Zacas and Zabha",
+          "insertions": 13,
+          "deletions": 7,
+          "signatures": [
+            "Signed-off-by: Vivian Wang <wangruikang@iscas.ac.cn>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Ye Zhihao <ye.zhihao1@zte.com.cn>",
+            "Vivian Wang <wangruikang@iscas.ac.cn>"
           ]
         },
         {
@@ -47859,10 +48403,10 @@
       "deletions": 25820,
       "commits": [
         {
-          "hash": "d8b78761f1951ffed7cd5517420b036bb36fabb0",
+          "hash": "2145e11e573dcaeaf38e44a13dd8122f025395f3",
           "author_name": "Xie Bo",
           "author_email": "xb@ultrarisc.com",
-          "date": "2026-12-25 16:35:45 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Serialize IMSIC attributes with vCPU migration",
           "insertions": 0,
           "deletions": 0,
@@ -47874,10 +48418,10 @@
           ]
         },
         {
-          "hash": "17e767ff341d68288e24f1311c333d11625672a2",
+          "hash": "9aaa581c90d64ddc3199ec1b209d30d047d23a00",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-25 16:35:44 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -47890,10 +48434,10 @@
           ]
         },
         {
-          "hash": "cd779515399db75b082c95df4c62912fd3e08381",
+          "hash": "fbd2fe7d060d09cd5d09910c08db3289ca55b71b",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-25 16:35:44 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -58407,15 +58951,15 @@
       ]
     },
     "软件所": {
-      "count": 685,
-      "insertions": 1456776,
-      "deletions": 64949,
+      "count": 686,
+      "insertions": 1456789,
+      "deletions": 64956,
       "commits": [
         {
-          "hash": "17e767ff341d68288e24f1311c333d11625672a2",
+          "hash": "9aaa581c90d64ddc3199ec1b209d30d047d23a00",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-25 16:35:44 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_has_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -58428,10 +58972,10 @@
           ]
         },
         {
-          "hash": "cd779515399db75b082c95df4c62912fd3e08381",
+          "hash": "fbd2fe7d060d09cd5d09910c08db3289ca55b71b",
           "author_name": "Jiakai Xu",
           "author_email": "jiakaipeanut@gmail.com",
-          "date": "2026-12-25 16:35:44 +0800",
+          "date": "2026-12-27 23:47:27 +0800",
           "subject": "[DROPPED] RISC-V: KVM: Fix null pointer dereference in kvm_riscv_aia_imsic_rw_attr()",
           "insertions": 0,
           "deletions": 0,
@@ -58441,6 +58985,21 @@
             "Signed-off-by: Anup Patel <anup@brainfault.org>",
             "Signed-off-by: ZhenXing Zhu <zhenxing.zhu@linux.alibaba.com>",
             "Jiakai Xu <jiakaipeanut@gmail.com>"
+          ]
+        },
+        {
+          "hash": "d1c1f0797fe637e354cbb180b5e790dc3cd881f5",
+          "author_name": "Vivian Wang",
+          "author_email": "wangruikang@iscas.ac.cn",
+          "date": "2026-08-07 19:24:32 -0600",
+          "subject": "riscv: cmpxchg: Use .option arch for Zacas and Zabha",
+          "insertions": 13,
+          "deletions": 7,
+          "signatures": [
+            "Signed-off-by: Vivian Wang <wangruikang@iscas.ac.cn>",
+            "Signed-off-by: Paul Walmsley <pjw@kernel.org>",
+            "Signed-off-by: Ye Zhihao <ye.zhihao1@zte.com.cn>",
+            "Vivian Wang <wangruikang@iscas.ac.cn>"
           ]
         },
         {
@@ -68841,8 +69400,8 @@
       ]
     }
   },
-  "generated_at": "2026-12-25 16:34:42",
+  "generated_at": "2026-12-27 23:46:27",
   "main_branch": "rvck-6.6",
-  "main_commit": "4b82f0e0",
+  "main_commit": "61803e25",
   "start_tag": "v6.6.163"
 }

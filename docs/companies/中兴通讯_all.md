@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 638</li>
-<li><strong>统计时间</strong>: 2026-12-25 16:34:42</li>
+<li><strong>贡献提交数</strong>: 642</li>
+<li><strong>统计时间</strong>: 2026-12-27 23:46:27</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,9 +18,13 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
-| [5f2b7481](https://github.com/RVCK-Project/rvck/commit/5f2b748183bd1ce855eb563004e2526059fa63a0) | 2026-12-25 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
-| [735c6f14](https://github.com/RVCK-Project/rvck/commit/735c6f142dd7011d1c2140a242c892ef9af4d5d5) | 2026-12-25 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
-| [7ea77d77](https://github.com/RVCK-Project/rvck/commit/7ea77d772c7641adead00ae8794ac46805041564) | 2026-12-25 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [4fd42d0a](https://github.com/RVCK-Project/rvck/commit/4fd42d0af0c18f7d20534b30bc43820da1605956) | 2026-12-27 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches |
+| [7855e551](https://github.com/RVCK-Project/rvck/commit/7855e5512fa5466cfee73921a128ecdb7399b90b) | 2026-12-27 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit |
+| [4eadd0e3](https://github.com/RVCK-Project/rvck/commit/4eadd0e32ef1af7cbd1839bf4288d36999dab4b9) | 2026-12-27 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config |
+| [eee4ebba](https://github.com/RVCK-Project/rvck/commit/eee4ebbab658705f6a9f0936f2642548bd4fcb3e) | 2026-12-23 | Lv Yating | Revert "drivers: Add ACPI support for thead-c900-aclint-sswi" |
+| [320c8aa1](https://github.com/RVCK-Project/rvck/commit/320c8aa1935293e0a07c27ec06b04d18f637575b) | 2026-08-11 | JinRui | riscv: report Zfhmin/Zvfhmin when Zfh/Zvfh are present |
+| [2abcb217](https://github.com/RVCK-Project/rvck/commit/2abcb217047cda7fc8685c8a2ea64ed459afed7d) | 2025-05-27 | Clément Léger | riscv: cpufeature: add validation for zfa, zfh and zfhmin |
+| [d1c1f079](https://github.com/RVCK-Project/rvck/commit/d1c1f0797fe637e354cbb180b5e790dc3cd881f5) | 2026-08-07 | Vivian Wang | riscv: cmpxchg: Use .option arch for Zacas and Zabha |
 | [baa49018](https://github.com/RVCK-Project/rvck/commit/baa490181c036685bdd1eac831a618cc41c85318) | 2023-09-07 | Song Shuai | riscv: kexec: Remove -fPIE for PURGATORY_CFLAGS |
 | [ea05220a](https://github.com/RVCK-Project/rvck/commit/ea05220abc6633140bc64d35a7724cb10bc91673) | 2023-09-07 | Song Shuai | riscv: kexec: Cleanup riscv_kexec_relocate |
 | [96b05ed9](https://github.com/RVCK-Project/rvck/commit/96b05ed908e8d7d8e94293dedba0e95505c03d8f) | 2025-06-06 | Kuan-Wei Chiu | riscv: optimize gcd() performance on RISC-V without Zbb extension |
@@ -658,7 +662,7 @@
 | [9484507d](https://github.com/RVCK-Project/rvck/commit/9484507d345adbd27e71197ef77cd689044ef09f) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for Svadu FWFT features |
 ---
 
-**共 638 条提交（显示全部）**
+**共 642 条提交（显示全部）**
 
 [分页显示](中兴通讯.md) | [纯文本视图](中兴通讯_commits.txt)
 ## 🔙 返回
@@ -667,5 +671,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-25 16:34:42*
-*数据来源: 主分支 rvck-6.6@4b82f0e0*
+*本页面最后更新于 2026-12-27 23:46:27*
+*数据来源: 主分支 rvck-6.6@61803e25*

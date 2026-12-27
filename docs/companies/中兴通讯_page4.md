@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 638</li>
-<li><strong>统计时间</strong>: 2026-12-25 16:34:42</li>
+<li><strong>贡献提交数</strong>: 642</li>
+<li><strong>统计时间</strong>: 2026-12-27 23:46:27</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,6 +18,10 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [53572147](https://github.com/RVCK-Project/rvck/commit/53572147e723c7f09e5965fa44687ed19627d398) | 2023-09-13 | Jason Gunthorpe | iommu: Add IOMMU_DOMAIN_PLATFORM for S390 |
+| [062ee0a6](https://github.com/RVCK-Project/rvck/commit/062ee0a67d8f631dbab2d56fc3a8c609110a7cba) | 2023-09-13 | Jason Gunthorpe | iommu: Add IOMMU_DOMAIN_PLATFORM |
+| [3befa927](https://github.com/RVCK-Project/rvck/commit/3befa92714fe80a9cb5521158917af716047829c) | 2023-09-13 | Jason Gunthorpe | iommu: Add iommu_ops-\>identity_domain |
+| [9f6a5e6c](https://github.com/RVCK-Project/rvck/commit/9f6a5e6ca51f33d47079ce6852e6aac41cdf38f4) | 2025-07-29 | gaorui | Revert "iommu: Handle race with default domain setup" |
 | [4dbabe73](https://github.com/RVCK-Project/rvck/commit/4dbabe73fd34e5459a49030dcbfce532bd24617b) | 2024-04-09 | Baoquan He | kexec: fix the unexpected kexec_dprintk() macro |
 | [9074ec58](https://github.com/RVCK-Project/rvck/commit/9074ec5864674a6887a285e5f16f6f93e2a4bfb7) | 2024-07-30 | Sunil V L | kexec_file, parisc: print out debugging message if required |
 | [7a71237f](https://github.com/RVCK-Project/rvck/commit/7a71237fa1aea63dba22e9ab797cb7bd5ace58e0) | 2023-12-13 | Baoquan He | kexec_file, power: print out debugging message if required |
@@ -58,7 +62,7 @@
 | [9484507d](https://github.com/RVCK-Project/rvck/commit/9484507d345adbd27e71197ef77cd689044ef09f) | 2026-07-13 | Inochi Amaoto | RISC-V: KVM: Add support for Svadu FWFT features |
 ---
 
-**共 638 条提交，显示 601-638**
+**共 642 条提交，显示 601-642**
 
 [1](中兴通讯.md) [2](中兴通讯_page2.md) [3](中兴通讯_page3.md) **[4]**
 
@@ -69,5 +73,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-25 16:34:42*
-*数据来源: 主分支 rvck-6.6@4b82f0e0*
+*本页面最后更新于 2026-12-27 23:46:27*
+*数据来源: 主分支 rvck-6.6@61803e25*

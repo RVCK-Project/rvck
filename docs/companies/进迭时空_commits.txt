@@ -1,9 +1,24 @@
 # 进迭时空 提交列表（纯文本视图）
-# 共 170 个提交
-# 生成时间: 2026-12-25 16:34:42
+# 共 185 个提交
+# 生成时间: 2026-12-27 23:46:27
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
+e7dbfce8 | 2026-12-15 | Chunyan Zhang | riscv: configs: Enable SPI_FSL_QUADSPI for SpacemiT K1 K3 QSPI
+23cbb18c | 2026-05-13 | Andre Heider | riscv: dts: spacemit: k1-musepi-pro: enable QSPI and add SPI NOR
+fbcc4555 | 2026-12-15 | Chunyan Zhang | riscv: dts: spacemit: convert K1 QSPI to the fsl-qspi binding
+139d39cb | 2026-12-15 | Chunyan Zhang | riscv: dts: spacemit: enable the K3 Pico PMIC supply path
+1041cb25 | 2026-12-10 | Chunyan Zhang | riscv: dts: spacemit: add qspi for K3
+1aeb68eb | 2026-09-17 | Frieder Schrempf | spi: fsl-qspi: Reprogram the clock rate when the operation frequency changes
+c6fd9f7e | 2025-10-27 | Alex Elder | spi: fsl-qspi: support the SpacemiT K1 SoC
+b9367e69 | 2025-10-27 | Alex Elder | spi: fsl-qspi: introduce sfa_size devtype data
+e96f0785 | 2025-10-27 | Alex Elder | spi: fsl-qspi: add a clock disable quirk
+85c2aa8a | 2025-10-27 | Alex Elder | spi: fsl-qspi: add optional reset support
+c3229702 | 2026-05-21 | Zhengyu He | spi: dt-bindings: fsl-qspi: support SpacemiT K3
+26bcc076 | 2025-10-27 | Alex Elder | spi: dt-bindings: fsl-qspi: add optional resets
+d64f5af4 | 2025-10-27 | Alex Elder | spi: dt-bindings: fsl-qspi: support SpacemiT K1
+be2e4dd5 | 2026-12-15 | Chunyan Zhang | Revert "driver: k1: add qspi driver support for spacemit k1"
+b110a618 | 2026-12-22 | Chunyan Zhang | riscv: rvck_defconfig: enable K1 I2C, P1 PMIC and SDHCI drivers
 5024de26 | 2026-12-17 | Chunyan Zhang | riscv: spacemit: Rename SOC_SPACEMIT to ARCH_SPACEMIT
 b54aadc1 | 2026-12-03 | Chunyan Zhang | riscv: rvck_defconfig: enable K3 pinctrl
 03d793a7 | 2026-05-21 | Yixun Lan | riscv: dts: spacemit: k3: Add pwm support

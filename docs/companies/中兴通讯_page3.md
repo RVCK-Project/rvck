@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 638</li>
-<li><strong>统计时间</strong>: 2026-12-25 16:34:42</li>
+<li><strong>贡献提交数</strong>: 642</li>
+<li><strong>统计时间</strong>: 2026-12-27 23:46:27</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,6 +18,10 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [307d0149](https://github.com/RVCK-Project/rvck/commit/307d01491edba9f3126380577aaaa7e8164ee112) | 2025-12-31 | Yicong Yang | arm64: topology: Support SMT control on ACPI based system |
+| [e3d9e13d](https://github.com/RVCK-Project/rvck/commit/e3d9e13dabc6242e1eb9e86a05216f2e9df93466) | 2025-12-31 | Yicong Yang | arch_topology: Support SMT control for OF based system |
+| [1c82157a](https://github.com/RVCK-Project/rvck/commit/1c82157a0d91dbacb265f0377a31e1861bcd3907) | 2025-12-31 | Yicong Yang | cpu/SMT: Provide a default topology_is_primary_thread() |
+| [73a9d4f9](https://github.com/RVCK-Project/rvck/commit/73a9d4f95f957775b2ec849bcf6457e572e41b73) | 2025-01-24 | Andy Shevchenko | serial: 8250_core: Remove unneeded -\>iotype assignment |
 | [d7795859](https://github.com/RVCK-Project/rvck/commit/d77958596781a0660b9a3153e6f04e616346bad4) | 2025-12-30 | hu.yuye | Revert "mango pci hack:broadcast when no MSI source known" |
 | [925bfbe2](https://github.com/RVCK-Project/rvck/commit/925bfbe2c3b2ad1e537490227b1c9f4898589473) | 2025-12-22 | Clément Léger | riscv: uaccess: do not do misaligned accesses in get/put_user() |
 | [2dfd4ae3](https://github.com/RVCK-Project/rvck/commit/2dfd4ae31b0f0adfb4967813ae86e9b0522b2d63) | 2025-12-22 | Alexandre Ghiti | riscv: make unsafe user copy routines use existing assembly routines |
@@ -214,13 +218,9 @@
 | [671d6098](https://github.com/RVCK-Project/rvck/commit/671d6098400dbe1294ad56a0b4898e1f35f09677) | 2023-09-13 | Jason Gunthorpe | iommu: Reorganize iommu_get_default_domain_type() to respect def_domain_type() |
 | [6fe7d62d](https://github.com/RVCK-Project/rvck/commit/6fe7d62d0782be637aefa9bd0224c7f7ed6da45d) | 2023-09-13 | Jason Gunthorpe | iommu/mtk_iommu_v1: Implement an IDENTITY domain |
 | [2fe409ac](https://github.com/RVCK-Project/rvck/commit/2fe409ac4ea095d5f5254e3274c6429d8c0a0094) | 2023-09-13 | Jason Gunthorpe | iommu/fsl_pamu: Implement a PLATFORM domain |
-| [53572147](https://github.com/RVCK-Project/rvck/commit/53572147e723c7f09e5965fa44687ed19627d398) | 2023-09-13 | Jason Gunthorpe | iommu: Add IOMMU_DOMAIN_PLATFORM for S390 |
-| [062ee0a6](https://github.com/RVCK-Project/rvck/commit/062ee0a67d8f631dbab2d56fc3a8c609110a7cba) | 2023-09-13 | Jason Gunthorpe | iommu: Add IOMMU_DOMAIN_PLATFORM |
-| [3befa927](https://github.com/RVCK-Project/rvck/commit/3befa92714fe80a9cb5521158917af716047829c) | 2023-09-13 | Jason Gunthorpe | iommu: Add iommu_ops-\>identity_domain |
-| [9f6a5e6c](https://github.com/RVCK-Project/rvck/commit/9f6a5e6ca51f33d47079ce6852e6aac41cdf38f4) | 2025-07-29 | gaorui | Revert "iommu: Handle race with default domain setup" |
 ---
 
-**共 638 条提交，显示 401-600**
+**共 642 条提交，显示 401-600**
 
 [1](中兴通讯.md) [2](中兴通讯_page2.md) **[3]** [4](中兴通讯_page4.md)
 
@@ -231,5 +231,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-25 16:34:42*
-*数据来源: 主分支 rvck-6.6@4b82f0e0*
+*本页面最后更新于 2026-12-27 23:46:27*
+*数据来源: 主分支 rvck-6.6@61803e25*

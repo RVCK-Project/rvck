@@ -3,8 +3,8 @@
 <div style="background-color: #FF980020; padding: 15px; border-radius: 8px; border-left: 5px solid #FF9800;">
 <p><strong>📊 统计信息</strong></p>
 <ul>
-<li><strong>贡献提交数</strong>: 638</li>
-<li><strong>统计时间</strong>: 2026-12-25 16:34:42</li>
+<li><strong>贡献提交数</strong>: 642</li>
+<li><strong>统计时间</strong>: 2026-12-27 23:46:27</li>
 <li><strong>主分支</strong>: rvck-6.6</li>
 <li><strong>起始标签</strong>: v6.6.163</li>
 </ul>
@@ -18,6 +18,10 @@
 
 | 提交哈希 | 日期 | 原始作者 | 标题 |
 |----------|------|----------|------|
+| [62d8fabc](https://github.com/RVCK-Project/rvck/commit/62d8fabcc4abac1e99253c5861fe46670b689c0e) | 2024-02-22 | Yu Chien Peter Lin | dt-bindings: riscv: Add Andes PMU extension description |
+| [cfda1f55](https://github.com/RVCK-Project/rvck/commit/cfda1f55588ae8eb47656b84d5a81e641f5cd35f) | 2023-12-08 | Conor Dooley | dt-bindings: riscv: permit numbers in "riscv,isa" |
+| [45d8ab4e](https://github.com/RVCK-Project/rvck/commit/45d8ab4e2130990baf4ca252d614b3b2995292f3) | 2023-12-20 | Clément Léger | dt-bindings: riscv: add Zacas ISA extension description |
+| [d7c68b98](https://github.com/RVCK-Project/rvck/commit/d7c68b983a155c5dc217f8d99197623427878107) | 2023-11-14 | Clément Léger | dt-bindings: riscv: add Zfa ISA extension description |
 | [b95b2991](https://github.com/RVCK-Project/rvck/commit/b95b2991906e8d8cd64dfde7dc97bfc757a25f7b) | 2023-11-14 | Clément Léger | dt-bindings: riscv: add Zvfh[min] ISA extension description |
 | [c58004d2](https://github.com/RVCK-Project/rvck/commit/c58004d22f274fa09affd60817c510aac0dda202) | 2023-11-14 | Clément Léger | dt-bindings: riscv: add Zihintntl ISA extension description |
 | [8cd8f25a](https://github.com/RVCK-Project/rvck/commit/8cd8f25a86392fece380b04b36caee48c46337b2) | 2023-11-14 | Clément Léger | dt-bindings: riscv: add Zfh[min] ISA extensions description |
@@ -214,13 +218,9 @@
 | [ceea17d0](https://github.com/RVCK-Project/rvck/commit/ceea17d04c09563995720fcc4f0c9d55ff6920ef) | 2025-07-23 | Ignacio Encinas | riscv: introduce asm/swab.h |
 | [a58abc27](https://github.com/RVCK-Project/rvck/commit/a58abc27f7dcce7c4774d31b6f1028db07885778) | 2026-01-07 | hu.yuye | riscv:defconfig:Enable PCIE_EDR |
 | [cd35ede2](https://github.com/RVCK-Project/rvck/commit/cd35ede22f6437c0a60a58c004a37c13cb59a394) | 2025-12-31 | Yunhui Cui | arch_topology: move parse_acpi_topology() to common code |
-| [307d0149](https://github.com/RVCK-Project/rvck/commit/307d01491edba9f3126380577aaaa7e8164ee112) | 2025-12-31 | Yicong Yang | arm64: topology: Support SMT control on ACPI based system |
-| [e3d9e13d](https://github.com/RVCK-Project/rvck/commit/e3d9e13dabc6242e1eb9e86a05216f2e9df93466) | 2025-12-31 | Yicong Yang | arch_topology: Support SMT control for OF based system |
-| [1c82157a](https://github.com/RVCK-Project/rvck/commit/1c82157a0d91dbacb265f0377a31e1861bcd3907) | 2025-12-31 | Yicong Yang | cpu/SMT: Provide a default topology_is_primary_thread() |
-| [73a9d4f9](https://github.com/RVCK-Project/rvck/commit/73a9d4f95f957775b2ec849bcf6457e572e41b73) | 2025-01-24 | Andy Shevchenko | serial: 8250_core: Remove unneeded -\>iotype assignment |
 ---
 
-**共 638 条提交，显示 201-400**
+**共 642 条提交，显示 201-400**
 
 [1](中兴通讯.md) **[2]** [3](中兴通讯_page3.md) [4](中兴通讯_page4.md)
 
@@ -231,5 +231,5 @@
 
 ---
 
-*本页面最后更新于 2026-12-25 16:34:42*
-*数据来源: 主分支 rvck-6.6@4b82f0e0*
+*本页面最后更新于 2026-12-27 23:46:27*
+*数据来源: 主分支 rvck-6.6@61803e25*

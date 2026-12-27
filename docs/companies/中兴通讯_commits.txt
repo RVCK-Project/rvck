@@ -1,12 +1,16 @@
 # 中兴通讯 提交列表（纯文本视图）
-# 共 638 个提交
-# 生成时间: 2026-12-25 16:34:42
+# 共 642 个提交
+# 生成时间: 2026-12-27 23:46:27
 #
 # 格式: 提交哈希 | 日期 | 原始作者 | 标题
 ------------------------------------------------------------------------------------------------------------------------
-5f2b7481 | 2026-12-25 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches
-735c6f14 | 2026-12-25 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit
-7ea77d77 | 2026-12-25 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config
+4fd42d0a | 2026-12-27 | Ben Dooks | [DROPPED] riscv: save the SR_SUM status over switches
+7855e551 | 2026-12-27 | Atish Patra | [DROPPED] RISC-V: KVM: Teardown riscv specific bits after kvm_exit
+4eadd0e3 | 2026-12-27 | Mayuresh Chitale | [DROPPED] RISC-V: KVM: Add kvm_vcpu_config
+eee4ebba | 2026-12-23 | Lv Yating | Revert "drivers: Add ACPI support for thead-c900-aclint-sswi"
+320c8aa1 | 2026-08-11 | JinRui | riscv: report Zfhmin/Zvfhmin when Zfh/Zvfh are present
+2abcb217 | 2025-05-27 | Clément Léger | riscv: cpufeature: add validation for zfa, zfh and zfhmin
+d1c1f079 | 2026-08-07 | Vivian Wang | riscv: cmpxchg: Use .option arch for Zacas and Zabha
 baa49018 | 2023-09-07 | Song Shuai | riscv: kexec: Remove -fPIE for PURGATORY_CFLAGS
 ea05220a | 2023-09-07 | Song Shuai | riscv: kexec: Cleanup riscv_kexec_relocate
 96b05ed9 | 2025-06-06 | Kuan-Wei Chiu | riscv: optimize gcd() performance on RISC-V without Zbb extension
