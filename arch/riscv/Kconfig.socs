@@ -148,7 +148,7 @@ endif # ARCH_CANAAN
 
 config ARCH_SPACEMIT
 	bool "Spacemit SoCs"
-	select SIFIVE_PLIC
+	select PINCTRL
 	help
 	  This enables support for Spacemit SoCs platform hardware.
 
