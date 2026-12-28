@@ -440,6 +440,3 @@ static int __init tagged_addr_init(void)
 }
 core_initcall(tagged_addr_init);
 #endif	/* CONFIG_RISCV_ISA_SUPM */
-
-EXPORT_SYMBOL_GPL(__fstate_save);
-EXPORT_SYMBOL_GPL(__fstate_restore);
