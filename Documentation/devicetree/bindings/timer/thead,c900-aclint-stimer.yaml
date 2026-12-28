@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/timer/thead,c900-aclint-stimer.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: T-HEAD C900 ACLINT Supervisor Timer Compare Registers
+
+maintainers:
+  - Han Gao <gaohan@iscas.ac.cn>
+
+description:
+  The T-HEAD C900 CLINT has a 64-bit supervisor timer compare register for
+  each hart. When the MTIME value reaches the value of a compare register,
+  the register raises the supervisor timer interrupt of its hart. The
+  ACLINT specification does not define these registers.
+
+  The registers raise interrupts only when firmware enables them, and
+  supervisor software can access them only when firmware allows it. A node
+  describes registers that firmware has made usable in this way.
+
+properties:
+  compatible:
+    items:
+      - enum:
+          - sophgo,sg2042-aclint-stimer
+      - const: thead,c900-aclint-stimer
+
+  reg:
+    items:
+      - description: Supervisor timer compare registers, one 64-bit
+          register for each hart
+
+  interrupts-extended:
+    description:
+      Entry N is the supervisor timer interrupt of the hart whose compare
+      register is at offset N * 8.
+    minItems: 1
+    maxItems: 4095
+
+additionalProperties: false
+
+required:
+  - compatible
+  - reg
+  - interrupts-extended
+
+examples:
+  - |
+    timer@ac00d000 {
+      compatible = "sophgo,sg2042-aclint-stimer", "thead,c900-aclint-stimer";
+      reg = <0xac00d000 0x00001000>;
+      interrupts-extended = <&cpu1intc 5>,
+                            <&cpu2intc 5>,
+                            <&cpu3intc 5>,
+                            <&cpu4intc 5>;
+    };
+...

@@ -643,6 +643,16 @@ config RISCV_TIMER
 	  is accessed via both the SBI and the rdcycle instruction.  This is
 	  required for all RISC-V systems.
 
+config THEAD_C900_ACLINT_STIMER
+	bool "T-HEAD C900 ACLINT supervisor timer compare registers" if COMPILE_TEST
+	depends on RISCV_TIMER
+	default ARCH_SOPHGO || ARCH_THEAD
+	help
+	  This enables the memory-mapped supervisor timer compare registers
+	  of the T-HEAD C900 CLINT. When firmware enables them, the kernel
+	  programs timer events without an SBI call. If firmware does not
+	  enable them, the kernel keeps using the SBI timer.
+
 config CLINT_TIMER
 	bool "CLINT Timer for the RISC-V platform" if COMPILE_TEST
 	depends on GENERIC_SCHED_CLOCK && RISCV

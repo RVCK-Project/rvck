@@ -12,5 +12,6 @@
 #include <linux/types.h>
 
 extern void riscv_cs_get_mult_shift(u32 *mult, u32 *shift);
+int riscv_timer_set_interrupt_handler(void (*handler)(void));
 
 #endif
