@@ -39,4 +39,48 @@ config KVM
 
 	  If unsure, say N.
 
+config KVM_DSM
+	bool "GiantVM distributed shared memory"
+	depends on KVM && 64BIT && INET
+	help
+	  Support GiantVM guests whose vCPUs and memory are distributed
+	  across RISC-V KVM hosts. Enable this only when using the matching
+	  GiantVM QEMU userspace. Ordinary KVM configurations can leave it off.
+
+config KVM_DSM_IRQ_FORWARD
+	bool "KVM DSM interrupt forwarding support"
+	depends on KVM_DSM
+	default y
+	help
+	  Provide support for GiantVM DSM interrupt forwarding.
+	  When enabled on RISC-V, guest SBI IPI requests exit to
+	  userspace via KVM_EXIT_DSM_SEND_IRQ so a distributed runtime
+	  can route and reinject them on another QEMU/KVM instance.
+
+choice
+	prompt "KVM distributed shared memory transport"
+	depends on KVM_DSM
+	default KVM_DSM_TCP
+	help
+	  Select the in-kernel transport used by GiantVM distributed shared
+	  memory.  TCP and RDMA use the same Ivy coherence protocol and wire
+	  metadata, but only one transport can be linked into KVM at a time.
+
+config KVM_DSM_TCP
+	bool "KVM distributed shared memory over TCP"
+	help
+	  Enable the TCP transport and Ivy page-coherence protocol used by
+	  GiantVM distributed shared memory.
+
+config KVM_DSM_RDMA
+	bool "KVM distributed shared memory over RDMA"
+	depends on INFINIBAND_ADDR_TRANS && (INFINIBAND=y || KVM=m)
+	help
+	  Enable the RDMA CM/verbs transport and Ivy page-coherence protocol
+	  used by GiantVM distributed shared memory.  The first RISC-V version
+	  uses reliable-connected RDMA Send/Receive messages; the existing TCP
+	  transport remains available as a separate kernel configuration.
+
+endchoice
+
 endif # VIRTUALIZATION
