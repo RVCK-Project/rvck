@@ -289,6 +289,161 @@
 			power-source = <1800>;
 		};
 	};
+
+	sspa0-0-cfg {
+		sspa0-0-pins {
+			power-source = <3300>;
+		};
+	};
+
+	sspa0-1-cfg {
+		sspa0-0-pins {
+			power-source = <1800>;
+		};
+	};
+
+	sspa1-0-cfg {
+		sspa1-0-pins {
+			power-source = <3300>;
+		};
+	};
+
+	sspa1-1-cfg {
+		sspa1-0-pins {
+			power-source = <1800>;
+		};
+	};
+
+	sspa2-0-cfg {
+		sspa2-0-pins {
+			power-source = <3300>;
+		};
+	};
+
+	sspa3-0-cfg {
+		sspa3-0-pins {
+			power-source = <1800>;
+		};
+	};
+
+	sspa5-0-cfg {
+		sspa5-0-pins {
+			power-source = <3300>;
+		};
+	};
+
+	rsspa0-0-cfg {
+		rsspa0-0-pins {
+			power-source = <3300>;
+		};
+	};
+
+	rsspa0-1-cfg {
+		rsspa0-0-pins {
+			power-source = <3300>;
+		};
+	};
+
+	rsspa1-0-cfg {
+		rsspa1-0-pins {
+			power-source = <1800>;
+		};
+	};
+
+	ssp0-1-cfg {
+		ssp0-0-pins {
+			power-source = <3300>;
+		};
+
+		ssp0-1-pins {
+			power-source = <3300>;
+		};
+	};
+
+	ssp0-2-cfg {
+		ssp0-0-pins {
+			power-source = <1800>;
+		};
+
+		ssp0-1-pins {
+			power-source = <1800>;
+		};
+	};
+
+	ssp1-0-cfg {
+		ssp1-0-pins {
+			power-source = <1800>;
+		};
+
+		ssp1-1-pins {
+			power-source = <1800>;
+		};
+	};
+
+	ssp1-1-cfg {
+		ssp1-0-pins {
+			power-source = <1800>;
+		};
+
+		ssp1-1-pins {
+			power-source = <1800>;
+		};
+	};
+
+	ssp2-0-cfg {
+		ssp2-0-pins {
+			power-source = <1800>;
+		};
+
+		ssp2-1-pins {
+			power-source = <1800>;
+		};
+	};
+
+	ssp2-1-cfg {
+		ssp2-0-pins {
+			power-source = <1800>;
+		};
+
+		ssp2-1-pins {
+			power-source = <1800>;
+		};
+	};
+
+	ssp3-1-cfg {
+		ssp3-0-pins {
+			power-source = <1800>;
+		};
+
+		ssp3-1-pins {
+			power-source = <1800>;
+		};
+	};
+
+	rssp0-1-cfg {
+		rssp0-0-pins {
+			power-source = <3300>;
+		};
+
+		rssp0-1-pins {
+			power-source = <3300>;
+		};
+	};
+
+	rssp1-1-cfg {
+		rssp1-0-pins {
+			power-source = <1800>;
+		};
+
+		rssp1-1-pins {
+			power-source = <1800>;
+		};
+	};
+};
+
+&spi0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&ssp0_2_cfg>;
 };
 
 &uart0 {
