@@ -967,11 +967,13 @@ config SPI_SN_F_OSPI
 	  It supports indirect access mode only.
 
 config SPI_SPACEMIT_K1
-	tristate "Spacemit K1 SPI Controller Platform Driver Support"
-	depends on SOC_SPACEMIT_K1
+	tristate "K1 SPI Controller"
+	depends on SOC_SPACEMIT_K1 || COMPILE_TEST
+	depends on OF
+	imply MMP_PDMA if ARCH_SPACEMIT
+	default m if ARCH_SPACEMIT
 	help
-	  This enables support for the SPI master controller in the Spacemit
-	  k1 SOC.
+	  Enable support for the SpacemiT K1 SPI controller.
 
 config SPI_SG2044_NOR
 	tristate "SG2044 SPI NOR Controller"

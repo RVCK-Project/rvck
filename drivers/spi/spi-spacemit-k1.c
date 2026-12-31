@@ -1,1049 +1,779 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Support for Spacemit k1 spi controller
- *
- * Copyright (c) 2023, spacemit Corporation.
- *
- */
+//
+// SpacemiT K1 SPI controller driver
+//
+// Copyright (C) 2026, RISCstar Solutions Corporation
+// Copyright (C) 2023, SpacemiT Corporation
 
-#include <linux/err.h>
-#include <linux/bitops.h>
-#include <linux/init.h>
-#include <linux/module.h>
+#include <linux/bitfield.h>
+#include <linux/clk.h>
 #include <linux/device.h>
-#include <linux/ioport.h>
-#include <linux/errno.h>
-#include <linux/err.h>
+#include <linux/dma-mapping.h>
+#include <linux/dmaengine.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
-#include <linux/pci.h>
+#include <linux/of.h>
 #include <linux/platform_device.h>
+#include <linux/reset.h>
+#include <linux/scatterlist.h>
+#include <linux/sizes.h>
 #include <linux/spi/spi.h>
-#include <linux/of_device.h>
-#include <linux/delay.h>
-#include <linux/gpio.h>
-#include <linux/slab.h>
-#include <linux/clk.h>
-#include <linux/pm_runtime.h>
-#include <linux/acpi.h>
+#include <linux/units.h>
 
-#include "spi-spacemit-k1.h"
+#include "internals.h"
 
-#define TIMOUT_DFLT		3000
-#define TIMOUT_DFLT_SLAVE	0x40000
+/* This is the range of transfer rates supported by the K1 SoC */
+#define K1_SPI_MIN_SPEED_HZ		6250
+#define K1_SPI_MAX_SPEED_HZ		51200000
 
+/* DMA constraints */
+#define K1_SPI_DMA_ALIGNMENT		64
+#define K1_SPI_MAX_DMA_LEN		SZ_512K
 
-static bool k1_spi_txfifo_full(const struct spi_driver_data *drv_data)
+/* SSP Top Control Register */
+#define SSP_TOP_CTRL		0x00
+#define TOP_SSE				BIT(0)		/* Enable port */
+#define TOP_FRF_MASK			GENMASK(2, 1)	/* Frame format */
+#define TOP_FRF_MOTOROLA			0	/* Motorola SPI */
+#define TOP_DSS_MASK			GENMASK(9, 5)	/* Data size (1-32) */
+#define TOP_SPO				BIT(10)		/* Polarity: 0=low */
+#define TOP_SPH				BIT(11)		/* Half-cycle phase */
+#define TOP_LBM				BIT(12)		/* Loopback mode */
+#define TOP_TRAIL			BIT(13)		/* Trailing bytes */
+#define TOP_HOLD_FRAME_LOW		BIT(14)		/* Chip select */
+
+/* SSP FIFO Control Register */
+#define SSP_FIFO_CTRL		0x04
+#define FIFO_TFT_MASK			GENMASK(4, 0)	/* TX FIFO threshold */
+#define FIFO_RFT_MASK			GENMASK(9, 5)	/* RX FIFO threshold */
+#define FIFO_TSRE			BIT(10)		/* TX service request */
+#define FIFO_RSRE			BIT(11)		/* RX service request */
+
+/* SSP Interrupt Enable Register */
+#define SSP_INT_EN		0x08
+#define SSP_INT_EN_TINTE		BIT(1)		/* RX timeout */
+#define SSP_INT_EN_RIE			BIT(2)		/* RX FIFO */
+#define SSP_INT_EN_TIE			BIT(3)		/* TX FIFO */
+#define SSP_INT_EN_RIM			BIT(4)		/* RX FIFO overrun */
+#define SSP_INT_EN_TIM			BIT(5)		/* TX FIFO underrun */
+#define SSP_INT_EN_EBCEI		BIT(6)		/* Bit count error */
+
+/* TX interrupts, RX interrupts, and error interrupts */
+#define SSP_INT_EN_TX		SSP_INT_EN_TIE
+#define SSP_INT_EN_RX \
+		(SSP_INT_EN_TINTE | SSP_INT_EN_RIE)
+#define SSP_INT_EN_ERROR \
+		(SSP_INT_EN_RIM | SSP_INT_EN_TIM | SSP_INT_EN_EBCEI)
+
+/* SSP Time Out Register */
+#define SSP_TIMEOUT		0x0c
+#define SSP_TIMEOUT_MASK		GENMASK(23, 0)
+
+/* SSP Data Register */
+#define SSP_DATAR		0x10
+
+/* SSP Status Register */
+#define SSP_STATUS		0x14
+#define SSP_STATUS_BSY			BIT(0)		/* SPI/I2S busy */
+#define SSP_STATUS_TNF			BIT(6)		/* TX FIFO not full */
+#define SSP_STATUS_TFL			GENMASK(11, 7)	/* TX FIFO level */
+#define SSP_STATUS_TUR			BIT(12)		/* TX FIFO underrun */
+#define SSP_STATUS_RNE			BIT(14)		/* RX FIFO not empty */
+#define SSP_STATUS_RFL			GENMASK(19, 15)	/* RX FIFO level */
+#define SSP_STATUS_ROR			BIT(20)		/* RX FIFO overrun */
+#define SSP_STATUS_BCE			BIT(21)		/* Bit count error */
+
+/* Error status mask */
+#define SSP_STATUS_ERROR \
+		(SSP_STATUS_TUR | SSP_STATUS_ROR | SSP_STATUS_BCE)
+
+/* The FIFO sizes and thresholds are the same for RX and TX */
+#define K1_SPI_FIFO_SIZE	32
+#define K1_SPI_THRESH		(K1_SPI_FIFO_SIZE / 2)
+
+struct k1_spi_driver_data {
+	struct spi_controller *host;
+	void __iomem *base;
+	phys_addr_t base_addr;
+	unsigned long bus_rate;
+	struct clk *clk;
+	unsigned long rate;
+	int irq;
+
+	/* Current transfer information; not valid if message is null */
+	u32 bytes;			/* Bytes used for bits_per_word */
+	unsigned int rx_resid;		/* RX bytes left in transfer */
+	unsigned int tx_resid;		/* TX bytes left in transfer */
+	struct spi_transfer *transfer;	/* Current transfer */
+
+	bool dma_enabled;
+};
+
+/* Set our registers to a known initial state */
+static void
+k1_spi_register_reset(struct k1_spi_driver_data *drv_data, bool initial)
 {
-	return !(k1_spi_read(drv_data, STATUS) & STATUS_TNF);
-}
+	u32 val = 0;
 
-static u32 k1_configure_topctrl(const struct spi_driver_data *drv_data, u8 bits)
-{
-	/*
-	 * set Motorola Frame Format
-	 * set DSS
-	 */
-	return TOP_FRF_Motorola | TOP_DSS(bits);
-}
+	writel(0, drv_data->base + SSP_TOP_CTRL);
 
-static void cs_assert(struct spi_driver_data *drv_data)
-{
-	struct chip_data *chip = drv_data->cur_chip;
-
-	if (chip->cs_control) {
-		chip->cs_control(K1_SPI_CS_ASSERT);
-		return;
-	}
-
-	if (gpio_is_valid(chip->gpio_cs)) {
-		gpio_set_value(chip->gpio_cs, chip->gpio_cs_inverted);
-		return;
-	}
-}
-
-static void cs_deassert(struct spi_driver_data *drv_data)
-{
-	struct chip_data *chip = drv_data->cur_chip;
-
-	if (chip->cs_control) {
-		chip->cs_control(K1_SPI_CS_DEASSERT);
-		return;
-	}
-
-	if (gpio_is_valid(chip->gpio_cs)) {
-		gpio_set_value(chip->gpio_cs, !chip->gpio_cs_inverted);
-		return;
-	}
-}
-
-/* clear all rx fifo useless data */
-int k1_spi_flush(struct spi_driver_data *drv_data)
-{
-	unsigned long limit = loops_per_jiffy << 1;
-
-	do {
-		while (k1_spi_read(drv_data, STATUS) & STATUS_RNE)
-			k1_spi_read(drv_data, DATAR);
-	} while ((k1_spi_read(drv_data, STATUS) & STATUS_BSY) && --limit);
-	k1_spi_write(drv_data, STATUS, STATUS_ROR);
-
-	return limit;
-}
-
-static int null_writer(struct spi_driver_data *drv_data)
-{
-	u8 n_bytes = drv_data->n_bytes;
-
-	if (k1_spi_txfifo_full(drv_data) || (drv_data->tx == drv_data->tx_end))
-		return 0;
-
-	k1_spi_write(drv_data, DATAR, 0);
-	drv_data->tx += n_bytes;
-
-	return 1;
-}
-
-static int null_reader(struct spi_driver_data *drv_data)
-{
-	u8 n_bytes = drv_data->n_bytes;
-
-	while ((k1_spi_read(drv_data, STATUS) & STATUS_RNE) &&
-	       (drv_data->rx < drv_data->rx_end)) {
-		k1_spi_read(drv_data, DATAR);
-		drv_data->rx += n_bytes;
-	}
-
-	return drv_data->rx == drv_data->rx_end;
-}
-
-static int u8_writer(struct spi_driver_data *drv_data)
-{
-	if (k1_spi_txfifo_full(drv_data) || (drv_data->tx == drv_data->tx_end))
-		return 0;
-
-	k1_spi_write(drv_data, DATAR, *(u8 *)(drv_data->tx));
-	++drv_data->tx;
-
-	return 1;
-}
-
-static int u8_reader(struct spi_driver_data *drv_data)
-{
-	while ((k1_spi_read(drv_data, STATUS) & STATUS_RNE) &&
-	       (drv_data->rx < drv_data->rx_end)) {
-		*(u8 *)(drv_data->rx) = k1_spi_read(drv_data, DATAR);
-		++drv_data->rx;
-	}
-
-	return drv_data->rx == drv_data->rx_end;
-}
-
-static int u16_writer(struct spi_driver_data *drv_data)
-{
-	if (k1_spi_txfifo_full(drv_data) || (drv_data->tx == drv_data->tx_end))
-		return 0;
-
-	k1_spi_write(drv_data, DATAR, *(u16 *)(drv_data->tx));
-	drv_data->tx += 2;
-
-	return 1;
-}
-
-static int u16_reader(struct spi_driver_data *drv_data)
-{
-	while ((k1_spi_read(drv_data, STATUS) & STATUS_RNE) &&
-	       (drv_data->rx < drv_data->rx_end)) {
-		*(u16 *)(drv_data->rx) = k1_spi_read(drv_data, DATAR);
-		drv_data->rx += 2;
-	}
-
-	return drv_data->rx == drv_data->rx_end;
-}
-
-static int u32_writer(struct spi_driver_data *drv_data)
-{
-	if (k1_spi_txfifo_full(drv_data) || (drv_data->tx == drv_data->tx_end))
-		return 0;
-
-	k1_spi_write(drv_data, DATAR, *(u32 *)(drv_data->tx));
-	drv_data->tx += 4;
-
-	return 1;
-}
-
-static int u32_reader(struct spi_driver_data *drv_data)
-{
-	while ((k1_spi_read(drv_data, STATUS) & STATUS_RNE) &&
-	       (drv_data->rx < drv_data->rx_end)) {
-		*(u32 *)(drv_data->rx) = k1_spi_read(drv_data, DATAR);
-		drv_data->rx += 4;
-	}
-
-	return drv_data->rx == drv_data->rx_end;
-}
-
-void *k1_spi_next_transfer(struct spi_driver_data *drv_data)
-{
-	struct spi_message *msg = drv_data->cur_msg;
-	struct spi_transfer *trans = drv_data->cur_transfer;
-
-	/* Move to next transfer */
-	if (trans->transfer_list.next != &msg->transfers) {
-		drv_data->cur_transfer = list_entry(trans->transfer_list.next,
-						    struct spi_transfer,
-						    transfer_list);
-		return RUNNING_STATE;
-	} else
-		return DONE_STATE;
-}
-
-/* caller already set message->status; dma and pio irqs are blocked */
-static void giveback(struct spi_driver_data *drv_data)
-{
-	struct spi_transfer *last_transfer;
-	struct spi_message *msg;
-
-	msg = drv_data->cur_msg;
-	drv_data->cur_msg = NULL;
-	drv_data->cur_transfer = NULL;
-
-	last_transfer = list_last_entry(&msg->transfers, struct spi_transfer, transfer_list);
-
-	/* Delay if requested before any change in chip select */
-	spi_transfer_delay_exec(last_transfer);
-
-	/* Drop chip select UNLESS cs_change is true or we are returning
-	 * a message with an error, or next message is for another chip
-	 */
-	if (!last_transfer->cs_change)
-		cs_deassert(drv_data);
-	else {
-		struct spi_message *next_msg;
-
-		/* Holding of cs was hinted, but we need to make sure
-		 * the next message is for the same chip.  Don't waste
-		 * time with the following tests unless this was hinted.
-		 *
-		 * We cannot postpone this until pump_messages, because
-		 * after calling msg->complete (below) the driver that
-		 * sent the current message could be unloaded, which
-		 * could invalidate the cs_control() callback...
-		 */
-
-		/* get a pointer to the next message, if any */
-		next_msg = spi_get_next_queued_message(drv_data->master);
-
-		/* see if the next and current messages point
-		 * to the same chip
-		 */
-		if (next_msg && next_msg->spi != msg->spi)
-			next_msg = NULL;
-		if (!next_msg || msg->state == ERROR_STATE)
-			cs_deassert(drv_data);
-	}
-
-	drv_data->cur_chip = NULL;
-	spi_finalize_current_message(drv_data->master);
-
-	complete(&drv_data->cur_msg_completion);
-}
-
-static void reset_fifo_ctrl(struct spi_driver_data *drv_data)
-{
-	struct chip_data *chip = drv_data->cur_chip;
-	u32 fifo_ctrl = 0;
-
-	fifo_ctrl |= chip->threshold;
-	k1_spi_write(drv_data, FIFO_CTRL, fifo_ctrl);
-}
-
-static void reset_int_en(struct spi_driver_data *drv_data)
-{
-	u32 int_en = 0;
-
-	int_en = k1_spi_read(drv_data, INT_EN);
-	int_en &= ~drv_data->int_cr;
-	k1_spi_write(drv_data, INT_EN, int_en);
-}
-
-static void int_error_stop(struct spi_driver_data *drv_data, const char *msg)
-{
-	/* Stop and reset spi controller */
-	k1_spi_write(drv_data, STATUS, drv_data->clear_sr);
-	reset_fifo_ctrl(drv_data);
-	reset_int_en(drv_data);
-	k1_spi_write(drv_data, TO, 0);
-	k1_spi_flush(drv_data);
-	k1_spi_write(drv_data, TOP_CTRL, k1_spi_read(drv_data, TOP_CTRL) &
-		     ~(TOP_SSE | TOP_HOLD_FRAME_LOW));
-	dev_err(&drv_data->pdev->dev, "%s\n", msg);
-
-	drv_data->cur_msg->state = ERROR_STATE;
-	queue_work(system_wq, &drv_data->pump_transfers);
-}
-
-static void int_transfer_complete(struct spi_driver_data *drv_data)
-{
-	/* Stop spi controller */
-	k1_spi_write(drv_data, STATUS, drv_data->clear_sr);
-	reset_fifo_ctrl(drv_data);
-	reset_int_en(drv_data);
-	k1_spi_write(drv_data, TO, 0);
-
-	/* Update total byte transferred return count actual bytes read */
-	drv_data->cur_msg->actual_length += drv_data->len - (drv_data->rx_end - drv_data->rx);
-
-	/* Move to next transfer */
-	drv_data->cur_msg->state = k1_spi_next_transfer(drv_data);
-
-	/* Schedule transfer tasklet */
-	queue_work(system_wq, &drv_data->pump_transfers);
-}
-
-static irqreturn_t interrupt_transfer(struct spi_driver_data *drv_data)
-{
-	u32 irq_mask = (k1_spi_read(drv_data, INT_EN) & INT_EN_TIE) ?
-			drv_data->mask_sr : drv_data->mask_sr & ~STATUS_TFS;
-
-	u32 irq_status = k1_spi_read(drv_data, STATUS) & irq_mask;
-
-	if (irq_status & STATUS_ROR) {
-		int_error_stop(drv_data, "fifo overrun");
-		return IRQ_HANDLED;
-	}
-
-	if (irq_status & STATUS_TINT) {
-		k1_spi_write(drv_data, STATUS, STATUS_TINT);
-		if (drv_data->read(drv_data)) {
-			int_transfer_complete(drv_data);
-			return IRQ_HANDLED;
-		}
-	}
-
-	/* Drain rx fifo, Fill tx fifo and prevent overruns */
-	do {
-		if (drv_data->read(drv_data)) {
-			int_transfer_complete(drv_data);
-			return IRQ_HANDLED;
-		}
-	} while (drv_data->write(drv_data));
-
-	if (drv_data->read(drv_data)) {
-		int_transfer_complete(drv_data);
-		return IRQ_HANDLED;
-	}
-
-	if (drv_data->tx == drv_data->tx_end) {
-		u32 int_en;
-
-		int_en = k1_spi_read(drv_data, INT_EN);
-		int_en &= ~INT_EN_TIE;
-
-		k1_spi_write(drv_data, INT_EN, int_en);
-	}
-
-	return IRQ_HANDLED;
-}
-
-static irqreturn_t spi_int(int irq, void *dev_id)
-{
-	struct spi_driver_data *drv_data = dev_id;
-	u32 int_en;
-	u32 mask = drv_data->mask_sr;
-	u32 int_status;
-
-	/*
-	 * The IRQ might be shared with other peripherals so we must first
-	 * check that are we RPM suspended or not. If we are we assume that
-	 * the IRQ was not for us (we shouldn't be RPM suspended when the
-	 * interrupt is enabled).
-	 */
-	if (pm_runtime_suspended(&drv_data->pdev->dev))
-		return IRQ_NONE;
-
-	/*
-	 * If the device is not yet in RPM suspended state and we get an
-	 * interrupt that is meant for another device, check if status bits
-	 * are all set to one. That means that the device is already
-	 * powered off.
-	 */
-	int_status = k1_spi_read(drv_data, STATUS);
-	if (int_status == ~0)
-		return IRQ_NONE;
-
-	int_en = k1_spi_read(drv_data, INT_EN);
-
-	/* Ignore possible writes if we don't need to write */
-	if (!(int_en & INT_EN_TIE))
-		mask &= ~STATUS_TFS;
-
-	/* Ignore RX timeout interrupt if it is disabled */
-	if (!(int_en & INT_EN_TINTE))
-		mask &= ~STATUS_TINT;
-
-	if (!(int_status & mask))
-		return IRQ_NONE;
-
-	if (!drv_data->cur_msg) {
-		k1_spi_write(drv_data, TOP_CTRL, k1_spi_read(drv_data, TOP_CTRL) &
-			     ~(TOP_SSE | TOP_HOLD_FRAME_LOW));
-		k1_spi_write(drv_data, INT_EN, k1_spi_read(drv_data, INT_EN) &
-			     ~drv_data->int_cr);
-		k1_spi_write(drv_data, TO, 0);
-		k1_spi_write(drv_data, STATUS, drv_data->clear_sr);
-
-		dev_err(&drv_data->pdev->dev, "bad message state in interrupt handler\n");
-
-		return IRQ_HANDLED;
-	}
-
-	return drv_data->transfer_handler(drv_data);
-}
-
-static int k1_spi_map_dma_buffer(struct spi_driver_data *drv_data, enum dma_data_direction dir)
-{
-	int i, nents, ret, len = drv_data->len;
-	struct scatterlist *sg;
-	struct device *dmadev;
-	struct sg_table *sgt;
-	void *buf, *pbuf;
-
-	if (dir == DMA_TO_DEVICE) {
-		dmadev = drv_data->tx_chan->device->dev;
-		sgt = &drv_data->tx_sgt;
-		buf = drv_data->tx;
-		drv_data->tx_map_len = len;
-	} else {
-		dmadev = drv_data->rx_chan->device->dev;
-		sgt = &drv_data->rx_sgt;
-		buf = drv_data->rx;
-		drv_data->rx_map_len = len;
-	}
-
-	nents = DIV_ROUND_UP(len, SZ_2K);
-	if (nents != sgt->nents) {
-		sg_free_table(sgt);
-		ret = sg_alloc_table(sgt, nents, GFP_ATOMIC);
-		if (ret)
-			return ret;
-	}
-
-	pbuf = buf;
-	for_each_sg(sgt->sgl, sg, sgt->nents, i) {
-		size_t bytes = min_t(size_t, len, SZ_2K);
-
-		if (buf)
-			sg_set_buf(sg, pbuf, bytes);
-		else
-			sg_set_buf(sg, drv_data->dummy, bytes);
-
-		pbuf += bytes;
-		len -= bytes;
-	}
-
-	nents = dma_map_sg(dmadev, sgt->sgl, sgt->nents, dir);
-	if (!nents)
-		return -ENOMEM;
-
-	return nents;
-}
-
-static void k1_spi_unmap_dma_buffer(struct spi_driver_data *drv_data, enum dma_data_direction dir)
-{
-	struct device *dmadev;
-	struct sg_table *sgt;
-
-	if (dir == DMA_TO_DEVICE) {
-		dmadev = drv_data->tx_chan->device->dev;
-		sgt = &drv_data->tx_sgt;
-	} else {
-		dmadev = drv_data->rx_chan->device->dev;
-		sgt = &drv_data->rx_sgt;
-	}
-
-	dma_unmap_sg(dmadev, sgt->sgl, sgt->nents, dir);
-}
-
-static void k1_spi_unmap_dma_buffers(struct spi_driver_data *drv_data)
-{
-	if (!drv_data->dma_mapped)
-		return;
-
-	k1_spi_unmap_dma_buffer(drv_data, DMA_FROM_DEVICE);
-	k1_spi_unmap_dma_buffer(drv_data, DMA_TO_DEVICE);
-
-	drv_data->dma_mapped = 0;
-}
-
-static void k1_spi_dma_transfer_complete(struct spi_driver_data *drv_data, bool error)
-{
-	struct spi_message *msg = drv_data->cur_msg;
-
-	/*
-	 * It is possible that one CPU is handling ROR interrupt and other
-	 * just gets DMA completion. Calling pump_transfers() twice for the
-	 * same transfer leads to problems thus we prevent concurrent calls
-	 * by using ->dma_running.
-	 */
-	if (atomic_dec_and_test(&drv_data->dma_running)) {
+	if (initial) {
 		/*
-		 * If the other CPU is still handling the ROR interrupt we
-		 * might not know about the error yet. So we re-check the
-		 * ROR bit here before we clear the status register.
+		 * The TX and RX FIFO thresholds are the same no matter
+		 * what the speed or bits per word, so we can just set
+		 * them once.  The thresholds are one more than the values
+		 * in the register.
 		 */
-		if (!error) {
-			u32 status = k1_spi_read(drv_data, STATUS)
-				     & drv_data->mask_sr;
-			error = status & STATUS_ROR;
-		}
-
-		/* Clear status & disable interrupts */
-		k1_spi_write(drv_data, FIFO_CTRL,
-				k1_spi_read(drv_data, FIFO_CTRL)
-				& ~drv_data->dma_fifo_ctrl);
-		k1_spi_write(drv_data, TOP_CTRL,
-				k1_spi_read(drv_data, TOP_CTRL)
-				& ~drv_data->dma_top_ctrl);
-		k1_spi_write(drv_data, STATUS, drv_data->clear_sr);
-		k1_spi_write(drv_data, TO, 0);
-
-		if (!error) {
-			k1_spi_unmap_dma_buffers(drv_data);
-
-			drv_data->tx += drv_data->tx_map_len;
-			drv_data->rx += drv_data->rx_map_len;
-
-			msg->actual_length += drv_data->len;
-			msg->state = k1_spi_next_transfer(drv_data);
-		} else {
-			/* In case we got an error we disable the spi now */
-			k1_spi_write(drv_data, TOP_CTRL,
-				     k1_spi_read(drv_data, TOP_CTRL) & ~TOP_SSE);
-
-			msg->state = ERROR_STATE;
-		}
-		queue_work(system_wq, &drv_data->pump_transfers);
+		val = FIELD_PREP(FIFO_RFT_MASK, K1_SPI_THRESH - 1);
+		val |= FIELD_PREP(FIFO_TFT_MASK, K1_SPI_THRESH - 1);
 	}
+	writel(val, drv_data->base + SSP_FIFO_CTRL);
+
+	writel(0, drv_data->base + SSP_INT_EN);
+	writel(0, drv_data->base + SSP_TIMEOUT);
+
+	/* Clear any pending interrupt conditions */
+	writel(~0, drv_data->base + SSP_STATUS);
 }
 
-static void k1_spi_dma_callback(void *data)
+/*
+ * The client can call the setup function multiple times, and each call
+ * can specify a different SPI mode (and transfer speed).  Each transfer
+ * can specify its own speed though, and the core code ensures each
+ * transfer's speed is set to something nonzero and supported by both
+ * the controller and the device.  We just set the speed for each transfer.
+ */
+static int k1_spi_setup(struct spi_device *spi)
 {
-	k1_spi_dma_transfer_complete(data, false);
+	struct k1_spi_driver_data *drv_data;
+	u32 val;
+
+	drv_data = spi_controller_get_devdata(spi->controller);
+
+	/*
+	 * Configure the message format for this device.  We only
+	 * support Motorola SPI format in master mode.
+	 */
+	val = FIELD_PREP(TOP_FRF_MASK, TOP_FRF_MOTOROLA);
+
+	/* Translate the mode into the value used to program the hardware. */
+	if (spi->mode & SPI_CPHA)
+		val |= TOP_SPH;		/* 1/2 cycle */
+	if (spi->mode & SPI_CPOL)
+		val |= TOP_SPO;		/* active low */
+	if (spi->mode & SPI_LOOP)
+		val |= TOP_LBM;		/* enable loopback */
+	writel(val, drv_data->base + SSP_TOP_CTRL);
+
+	return 0;
 }
 
+static void k1_spi_cleanup(struct spi_device *spi)
+{
+	struct k1_spi_driver_data *drv_data;
+
+	drv_data = spi_controller_get_devdata(spi->controller);
+	k1_spi_register_reset(drv_data, false);
+}
+
+static bool k1_spi_can_dma(struct spi_controller *host, struct spi_device *spi,
+			   struct spi_transfer *transfer)
+{
+	struct k1_spi_driver_data *drv_data = spi_controller_get_devdata(host);
+	u32 burst_size;
+
+	if (!drv_data->dma_enabled)
+		return false;
+
+	if (transfer->len > SZ_2K)
+		return false;
+
+	/* Don't bother with DMA if we can't do even a single burst */
+	burst_size = K1_SPI_THRESH * spi_bpw_to_bytes(transfer->bits_per_word);
+
+	return transfer->len >= burst_size;
+}
+
+static void k1_spi_dma_callback(void *param)
+{
+	struct k1_spi_driver_data *drv_data = param;
+	u32 val;
+
+	val = readl(drv_data->base + SSP_FIFO_CTRL);
+	val &= ~(FIFO_TSRE | FIFO_RSRE);
+	writel(val, drv_data->base + SSP_FIFO_CTRL);
+
+	val = readl(drv_data->base + SSP_TOP_CTRL);
+	val &= ~TOP_TRAIL;
+	writel(val, drv_data->base + SSP_TOP_CTRL);
+
+	/* Check for any error conditions */
+	val = readl(drv_data->base + SSP_STATUS);
+	if (val & SSP_STATUS_ERROR)
+		drv_data->transfer->error |= SPI_TRANS_FAIL_IO;
+
+	/* Disable the port */
+	val = readl(drv_data->base + SSP_TOP_CTRL);
+	val &= ~TOP_SSE;
+	writel(val, drv_data->base + SSP_TOP_CTRL);
+
+	drv_data->transfer = NULL;
+
+	spi_finalize_current_transfer(drv_data->host);
+}
+
+/* Prepare a descriptor for TX or RX DMA */
 static struct dma_async_tx_descriptor *
-k1_spi_dma_prepare_one(struct spi_driver_data *drv_data, enum dma_transfer_direction dir)
+k1_spi_dma_prep(struct k1_spi_driver_data *drv_data,
+		struct spi_transfer *transfer, bool tx)
 {
-	struct chip_data *chip = drv_data->cur_chip;
+	phys_addr_t addr = drv_data->base_addr + SSP_DATAR;
+	u32 burst_size = K1_SPI_THRESH * drv_data->bytes;
+	struct dma_slave_config cfg = { };
+	enum dma_transfer_direction dir;
 	enum dma_slave_buswidth width;
-	struct dma_slave_config cfg;
 	struct dma_chan *chan;
 	struct sg_table *sgt;
-	int nents, ret;
 
-	switch (drv_data->n_bytes) {
+	switch (drv_data->bytes) {
 	case 1:
 		width = DMA_SLAVE_BUSWIDTH_1_BYTE;
 		break;
 	case 2:
 		width = DMA_SLAVE_BUSWIDTH_2_BYTES;
 		break;
-	default:
+	default: /* bytes == 4 */
 		width = DMA_SLAVE_BUSWIDTH_4_BYTES;
 		break;
 	}
 
-	memset(&cfg, 0, sizeof(cfg));
+	if (tx) {
+		chan = drv_data->host->dma_tx;
+		sgt = &transfer->tx_sg;
+		dir = DMA_MEM_TO_DEV;
+
+		cfg.dst_addr = addr;
+		cfg.dst_addr_width = width;
+		cfg.dst_maxburst = burst_size;
+	} else {
+		chan = drv_data->host->dma_rx;
+		sgt = &transfer->rx_sg;
+		dir = DMA_DEV_TO_MEM;
+
+		cfg.src_addr = addr;
+		cfg.src_addr_width = width;
+		cfg.src_maxburst = burst_size;
+	}
 	cfg.direction = dir;
 
-	if (dir == DMA_MEM_TO_DEV) {
-		cfg.dst_addr = drv_data->ssdr_physical;
-		cfg.dst_addr_width = width;
-		cfg.dst_maxburst = chip->dma_burst_size;
-
-		sgt = &drv_data->tx_sgt;
-		nents = drv_data->tx_nents;
-		chan = drv_data->tx_chan;
-	} else {
-		cfg.src_addr = drv_data->ssdr_physical;
-		cfg.src_addr_width = width;
-		cfg.src_maxburst = chip->dma_burst_size;
-
-		sgt = &drv_data->rx_sgt;
-		nents = drv_data->rx_nents;
-		chan = drv_data->rx_chan;
-	}
-
-	ret = dmaengine_slave_config(chan, &cfg);
-	if (ret) {
-		dev_warn(&drv_data->pdev->dev, "DMA slave config failed\n");
+	if (dmaengine_slave_config(chan, &cfg))
 		return NULL;
+
+	return dmaengine_prep_slave_sg(chan, sgt->sgl, sgt->nents, dir,
+				       DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
+
+}
+
+static int k1_spi_dma_one(struct spi_controller *host, struct spi_device *spi,
+			  struct spi_transfer *transfer)
+{
+	struct k1_spi_driver_data *drv_data = spi_controller_get_devdata(host);
+	struct dma_async_tx_descriptor *txdesc, *rxdesc;
+	u32 val;
+
+	/* Prepare the TX descriptor */
+	txdesc = k1_spi_dma_prep(drv_data, transfer, true);
+	if (!txdesc)
+		goto fallback;
+
+	/*
+	 * MMP PDMA can only reclaim submitted descriptors on termination.
+	 * Queue TX now, but start neither channel until RX is ready.
+	 */
+	dmaengine_submit(txdesc);
+
+	rxdesc = k1_spi_dma_prep(drv_data, transfer, false);
+	if (!rxdesc) {
+		dmaengine_terminate_sync(host->dma_tx);
+		goto fallback;
 	}
 
-	return dmaengine_prep_slave_sg(chan, sgt->sgl, nents, dir,
-				       DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
+	/* When RX is complete we also know TX has completed */
+	rxdesc->callback = k1_spi_dma_callback;
+	rxdesc->callback_param = drv_data;
+
+	dmaengine_submit(rxdesc);
+
+	val = readl(drv_data->base + SSP_TOP_CTRL);
+	val |= TOP_TRAIL;		/* Trailing bytes handled by DMA */
+	writel(val, drv_data->base + SSP_TOP_CTRL);
+
+	val = readl(drv_data->base + SSP_FIFO_CTRL);
+	val |= FIFO_TSRE | FIFO_RSRE;
+	writel(val, drv_data->base + SSP_FIFO_CTRL);
+
+	/* Start RX first so we're ready the instant we start transmitting */
+	dma_async_issue_pending(host->dma_rx);
+	dma_async_issue_pending(host->dma_tx);
+
+	return 1;
+fallback:
+	transfer->error |= SPI_TRANS_FAIL_NO_START;
+
+	return -EAGAIN;
 }
 
-static bool k1_spi_dma_is_possible(size_t len)
+/* Flush the RX FIFO of any leftover data before processing a message */
+static int k1_spi_prepare_message(struct spi_controller *host,
+				  struct spi_message *message)
 {
-	return len <= MAX_DMA_LEN;
+	struct k1_spi_driver_data *drv_data = spi_controller_get_devdata(host);
+	u32 val = readl(drv_data->base + SSP_STATUS);
+	u32 count;
+
+	/* If there's nothing in the FIFO, we're done */
+	if (!(val & SSP_STATUS_RNE))
+		return 0;
+
+	/* Read and discard what's there (one more than what the field says) */
+	count = FIELD_GET(SSP_STATUS_RFL, val) + 1;
+	do
+		(void)readl(drv_data->base + SSP_DATAR);
+	while (--count);
+
+	return 0;
 }
 
-static int k1_spi_map_dma_buffers(struct spi_driver_data *drv_data)
+/* Set logic level of chip select line (high=true means CS deasserted) */
+static void k1_spi_set_cs(struct spi_device *spi, bool high)
 {
-	const struct chip_data *chip = drv_data->cur_chip;
+	struct k1_spi_driver_data *drv_data;
+	u32 val;
+
+	drv_data = spi_controller_get_devdata(spi->controller);
+
+	val = readl(drv_data->base + SSP_TOP_CTRL);
+	if (high)
+		val &= ~TOP_HOLD_FRAME_LOW;
+	else
+		val |= TOP_HOLD_FRAME_LOW;
+	writel(val, drv_data->base + SSP_TOP_CTRL);
+}
+
+/* Set the transfer speed; the SPI core code ensures it is supported */
+static int k1_spi_set_speed(struct k1_spi_driver_data *drv_data,
+			    struct spi_transfer *transfer)
+{
+	struct clk *clk = drv_data->clk;
+	u64 nsec_per_word;
+	u64 bus_ticks;
+	u32 timeout;
+	u32 val;
 	int ret;
 
-	if (!chip->enable_dma)
+	ret = clk_set_rate(clk, transfer->speed_hz);
+	if (ret)
+		return ret;
+
+	drv_data->rate = clk_get_rate(clk);
+
+	/* No need for RX FIFO timeout if we're not receiving anything */
+	if (!transfer->rx_buf)
 		return 0;
 
-	/* Don't bother with DMA if we can't do even a single burst */
-	if (drv_data->len < chip->dma_burst_size)
-		return 0;
+	/*
+	 * Compute the RX FIFO inactivity timeout value that should be used.
+	 * The inactivity timer restarts with each word that lands in the
+	 * FIFO.  If several "word transfer times" pass without any new data
+	 * in the RX FIFO, we might as well read what's there.
+	 *
+	 * The rate at which words land in the FIFO is determined by the
+	 * word size and the transfer rate.  One bit is transferred per
+	 * clock tick, and 8 (or 16 or 32) bits are transferred per word.
+	 *
+	 * So we can get word transfer time (in nanoseconds) from:
+	 *   nsec_per_tick = NSEC_PER_SEC / drv_data->rate;
+	 *   ticks_per_word = BITS_PER_BYTE * drv_data->bytes;
+	 * We do the divide last for better accuracy.
+	 */
+	nsec_per_word = (u64)NSEC_PER_SEC * BITS_PER_BYTE * drv_data->bytes;
+	nsec_per_word = DIV_ROUND_UP_ULL(nsec_per_word, drv_data->rate);
 
-	ret = k1_spi_map_dma_buffer(drv_data, DMA_TO_DEVICE);
-	if (ret <= 0) {
-		dev_warn(&drv_data->pdev->dev, "failed to DMA map TX\n");
-		return 0;
-	}
+	/*
+	 * The timeout (which we'll set to three word transfer times) is
+	 * expressed as a number of APB clock ticks.
+	 *   bus_ticks = 3 * nsec * (drv_data->bus_rate / NSEC_PER_SEC)
+	 */
+	bus_ticks = 3 * nsec_per_word * drv_data->bus_rate;
+	timeout = DIV_ROUND_UP_ULL(bus_ticks, NSEC_PER_SEC);
 
-	drv_data->tx_nents = ret;
+	/* Set the RX timeout period (required for both DMA and PIO) */
+	val = FIELD_PREP(SSP_TIMEOUT_MASK, timeout);
+	writel(val, drv_data->base + SSP_TIMEOUT);
 
-	ret = k1_spi_map_dma_buffer(drv_data, DMA_FROM_DEVICE);
-	if (ret <= 0) {
-		k1_spi_unmap_dma_buffer(drv_data, DMA_TO_DEVICE);
-		dev_warn(&drv_data->pdev->dev, "failed to DMA map RX\n");
-		return 0;
-	}
-
-	drv_data->rx_nents = ret;
-	return 1;
+	return 0;
 }
 
-static irqreturn_t k1_spi_dma_transfer(struct spi_driver_data *drv_data)
+static int k1_spi_transfer_one(struct spi_controller *host,
+			       struct spi_device *spi,
+			       struct spi_transfer *transfer)
 {
-	u32 status;
+	struct k1_spi_driver_data *drv_data = spi_controller_get_devdata(host);
+	u32 ctrl;
+	u32 val;
+	int ret;
 
-	status = k1_spi_read(drv_data, STATUS) & drv_data->mask_sr;
-	if (status & STATUS_ROR) {
-		dmaengine_terminate_all(drv_data->rx_chan);
-		dmaengine_terminate_all(drv_data->tx_chan);
-		k1_spi_dma_transfer_complete(drv_data, true);
+	/* Bits per word can change on a per-transfer basis */
+	drv_data->bytes = spi_bpw_to_bytes(transfer->bits_per_word);
+
+	/* Each transfer can also specify a different rate */
+	ret = k1_spi_set_speed(drv_data, transfer);
+	if (ret) {
+		dev_err(&host->dev,
+			"failed to set transfer speed: %d\n", ret);
+		return ret;
+	}
+
+	drv_data->rx_resid = transfer->len;
+	drv_data->tx_resid = transfer->len;
+
+	drv_data->transfer = transfer;
+
+	/* Clear any existing interrupt conditions */
+	writel(~0, drv_data->base + SSP_STATUS);
+
+	/* Set the data (word) size, and enable the port */
+	ctrl = readl(drv_data->base + SSP_TOP_CTRL);
+	ctrl &= ~TOP_DSS_MASK;
+	ctrl |= FIELD_PREP(TOP_DSS_MASK, transfer->bits_per_word - 1);
+	ctrl |= TOP_SSE;
+	writel(ctrl, drv_data->base + SSP_TOP_CTRL);
+
+	if (spi_xfer_is_dma_mapped(host, spi, transfer))
+		return k1_spi_dma_one(host, spi, transfer);
+
+	/* An interrupt will initiate the transfer */
+	val = SSP_INT_EN_TX | SSP_INT_EN_RX | SSP_INT_EN_ERROR;
+	writel(val, drv_data->base + SSP_INT_EN);
+
+	return 1;	/* We will call spi_finalize_current_transfer() */
+}
+
+static void
+k1_spi_handle_err(struct spi_controller *host, struct spi_message *message)
+{
+	struct k1_spi_driver_data *drv_data = spi_controller_get_devdata(host);
+
+	if (drv_data->dma_enabled) {
+		dmaengine_terminate_sync(host->dma_rx);
+		dmaengine_terminate_sync(host->dma_tx);
+	}
+}
+
+static void k1_spi_write_word(struct k1_spi_driver_data *drv_data)
+{
+	struct spi_transfer *transfer = drv_data->transfer;
+	u32 bytes = drv_data->bytes;
+	u32 val;
+
+	if (transfer->tx_buf) {
+		const void *buf;
+
+		buf = transfer->tx_buf + (transfer->len - drv_data->tx_resid);
+		if (bytes == 1)
+			val = *(u8 *)buf;
+		else if (bytes == 2)
+			val = *(u16 *)buf;
+		else	/* bytes == 4 */
+			val = *(u32 *)buf;
+	} else {
+		val = 0;	/* Null writer; write 1, 2, or 4 zero bytes */
+	}
+	/* Fill the next TX FIFO entry */
+	writel(val, drv_data->base + SSP_DATAR);
+
+	drv_data->tx_resid -= bytes;
+}
+
+/* The last-read status value is provided; we know SSP_STATUS_TNF is set */
+static bool k1_spi_write(struct k1_spi_driver_data *drv_data, u32 val)
+{
+	unsigned int count;
+
+	/* Get the number of free slots in the FIFO */
+	count = K1_SPI_FIFO_SIZE - FIELD_GET(SSP_STATUS_TFL, val);
+
+	/*
+	 * Limit how much we try to send at a time, to reduce the
+	 * chance the other side can overrun our RX FIFO.
+	 */
+	count = min3(count, K1_SPI_THRESH, drv_data->tx_resid / drv_data->bytes);
+	do
+		k1_spi_write_word(drv_data);
+	while (--count);
+
+	return !drv_data->tx_resid;
+}
+
+static void k1_spi_read_word(struct k1_spi_driver_data *drv_data)
+{
+	struct spi_transfer *transfer = drv_data->transfer;
+	u32 bytes = drv_data->bytes;
+	u32 val;
+
+	/* Consume the next RX FIFO entry */
+	val = readl(drv_data->base + SSP_DATAR);
+	if (transfer->rx_buf) {
+		void *buf;
+
+		buf = transfer->rx_buf + (transfer->len - drv_data->rx_resid);
+
+		if (bytes == 1)
+			*(u8 *)buf = val;
+		else if (bytes == 2)
+			*(u16 *)buf = val;
+		else	/* bytes == 4 */
+			*(u32 *)buf = val;
+	}	/* Otherwise null reader: discard the data */
+
+	drv_data->rx_resid -= bytes;
+}
+
+/* The last-read status value is provided; we know SSP_STATUS_RNE is set */
+static bool k1_spi_read(struct k1_spi_driver_data *drv_data, u32 val)
+{
+	do {
+		unsigned int count = FIELD_GET(SSP_STATUS_RFL, val) + 1;
+
+		/* Only read what we need */
+		count = min(count, drv_data->rx_resid / drv_data->bytes);
+		do
+			k1_spi_read_word(drv_data);
+		while (--count);
+
+		/* If there's no more to read, we're done */
+		if (!drv_data->rx_resid)
+			return true;
+
+		/* Check again in case more became available to read */
+		val = readl(drv_data->base + SSP_STATUS);
+		if (val & SSP_STATUS_RNE)
+			writel(SSP_STATUS_RNE, drv_data->base + SSP_STATUS);
+		else
+			return false;
+	} while (true);
+}
+
+static irqreturn_t k1_spi_ssp_isr(int irq, void *dev_id)
+{
+	struct k1_spi_driver_data *drv_data = dev_id;
+	u32 status;
+	u32 top_ctrl;
+
+	/* Get status and clear pending interrupts */
+	status = readl(drv_data->base + SSP_STATUS);
+	writel(status, drv_data->base + SSP_STATUS);
+
+	/* If no actionable status bits are set, this is not our interrupt */
+	if (!(status & (SSP_STATUS_ERROR | SSP_STATUS_TNF | SSP_STATUS_RNE)))
+		return IRQ_NONE;
+
+	/* Check for any error conditions first */
+	if (status & SSP_STATUS_ERROR) {
+		if (drv_data->transfer)
+			drv_data->transfer->error |= SPI_TRANS_FAIL_IO;
+		goto done;
+	}
+
+	/*
+	 * For SPI, bytes are transferred in both directions equally, and
+	 * RX always follows TX.  Start by writing if there is anything to
+	 * write, then read.  Once there's no more to read, we're done.
+	 */
+	if (drv_data->tx_resid && (status & SSP_STATUS_TNF)) {
+		/* If we finish writing, disable TX interrupts */
+		if (k1_spi_write(drv_data, status))
+			writel(SSP_INT_EN_RX | SSP_INT_EN_ERROR,
+			       drv_data->base + SSP_INT_EN);
+	}
+
+	/* We're not done unless we've read all that was requested */
+	if (drv_data->rx_resid) {
+		/* Read more if the FIFO is not empty */
+		if (status & SSP_STATUS_RNE)
+			if (k1_spi_read(drv_data, status))
+				goto done;
+
 		return IRQ_HANDLED;
 	}
+done:
+	/* Disable the port */
+	top_ctrl = readl(drv_data->base + SSP_TOP_CTRL);
+	top_ctrl &= ~TOP_SSE;
+	writel(top_ctrl, drv_data->base + SSP_TOP_CTRL);
 
-	return IRQ_NONE;
+	/* Disable all interrupts */
+	writel(0, drv_data->base + SSP_INT_EN);
+
+	if (drv_data->transfer) {
+		drv_data->transfer = NULL;
+		spi_finalize_current_transfer(drv_data->host);
+	}
+
+	return IRQ_HANDLED;
 }
 
-static int k1_spi_dma_prepare(struct spi_driver_data *drv_data, u32 dma_burst)
+static int
+k1_spi_dma_setup(struct k1_spi_driver_data *drv_data, struct device *dev)
 {
-	struct dma_async_tx_descriptor *tx_desc, *rx_desc;
+	struct spi_controller *host = drv_data->host;
+	struct dma_chan *chan;
 
-	tx_desc = k1_spi_dma_prepare_one(drv_data, DMA_MEM_TO_DEV);
-	if (!tx_desc) {
-		dev_err(&drv_data->pdev->dev,
-			"failed to get DMA TX descriptor\n");
-		return -EBUSY;
+	chan = dma_request_chan(dev, "tx");
+	if (IS_ERR(chan))
+		return PTR_ERR(chan);
+	host->dma_tx = chan;
+
+	chan = dma_request_chan(dev, "rx");
+	if (IS_ERR(chan)) {
+		dma_release_channel(host->dma_tx);
+		host->dma_tx = NULL;
+		return PTR_ERR(chan);
 	}
+	host->dma_rx = chan;
 
-	rx_desc = k1_spi_dma_prepare_one(drv_data, DMA_DEV_TO_MEM);
-	if (!rx_desc) {
-		dev_err(&drv_data->pdev->dev,
-			"failed to get DMA RX descriptor\n");
-		return -EBUSY;
-	}
+	drv_data->dma_enabled = true;
 
-	/* We are ready when RX completes */
-	rx_desc->callback = k1_spi_dma_callback;
-	rx_desc->callback_param = drv_data;
-
-	dmaengine_submit(rx_desc);
-	dmaengine_submit(tx_desc);
 	return 0;
 }
 
-static void k1_spi_dma_start(struct spi_driver_data *drv_data)
+static void k1_spi_dma_cleanup(struct device *dev, void *res)
 {
-	dma_async_issue_pending(drv_data->rx_chan);
-	dma_async_issue_pending(drv_data->tx_chan);
+	struct k1_spi_driver_data **ptr = res;
+	struct k1_spi_driver_data *drv_data = *ptr;
+	struct spi_controller *host = drv_data->host;
 
-	atomic_set(&drv_data->dma_running, 1);
+	if (!drv_data->dma_enabled)
+		return;
+
+	drv_data->dma_enabled = false;
+
+	dma_release_channel(host->dma_rx);
+	host->dma_rx = NULL;
+	dma_release_channel(host->dma_tx);
+	host->dma_tx = NULL;
 }
 
-static int k1_spi_dma_setup(struct spi_driver_data *drv_data)
+static int
+devm_k1_spi_dma_setup(struct k1_spi_driver_data *drv_data, struct device *dev)
 {
-	struct k1_spi_master *pdata = drv_data->master_info;
-	struct device *dev = &drv_data->pdev->dev;
-	dma_cap_mask_t mask;
+	struct k1_spi_driver_data **ptr;
+	int ret;
 
-	dma_cap_zero(mask);
-	dma_cap_set(DMA_SLAVE, mask);
+	if (!IS_ENABLED(CONFIG_MMP_PDMA)) {
+		dev_info(dev, "DMA not available; using PIO\n");
+		return 0;
+	}
 
-	drv_data->dummy = devm_kzalloc(dev, SZ_2K, GFP_KERNEL);
-	if (!drv_data->dummy)
+	ptr = devres_alloc(k1_spi_dma_cleanup, sizeof(*ptr), GFP_KERNEL);
+	if (!ptr)
 		return -ENOMEM;
 
-	drv_data->tx_chan = dma_request_slave_channel_compat(mask, pdata->dma_filter,
-							     pdata->tx_param, dev, "tx");
-	if (!drv_data->tx_chan)
-		return -ENODEV;
-
-	drv_data->rx_chan = dma_request_slave_channel_compat(mask, pdata->dma_filter,
-							     pdata->rx_param, dev, "rx");
-	if (!drv_data->rx_chan) {
-		dma_release_channel(drv_data->tx_chan);
-		drv_data->tx_chan = NULL;
-		return -ENODEV;
+	ret = k1_spi_dma_setup(drv_data, dev);
+	if (ret) {
+		devres_free(ptr);
+		return ret;
 	}
+
+	*ptr = drv_data;
+	devres_add(dev, ptr);
 
 	return 0;
 }
 
-static void k1_spi_dma_release(struct spi_driver_data *drv_data)
+static int k1_spi_probe(struct platform_device *pdev)
 {
-	if (drv_data->rx_chan) {
-		dmaengine_terminate_all(drv_data->rx_chan);
-		dma_release_channel(drv_data->rx_chan);
-		sg_free_table(&drv_data->rx_sgt);
-		drv_data->rx_chan = NULL;
-	}
-	if (drv_data->tx_chan) {
-		dmaengine_terminate_all(drv_data->tx_chan);
-		dma_release_channel(drv_data->tx_chan);
-		sg_free_table(&drv_data->tx_sgt);
-		drv_data->tx_chan = NULL;
-	}
-}
+	struct k1_spi_driver_data *drv_data;
+	struct device *dev = &pdev->dev;
+	struct reset_control *reset;
+	struct spi_controller *host;
+	struct resource *iores;
+	struct clk *clk_bus;
+	int ret;
 
-static int k1_spi_set_dma_burst_and_threshold(struct chip_data *chip, struct spi_device *spi,
-					      u8 bits_per_word, u32 *burst_code, u32 *threshold)
-{
-	/*
-	 * If the DMA burst size is given in chip_info we use
-	 * that, otherwise we set it to half of FIFO size; SPI
-	 * FIFO has 16 entry, so FIFO size = 16*bits_per_word/8;
-	 * Also we use the default FIFO thresholds for now.
-	 */
-	if (chip && chip->dma_burst_size)
-		*burst_code = chip->dma_burst_size;
-	else if (bits_per_word <= 8)
-		*burst_code = 8;
-	else if (bits_per_word <= 16)
-		*burst_code = 16;
-	else
-		*burst_code = 32;
+	host = devm_spi_alloc_host(dev, sizeof(*drv_data));
+	if (!host)
+		return -ENOMEM;
+	drv_data = spi_controller_get_devdata(host);
+	drv_data->host = host;
+	platform_set_drvdata(pdev, drv_data);
 
-	*threshold = FIFO_RxTresh(RX_THRESH_DFLT) | FIFO_TxTresh(TX_THRESH_DFLT);
+	ret = devm_k1_spi_dma_setup(drv_data, dev);
+	if (ret == -EPROBE_DEFER)
+		return ret;
+	if (ret)
+		dev_warn(dev, "DMA setup failed (%d), falling back to PIO\n", ret);
 
-	return 0;
-}
+	drv_data->base = devm_platform_get_and_ioremap_resource(pdev, 0,
+								&iores);
+	if (IS_ERR(drv_data->base))
+		return dev_err_probe(dev, PTR_ERR(drv_data->base),
+				     "error mapping memory\n");
+	drv_data->base_addr = iores->start;
 
-static void pump_transfers(struct work_struct *work)
-{
-	struct spi_driver_data *drv_data = container_of(work, struct spi_driver_data,
-							pump_transfers);
-	struct spi_message *message = NULL;
-	struct spi_transfer *transfer = NULL;
-	struct spi_transfer *previous = NULL;
-	struct chip_data *chip = NULL;
-	u8 bits = 0;
-	u32 top_ctrl;
-	u32 fifo_ctrl;
-	u32 int_en = 0;
-	u32 dma_thresh = drv_data->cur_chip->dma_threshold;
-	u32 dma_burst = drv_data->cur_chip->dma_burst_size;
+	clk_bus = devm_clk_get_enabled(dev, "bus");
+	if (IS_ERR(clk_bus))
+		return dev_err_probe(dev, PTR_ERR(clk_bus),
+				     "error getting/enabling bus clock\n");
+	drv_data->bus_rate = clk_get_rate(clk_bus);
 
-	/* Get current state information */
-	message = drv_data->cur_msg;
-	transfer = drv_data->cur_transfer;
-	chip = drv_data->cur_chip;
+	drv_data->clk = devm_clk_get_enabled(dev, "core");
+	if (IS_ERR(drv_data->clk))
+		return dev_err_probe(dev, PTR_ERR(drv_data->clk),
+				     "error getting/enabling core clock\n");
 
-	/* Handle for abort */
-	if (message->state == ERROR_STATE) {
-		message->status = -EIO;
-		giveback(drv_data);
-		return;
-	}
+	reset = devm_reset_control_get_exclusive_deasserted(dev, NULL);
+	if (IS_ERR(reset))
+		return dev_err_probe(dev, PTR_ERR(reset),
+				     "error getting/deasserting reset\n");
 
-	/* Handle end of message */
-	if (message->state == DONE_STATE) {
-		message->status = 0;
-		giveback(drv_data);
-		return;
-	}
+	k1_spi_register_reset(drv_data, true);
 
-	/* Delay if requested at end of transfer before CS change */
-	if (message->state == RUNNING_STATE) {
-		previous = list_entry(transfer->transfer_list.prev,
-				      struct spi_transfer, transfer_list);
-		spi_transfer_delay_exec(previous);
+	drv_data->irq = platform_get_irq(pdev, 0);
+	if (drv_data->irq < 0)
+		return drv_data->irq;
 
-		/* Drop chip select only if cs_change is requested */
-		if (previous->cs_change)
-			cs_deassert(drv_data);
-	}
+	ret = devm_request_irq(dev, drv_data->irq, k1_spi_ssp_isr,
+			       IRQF_SHARED, dev_name(dev), drv_data);
+	if (ret < 0)
+		return ret;
 
-	/* Check if we can DMA this transfer */
-	if (!k1_spi_dma_is_possible(transfer->len) && chip->enable_dma) {
-		/* reject already-mapped transfers; PIO won't always work */
-		if (message->is_dma_mapped || transfer->rx_dma || transfer->tx_dma) {
-			dev_err(&drv_data->pdev->dev,
-				"%s: mapped transfer length %u is greater than %d\n",
-				__func__, transfer->len, MAX_DMA_LEN);
-			message->status = -EINVAL;
-			giveback(drv_data);
-			return;
-		}
+	/* Initialize the host structure, then register it */
+	host->dev.of_node = dev_of_node(dev);
+	host->dev.parent = dev;
+	host->num_chipselect = 1;
+	if (drv_data->dma_enabled)
+		host->dma_alignment = K1_SPI_DMA_ALIGNMENT;
+	host->mode_bits = SPI_CPOL | SPI_CPHA | SPI_LOOP;
+	host->bits_per_word_mask = SPI_BPW_RANGE_MASK(4, 32);
+	host->min_speed_hz = K1_SPI_MIN_SPEED_HZ;
+	host->max_speed_hz = K1_SPI_MAX_SPEED_HZ;
+	host->flags = SPI_CONTROLLER_MUST_RX | SPI_CONTROLLER_MUST_TX;
+	host->max_dma_len = K1_SPI_MAX_DMA_LEN;
 
-		/* warn ... we force this to PIO mode */
-		dev_warn_ratelimited(&message->spi->dev,
-				     "%s: DMA disabled for transfer length %ld greater than %d\n",
-				     __func__, (long)drv_data->len, MAX_DMA_LEN);
-	}
+	host->setup = k1_spi_setup;
+	host->cleanup = k1_spi_cleanup;
+	host->can_dma = k1_spi_can_dma;
+	host->prepare_message = k1_spi_prepare_message;
+	host->set_cs = k1_spi_set_cs;
+	host->transfer_one = k1_spi_transfer_one;
+	host->handle_err = k1_spi_handle_err;
 
-	/* Setup the transfer state based on the type of transfer */
-	if (k1_spi_flush(drv_data) == 0) {
-		dev_err(&drv_data->pdev->dev, "%s: flush failed\n", __func__);
-		message->status = -EIO;
-		giveback(drv_data);
-		return;
-	}
-	drv_data->n_bytes = chip->n_bytes;
-	drv_data->tx = (void *)transfer->tx_buf;
-	drv_data->tx_end = drv_data->tx + transfer->len;
-	drv_data->rx = transfer->rx_buf;
-	drv_data->rx_end = drv_data->rx + transfer->len;
-	drv_data->rx_dma = transfer->rx_dma;
-	drv_data->tx_dma = transfer->tx_dma;
-	drv_data->len = transfer->len;
-	drv_data->write = drv_data->tx ? chip->write : null_writer;
-	drv_data->read = drv_data->rx ? chip->read : null_reader;
+	ret = devm_spi_register_controller(dev, host);
+	if (ret)
+		dev_err(dev, "error registering controller\n");
 
-	/* Change speed and bit per word on a per transfer */
-	bits = transfer->bits_per_word;
-
-	if (bits <= 8) {
-		drv_data->n_bytes = 1;
-		drv_data->read = drv_data->read != null_reader ? u8_reader : null_reader;
-		drv_data->write = drv_data->write != null_writer ? u8_writer : null_writer;
-	} else if (bits <= 16) {
-		drv_data->n_bytes = 2;
-		drv_data->read = drv_data->read != null_reader ? u16_reader : null_reader;
-		drv_data->write = drv_data->write != null_writer ? u16_writer : null_writer;
-	} else if (bits <= 32) {
-		drv_data->n_bytes = 4;
-		drv_data->read = drv_data->read != null_reader ? u32_reader : null_reader;
-		drv_data->write = drv_data->write != null_writer ? u32_writer : null_writer;
-	}
-	/*
-	 * if bits/word is changed in dma mode, then must check the
-	 * thresholds and burst also
-	 */
-	if (chip->enable_dma) {
-		if (k1_spi_set_dma_burst_and_threshold(chip, message->spi, bits,
-						       &dma_burst, &dma_thresh))
-			dev_warn_ratelimited(&message->spi->dev,
-					     "%s: DMA burst size reduced to match bits_per_word\n",
-					     __func__);
-	}
-
-	top_ctrl = k1_configure_topctrl(drv_data, bits);
-	dev_dbg(&message->spi->dev, "%u Hz, %s\n", drv_data->master->max_speed_hz,
-		chip->enable_dma ? "DMA" : "PIO");
-	top_ctrl |= chip->top_ctrl;
-	fifo_ctrl = chip->fifo_ctrl;
-
-	if (drv_data->spi_enhancement) {
-		/*
-		 * If transfer length is times of 4, then use
-		 * 32 bit fifo width with endian swap support
-		 */
-		if (drv_data->len % 4 == 0 && transfer->bits_per_word <= 16) {
-			if (transfer->bits_per_word <= 8)
-				fifo_ctrl |=  FIFO_WR_ENDIAN_8BITS | FIFO_RD_ENDIAN_8BITS;
-			else if (transfer->bits_per_word <= 16)
-				fifo_ctrl |= FIFO_WR_ENDIAN_16BITS | FIFO_RD_ENDIAN_16BITS;
-			bits = 32;
-			drv_data->n_bytes = 4;
-			if (transfer->rx_buf)
-				drv_data->read = u32_reader;
-			if (transfer->tx_buf)
-				drv_data->write = u32_writer;
-
-			if (chip->enable_dma) {
-				if (k1_spi_set_dma_burst_and_threshold(chip, message->spi,
-				    bits, &dma_burst, &dma_thresh))
-					dev_warn_ratelimited(&message->spi->dev,
-						"%s: DMA set burst size to match bits_per_word\n",
-						__func__);
-			}
-
-			top_ctrl &= ~TOP_DSS_MASK;
-			top_ctrl |= TOP_DSS(32);
-		}
-	}
-
-	message->state = RUNNING_STATE;
-
-	drv_data->dma_mapped = 0;
-	if (k1_spi_dma_is_possible(drv_data->len))
-		drv_data->dma_mapped = k1_spi_map_dma_buffers(drv_data);
-	if (drv_data->dma_mapped) {
-		/* Ensure we have the correct interrupt handler */
-		drv_data->transfer_handler = k1_spi_dma_transfer;
-
-		k1_spi_dma_prepare(drv_data, dma_burst);
-
-		/* Clear status and start DMA engine */
-		fifo_ctrl |= chip->fifo_ctrl | dma_thresh | drv_data->dma_fifo_ctrl;
-		top_ctrl |= chip->top_ctrl | drv_data->dma_top_ctrl;
-		k1_spi_write(drv_data, STATUS, drv_data->clear_sr);
-		k1_spi_dma_start(drv_data);
-		int_en = k1_spi_read(drv_data, INT_EN);
-	} else {
-		/* Ensure we have the correct interrupt handler	*/
-		drv_data->transfer_handler = interrupt_transfer;
-
-		fifo_ctrl = fifo_ctrl | chip->fifo_ctrl | chip->threshold;
-		int_en = k1_spi_read(drv_data, INT_EN) | drv_data->int_cr;
-		k1_spi_write(drv_data, STATUS, drv_data->clear_sr);
-	}
-
-	k1_spi_write(drv_data, TO, chip->timeout);
-
-	cs_assert(drv_data);
-
-	top_ctrl |= TOP_HOLD_FRAME_LOW;
-	top_ctrl &= ~TOP_SSE;
-	k1_spi_write(drv_data, TOP_CTRL, top_ctrl);
-	k1_spi_write(drv_data, FIFO_CTRL, fifo_ctrl);
-	k1_spi_write(drv_data, INT_EN, int_en);
-	top_ctrl |= TOP_SSE;
-	k1_spi_write(drv_data, TOP_CTRL, top_ctrl);
-}
-
-static int k1_spi_transfer_one_message(struct spi_master *master, struct spi_message *msg)
-{
-	struct spi_driver_data *drv_data = spi_master_get_devdata(master);
-
-	drv_data->cur_msg = msg;
-	/* Initial message state*/
-	drv_data->cur_msg->state = START_STATE;
-	drv_data->cur_transfer = list_entry(drv_data->cur_msg->transfers.next,
-					    struct spi_transfer, transfer_list);
-
-	/*
-	 * prepare to setup the spi, in pump_transfers, using the per
-	 * chip configuration
-	 */
-	drv_data->cur_chip = spi_get_ctldata(drv_data->cur_msg->spi);
-
-	if ((drv_data->cur_transfer->speed_hz) &&
-	    (drv_data->cur_transfer->speed_hz != clk_get_rate(drv_data->clk))) {
-		clk_set_rate(drv_data->clk, drv_data->cur_transfer->speed_hz);
-	}
-
-	reinit_completion(&drv_data->cur_msg_completion);
-	/* Mark as busy and launch transfers */
-	queue_work(system_wq, &drv_data->pump_transfers);
-	wait_for_completion(&drv_data->cur_msg_completion);
-
-	return 0;
-}
-
-static int k1_spi_unprepare_transfer(struct spi_master *master)
-{
-	struct spi_driver_data *drv_data = spi_master_get_devdata(master);
-
-	/* Disable the spi now */
-	k1_spi_write(drv_data, TOP_CTRL, k1_spi_read(drv_data, TOP_CTRL) &
-		     ~(TOP_SSE | TOP_HOLD_FRAME_LOW));
-
-	return 0;
-}
-
-static int setup(struct spi_device *spi)
-{
-	struct chip_data *chip;
-	struct spi_driver_data *drv_data = spi_master_get_devdata(spi->master);
-	uint tx_thres, tx_hi_thres, rx_thres;
-
-	tx_thres = TX_THRESH_DFLT;
-	tx_hi_thres = 0;
-	rx_thres = RX_THRESH_DFLT;
-
-	/* Only alloc on first setup */
-	chip = spi_get_ctldata(spi);
-	if (!chip) {
-		chip = devm_kzalloc(&spi->master->dev, sizeof(struct chip_data), GFP_KERNEL);
-		if (!chip)
-			return -ENOMEM;
-
-		chip->gpio_cs = -1;
-		chip->enable_dma = 0;
-		chip->timeout = TIMOUT_DFLT;
-	}
-
-	chip->top_ctrl = 0;
-	chip->fifo_ctrl = 0;
-
-	chip->enable_dma = drv_data->master_info->enable_dma;
-	if (chip->enable_dma) {
-		/* set up legal burst and threshold for dma */
-		if (k1_spi_set_dma_burst_and_threshold(chip, spi, spi->bits_per_word,
-						       &chip->dma_burst_size,
-						       &chip->dma_threshold)) {
-			dev_warn(&spi->dev, "DMA burst size reduced to match bits_per_word\n");
-		}
-	}
-	chip->threshold = (FIFO_RxTresh(rx_thres) & FIFO_RFT) |
-			   (FIFO_TxTresh(tx_thres) & FIFO_TFT);
-
-	chip->top_ctrl &= ~(TOP_SPO | TOP_SPH);
-	chip->top_ctrl |= (((spi->mode & SPI_CPHA) != 0) ? TOP_SPH : 0) |
-			   (((spi->mode & SPI_CPOL) != 0) ? TOP_SPO : 0);
-
-	if (spi->mode & SPI_LOOP)
-		chip->top_ctrl |= TOP_LBM;
-
-	/* Enable rx fifo auto full control */
-	if (drv_data->spi_enhancement)
-		chip->fifo_ctrl |= FIFO_RXFIFO_AUTO_FULL_CTRL;
-
-	if (spi->bits_per_word <= 8) {
-		chip->n_bytes = 1;
-		chip->read = u8_reader;
-		chip->write = u8_writer;
-	} else if (spi->bits_per_word <= 16) {
-		chip->n_bytes = 2;
-		chip->read = u16_reader;
-		chip->write = u16_writer;
-	} else if (spi->bits_per_word <= 32) {
-		chip->n_bytes = 4;
-		chip->read = u32_reader;
-		chip->write = u32_writer;
-	}
-
-	if (clk_get_rate(drv_data->clk) != spi->max_speed_hz)
-		clk_set_rate(drv_data->clk, spi->max_speed_hz);
-
-	spi_set_ctldata(spi, chip);
-
-	return 0;
-}
-
-static void cleanup(struct spi_device *spi)
-{
-	struct chip_data *chip = spi_get_ctldata(spi);
-
-	if (!chip)
-		return;
-
-	if (gpio_is_valid(chip->gpio_cs))
-		gpio_free(chip->gpio_cs);
-
-	devm_kfree(&spi->dev, chip);
+	return ret;
 }
 
 static const struct of_device_id k1_spi_dt_ids[] = {
@@ -1052,230 +782,14 @@ static const struct of_device_id k1_spi_dt_ids[] = {
 };
 MODULE_DEVICE_TABLE(of, k1_spi_dt_ids);
 
-static int k1_spi_probe(struct platform_device *pdev)
-{
-	struct device *dev = &pdev->dev;
-	struct k1_spi_master *platform_info;
-	struct spi_master *master = NULL;
-	struct spi_driver_data *drv_data = NULL;
-	struct device_node *np = dev->of_node;
-	struct resource *iores;
-	u32 bus_num, tmp;
-	int status;
-
-	platform_info = dev_get_platdata(dev);
-	if (!platform_info) {
-		platform_info = devm_kzalloc(dev, sizeof(*platform_info), GFP_KERNEL);
-		if (!platform_info)
-			return -ENOMEM;
-		platform_info->num_chipselect = 1;
-		/* TODO: NO DMA on FPGA yet */
-		if (of_get_property(np, "k1,spi-disable-dma", NULL))
-			platform_info->enable_dma = 0;
-		else
-			platform_info->enable_dma = 1;
-	}
-
-	master = spi_alloc_master(dev, sizeof(struct spi_driver_data));
-	if (!master) {
-		dev_err(&pdev->dev, "cannot alloc spi_master\n");
-		return -ENOMEM;
-	}
-	drv_data = spi_master_get_devdata(master);
-
-	iores = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	if (iores == NULL) {
-		dev_err(dev, "no memory resource defined\n");
-		status = -ENODEV;
-		goto out_error_master_alloc;
-	}
-
-	drv_data->ioaddr = devm_ioremap_resource(dev, iores);
-	if (drv_data->ioaddr == NULL) {
-		dev_err(dev, "failed to ioremap() registers\n");
-		status = -ENODEV;
-		goto out_error_master_alloc;
-	}
-
-	drv_data->irq = platform_get_irq(pdev, 0);
-	if (drv_data->irq < 0) {
-		dev_err(dev, "no IRQ resource defined\n");
-		status = -ENODEV;
-		goto out_error_master_alloc;
-	}
-
-	/* Receive FIFO auto full ctrl enable */
-	if (of_get_property(np, "k1,spi-enhancement", NULL))
-		drv_data->spi_enhancement = 1;
-
-	master->dev.of_node = dev->of_node;
-	if (!of_property_read_u32(np, "k1,spi-id", &bus_num))
-		master->bus_num = bus_num;
-	drv_data->ssdr_physical = iores->start + DATAR;
-
-	drv_data->clk = devm_clk_get(dev, NULL);
-	if (IS_ERR_OR_NULL(drv_data->clk)) {
-		dev_err(&pdev->dev, "cannot get clk\n");
-		status = -ENODEV;
-		goto out_error_clk_check;
-	}
-
-	drv_data->reset = devm_reset_control_get_optional(dev, NULL);
-	if (IS_ERR_OR_NULL(drv_data->reset)) {
-		dev_err(&pdev->dev, "Failed to get spi's reset\n");
-		status = -ENODEV;
-		goto out_error_clk_check;
-	}
-
-	drv_data->master = master;
-	drv_data->master_info = platform_info;
-	drv_data->pdev = pdev;
-
-	master->dev.parent = &pdev->dev;
-	/* the spi->mode bits understood by this driver: */
-	master->mode_bits = SPI_CPOL | SPI_CPHA | SPI_CS_HIGH | SPI_LOOP;
-
-	master->dma_alignment = DMA_ALIGNMENT;
-	master->cleanup = cleanup;
-	master->setup = setup;
-	master->transfer_one_message = k1_spi_transfer_one_message;
-	master->unprepare_transfer_hardware = k1_spi_unprepare_transfer;
-	master->auto_runtime_pm = true;
-
-	master->bits_per_word_mask = SPI_BPW_RANGE_MASK(4, 32);
-	drv_data->int_cr = INT_EN_TIE | INT_EN_RIE | INT_EN_TINTE;
-	drv_data->clear_sr = STATUS_ROR | STATUS_TINT;
-	drv_data->mask_sr = STATUS_TINT | STATUS_RFS | STATUS_TFS | STATUS_ROR;
-	drv_data->dma_top_ctrl = DEFAULT_DMA_TOP_CTRL;
-	drv_data->dma_fifo_ctrl = DEFAULT_DMA_FIFO_CTRL;
-
-	status = devm_request_irq(&pdev->dev, drv_data->irq, spi_int, IRQF_SHARED,
-				  dev_name(dev), drv_data);
-	if (status < 0) {
-		dev_err(&pdev->dev, "cannot get IRQ %d\n", drv_data->irq);
-		goto out_error_master_alloc;
-	}
-
-	/* Setup DMA if requested */
-	if (platform_info->enable_dma) {
-		status = k1_spi_dma_setup(drv_data);
-		if (status) {
-			dev_dbg(dev, "no DMA channels available, using PIO\n");
-			platform_info->enable_dma = false;
-		}
-	}
-
-	status = of_property_read_u32(np, "k1,spi-clock-rate", &master->max_speed_hz);
-	if (status < 0) {
-		dev_err(&pdev->dev, "cannot get clock-rate from DT file\n");
-		goto out_error_master_alloc;
-	}
-
-	clk_set_rate(drv_data->clk, master->max_speed_hz);
-	master->max_speed_hz = clk_get_rate(drv_data->clk);
-	clk_prepare_enable(drv_data->clk);
-	reset_control_deassert(drv_data->reset);
-
-	/* Load default spi controller configuration */
-	k1_spi_write(drv_data, TOP_CTRL, 0);
-	k1_spi_write(drv_data, FIFO_CTRL, 0);
-	tmp = FIFO_RxTresh(RX_THRESH_DFLT) | FIFO_TxTresh(TX_THRESH_DFLT);
-	k1_spi_write(drv_data, FIFO_CTRL, tmp);
-	tmp = TOP_FRF_Motorola | TOP_DSS(8);
-	k1_spi_write(drv_data, TOP_CTRL, tmp);
-	k1_spi_write(drv_data, TO, 0);
-
-	k1_spi_write(drv_data, PSP_CTRL, 0);
-
-	master->num_chipselect = platform_info->num_chipselect;
-
-	INIT_WORK(&drv_data->pump_transfers, pump_transfers);
-	pm_runtime_set_autosuspend_delay(&pdev->dev, 50);
-	pm_runtime_use_autosuspend(&pdev->dev);
-	pm_runtime_set_active(&pdev->dev);
-	pm_runtime_enable(&pdev->dev);
-
-	init_completion(&drv_data->cur_msg_completion);
-
-	/* Register with the SPI framework */
-	platform_set_drvdata(pdev, drv_data);
-	status = devm_spi_register_master(&pdev->dev, master);
-	if (status != 0) {
-		dev_err(&pdev->dev, "problem registering spi master\n");
-		goto out_error_clock_enabled;
-	}
-
-	return status;
-
-out_error_clock_enabled:
-	reset_control_assert(drv_data->reset);
-	clk_disable_unprepare(drv_data->clk);
-	k1_spi_dma_release(drv_data);
-	free_irq(drv_data->irq, drv_data);
-out_error_clk_check:
-out_error_master_alloc:
-	spi_master_put(master);
-	return status;
-}
-
-static int k1_spi_remove(struct platform_device *pdev)
-{
-	struct spi_driver_data *drv_data = platform_get_drvdata(pdev);
-
-	if (!drv_data)
-		return 0;
-
-	pm_runtime_get_sync(&pdev->dev);
-
-	/* Disable the spi at the peripheral and SOC level */
-	k1_spi_write(drv_data, TOP_CTRL, 0);
-	k1_spi_write(drv_data, FIFO_CTRL, 0);
-
-	reset_control_assert(drv_data->reset);
-	clk_disable_unprepare(drv_data->clk);
-
-	/* Release DMA */
-	if (drv_data->master_info->enable_dma)
-		k1_spi_dma_release(drv_data);
-
-	pm_runtime_put_noidle(&pdev->dev);
-	pm_runtime_disable(&pdev->dev);
-
-	/* Release IRQ */
-	free_irq(drv_data->irq, drv_data);
-
-	return 0;
-}
-
-static void k1_spi_shutdown(struct platform_device *pdev)
-{
-	int status = k1_spi_remove(pdev);
-
-	if (status != 0)
-		dev_err(&pdev->dev, "shutdown failed with %d\n", status);
-}
-
-static struct platform_driver driver = {
-	.driver = {
-		.name	= "k1-spi",
-		.of_match_table = k1_spi_dt_ids,
-	},
+static struct platform_driver k1_spi_driver = {
 	.probe = k1_spi_probe,
-	.remove = k1_spi_remove,
-	.shutdown = k1_spi_shutdown,
+	.driver = {
+		.name		= "k1-spi",
+		.of_match_table	= k1_spi_dt_ids,
+	},
 };
+module_platform_driver(k1_spi_driver);
 
-static int __init k1_spi_init(void)
-{
-	return platform_driver_register(&driver);
-}
-module_init(k1_spi_init);
-
-static void __exit k1_spi_exit(void)
-{
-	platform_driver_unregister(&driver);
-}
-module_exit(k1_spi_exit);
-
-MODULE_DESCRIPTION("Spacemit k1 spi controller driver");
+MODULE_DESCRIPTION("SpacemiT K1 SPI controller driver");
 MODULE_LICENSE("GPL");

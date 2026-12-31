@@ -27,6 +27,9 @@
 		mmc2 = &sdhci2;
 		ethernet0 = &eth0;
 		ethernet1 = &eth1;
+		spi0 = &spi0;
+		spi1 = &spi1;
+		spi3 = &spi3;
 	};
 
 	cpus: cpus {
@@ -856,14 +859,13 @@
 		spi0: spi@d4026000 {
 			compatible = "spacemit,k1-spi";
 			reg = <0x0 0xd4026000 0x0 0x30>;
-			k1,spi-id = <0>;
-			k1,spi-clock-rate = <26000000>;
-			dmas = <&pdma0 DMA_SSPA0_RX 1
-				&pdma0 DMA_SSPA0_TX 1>;
+			dmas = <&pdma0 DMA_SSPA0_RX 1>, <&pdma0 DMA_SSPA0_TX 1>;
 			dma-names = "rx", "tx";
 			interrupt-parent = <&intc>;
 			interrupts = <56>;
-			clocks = <&syscon_apbc CLK_SSPA0>;
+			clocks = <&syscon_apbc CLK_SSPA0>,
+				 <&syscon_apbc CLK_SSPA0_BUS>;
+			clock-names = "core", "bus";
 			resets = <&syscon_apbc RESET_SSPA0>;
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -875,14 +877,13 @@
 		spi1: spi@d4026800 {
 			compatible = "spacemit,k1-spi";
 			reg = <0x0 0xd4026800 0x0 0x30>;
-			k1,spi-id = <1>;
-			k1,spi-clock-rate = <26000000>;
-			dmas = <&pdma0 DMA_SSPA1_RX 1
-				&pdma0 DMA_SSPA1_TX 1>;
+			dmas = <&pdma0 DMA_SSPA1_RX 1>, <&pdma0 DMA_SSPA1_TX 1>;
 			dma-names = "rx", "tx";
 			interrupt-parent = <&intc>;
 			interrupts = <57>;
-			clocks = <&syscon_apbc CLK_SSPA1>;
+			clocks = <&syscon_apbc CLK_SSPA1>,
+				 <&syscon_apbc CLK_SSPA1_BUS>;
+			clock-names = "core", "bus";
 			resets = <&syscon_apbc RESET_SSPA1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -894,14 +895,13 @@
 		spi3: spi@d401c000 {
 			compatible = "spacemit,k1-spi";
 			reg = <0x0 0xd401c000 0x0 0x30>;
-			k1,spi-id = <3>;
-			k1,spi-clock-rate = <26000000>;
-			dmas = <&pdma0 DMA_SSP3_RX 1
-				&pdma0 DMA_SSP3_TX 1>;
+			dmas = <&pdma0 DMA_SSP3_RX 1>, <&pdma0 DMA_SSP3_TX 1>;
 			dma-names = "rx", "tx";
 			interrupt-parent = <&intc>;
 			interrupts = <55>;
-			clocks = <&syscon_apbc CLK_SSP3>;
+			clocks = <&syscon_apbc CLK_SSP3>,
+				 <&syscon_apbc CLK_SSP3_BUS>;
+			clock-names = "core", "bus";
 			resets = <&syscon_apbc RESET_SSP3>;
 			#address-cells = <1>;
 			#size-cells = <0>;
